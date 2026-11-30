@@ -149,3 +149,78 @@ export async function getVideoAvailability(id: string, tool: string) {
   });
 }
 
+
+export interface VideoDates {
+  id: string;
+  title: string;
+  channelId: string;
+  channelTitle: string;
+  /** When the video went public (see /video-upload-date-checker for what that means per video type). */
+  publishedAt: string;
+  durationSeconds: number;
+  thumbnailUrl: string | null;
+  /** "public" or "unlisted"; private videos are never returned to us. */
+  privacy: string | null;
+  /** "live" while streaming, "upcoming" before a scheduled stream or Premiere, else null. */
+  liveBroadcast: "live" | "upcoming" | null;
+  /** Present only for live streams and Premieres. */
+  live: { scheduledStart: string | null; actualStart: string | null; actualEnd: string | null } | null;
+  /** The recording date the uploader entered, if any (a date; YouTube stores no time of day for it). */
+  recordingDate: string | null;
+}
+
+/**
+ * Every public date YouTube stores for one video, in a single 1-unit call. Null when the video is
+ * missing, private or deleted. Cached 2 h (10 min while a stream is live or upcoming, since its times still change).
+ */
+export async function getVideoDates(id: string, tool: string): Promise<{ data: VideoDates | null; fetchedAt: string }> {
+  const key = `yt:video-dates:${id}:v1`;
+  const hit = await kv.get<{ data: VideoDates | null; fetchedAt: string }>(key).catch(() => null);
+  if (hit) return hit;
+
+  const res = await ytGet<{
+    items?: {
+      id: string;
+      snippet?: ApiVideo["snippet"];
+      contentDetails?: { duration?: string };
+      status?: { privacyStatus?: string };
+      liveStreamingDetails?: { scheduledStartTime?: string; actualStartTime?: string; actualEndTime?: string };
+      recordingDetails?: { recordingDate?: string };
+    }[];
+  }>(
+    "videos",
+    {
+      part: "snippet,contentDetails,status,liveStreamingDetails,recordingDetails",
+      id,
+      fields:
+        "items(id,snippet(channelId,channelTitle,title,publishedAt,liveBroadcastContent,thumbnails),contentDetails(duration),status(privacyStatus),liveStreamingDetails(scheduledStartTime,actualStartTime,actualEndTime),recordingDetails(recordingDate))",
+    },
+    { tool },
+  );
+
+  const item = res.items?.[0];
+  const s = item?.snippet;
+  let data: VideoDates | null = null;
+  if (item && s) {
+    const l = item.liveStreamingDetails;
+    const broadcast = s.liveBroadcastContent;
+    data = {
+      id: item.id,
+      title: s.title,
+      channelId: s.channelId,
+      channelTitle: s.channelTitle,
+      publishedAt: s.publishedAt,
+      durationSeconds: parseDuration(item.contentDetails?.duration),
+      thumbnailUrl: (s.thumbnails?.medium ?? s.thumbnails?.high ?? s.thumbnails?.default)?.url ?? null,
+      privacy: item.status?.privacyStatus ?? null,
+      liveBroadcast: broadcast === "live" || broadcast === "upcoming" ? broadcast : null,
+      live: l ? { scheduledStart: l.scheduledStartTime ?? null, actualStart: l.actualStartTime ?? null, actualEnd: l.actualEndTime ?? null } : null,
+      recordingDate: item.recordingDetails?.recordingDate ?? null,
+    };
+  }
+  const entry = { data, fetchedAt: new Date().toISOString() };
+  // A miss is remembered for an hour so repeated lookups of a deleted video don't burn quota.
+  const ttl = !data ? TTL.hour : data.liveBroadcast ? 10 * TTL.minute : 2 * TTL.hour;
+  await kv.set(key, entry, ttl).catch(() => {});
+  return entry;
+}

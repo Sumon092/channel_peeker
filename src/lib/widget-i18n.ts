@@ -365,20 +365,54 @@ export interface WidgetStrings {
 
   uploadDate: {
     submit: string;
-    published: string;
+    exampleFirstVideo: string;
+    examplePremiere: string;
+    publishedOn: string;
     /** {age} */
     ago: string;
-    /** {n} */
-    hoursAge: string;
-    dayOne: string;
-    daysMany: string;
-    monthsAge: string;
-    yearsAge: string;
-    /** {y} {m} */
-    yearsMonthsAge: string;
+    justNow: string;
+    /** Days, months and years reuse channelAge.units. */
+    units: { hour: UnitWords; minute: UnitWords };
+    timeZoneLabel: string;
+    /** {zone} */
+    yourTimeZone: string;
+    utcOption: string;
+    allTimeZones: string;
+    badgeLive: string;
+    badgeUpcoming: string;
+    badgeStream: string;
+    badgeUnlisted: string;
+    liveHeading: string;
+    scheduledStart: string;
+    actualStart: string;
+    actualEnd: string;
+    onAir: string;
+    /** {gap} */
+    streamNote: string;
+    upcomingNote: string;
+    rowUtc: string;
+    /** The date as YouTube displays it: its watch page works on Pacific Time. */
+    rowYouTube: string;
+    rowIso: string;
+    rowIsoLocal: string;
+    rowUnix: string;
+    rowRecorded: string;
+    rowVideoId: string;
+    rowChannel: string;
+    channelAgeLink: string;
+    /** The four aria labels must contain the visible "Copy" label (WCAG 2.5.3). */
+    copyIsoAria: string;
+    copyIsoLocalAria: string;
+    copyUnixAria: string;
+    copyIdAria: string;
     copyResult: string;
-    /** {title} {date} {age} */
+    copyLink: string;
+    copyLinkAria: string;
+    openOnYouTube: string;
+    /** {title} {channel} {date} {time} {age} {url}; {age} already reads "… ago". */
     copyText: string;
+    /** {title} {channel} {date} {time} {url} */
+    copyTextNoAge: string;
   };
 
   analyzer: {
@@ -875,16 +909,46 @@ export const EN_WIDGETS: WidgetStrings = {
 
   uploadDate: {
     submit: "Check date",
-    published: "Published",
+    exampleFirstVideo: "The first YouTube video",
+    examplePremiere: "A Premiere",
+    publishedOn: "Published on",
     ago: "{age} ago",
-    hoursAge: "{n} hours",
-    dayOne: "1 day",
-    daysMany: "{n} days",
-    monthsAge: "{n} months",
-    yearsAge: "{n} years",
-    yearsMonthsAge: "{y} years, {m} months",
+    justNow: "Less than a minute ago",
+    units: { hour: { one: "{n} hour", other: "{n} hours" }, minute: { one: "{n} minute", other: "{n} minutes" } },
+    timeZoneLabel: "Show the time in",
+    yourTimeZone: "Your time zone ({zone})",
+    utcOption: "UTC",
+    allTimeZones: "All time zones",
+    badgeLive: "Live now",
+    badgeUpcoming: "Upcoming",
+    badgeStream: "Live stream or Premiere",
+    badgeUnlisted: "Unlisted",
+    liveHeading: "Live stream and Premiere times",
+    scheduledStart: "Scheduled start",
+    actualStart: "Went live",
+    actualEnd: "Ended",
+    onAir: "Time on air",
+    streamNote: "This video's page was published {gap} before it went live. “Published on” is when the page went public. “Went live” is when the broadcast began.",
+    upcomingNote: "This hasn't gone live yet. The date above is when its page was published. The scheduled start can still change.",
+    rowUtc: "In UTC",
+    rowYouTube: "Date on YouTube's watch page (Pacific Time)",
+    rowIso: "ISO 8601 (UTC)",
+    rowIsoLocal: "ISO 8601 (chosen time zone)",
+    rowUnix: "Unix timestamp",
+    rowRecorded: "Recording date (set by the uploader)",
+    rowVideoId: "Video ID",
+    rowChannel: "Channel",
+    channelAgeLink: "Check channel age",
+    copyIsoAria: "Copy ISO 8601 date",
+    copyIsoLocalAria: "Copy ISO 8601 date in the chosen time zone",
+    copyUnixAria: "Copy Unix timestamp",
+    copyIdAria: "Copy video ID",
     copyResult: "Copy result",
-    copyText: "“{title}” was published on {date} ({age} ago).",
+    copyLink: "Copy link",
+    copyLinkAria: "Copy link to this result",
+    openOnYouTube: "Open on YouTube",
+    copyText: "“{title}” by {channel} was published on {date} at {time} ({age}). {url}",
+    copyTextNoAge: "“{title}” by {channel} was published on {date} at {time}. {url}",
   },
 
   analyzer: {
