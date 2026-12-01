@@ -54,7 +54,7 @@ export default function Page() {
       tool={tool}
       heading="YouTube Channel Analyzer"
       intro="Paste any public channel to see its subscribers, total views, video count, how often it has posted lately and which of its newest 50 uploads got the most views."
-      updated="November 30, 2026"
+      updated="December 1, 2026"
       afterTool={
         <p>
           A channel&apos;s lifetime totals say how big it is. They don&apos;t say how it is doing now. This YouTube channel analyzer puts
@@ -155,7 +155,8 @@ export default function Page() {
               API documentation
             </a>{" "}
             says a view is counted &quot;the moment a video begins to play&quot;, for long videos, live streams and Shorts alike, and that
-            this includes autoplay. A view is not a person who watched to the end. Shorts and long videos are watched in very different
+            this includes autoplay. Since November 2026 the count also includes co-views, YouTube&apos;s estimate of people watching
+            together on a TV screen. A view is not a person who watched to the end. Shorts and long videos are watched in very different
             ways, so compare a video&apos;s views with others of the same format.
           </p>
 
@@ -190,10 +191,10 @@ export default function Page() {
           content: (
             <>
               <p>
-                Some reports carry extra figures that we calculate from the same 50 uploads. They are marked with an asterisk and are
-                channelpeeker estimates, not YouTube data. If the last line of your report reads &quot;Showing YouTube&apos;s own figures
-                for the newest public uploads&quot;, the estimates are switched off and you are seeing only YouTube&apos;s numbers. When
-                they are on, this is the exact maths:
+                The tool is built to add extra figures that we calculate from the same 50 uploads, marked with an asterisk as
+                channelpeeker estimates, not YouTube data. They are switched off for now. While they are off, the last line of the
+                report reads &quot;Showing YouTube&apos;s own figures for the newest public uploads&quot; and you see only YouTube&apos;s
+                numbers. When they are on, this is the exact maths:
               </p>
               <ul>
                 <li>
@@ -361,8 +362,8 @@ export default function Page() {
               </li>
               <li>
                 <strong>Studying a competitor.</strong> The top recent videos show which topics are working for them now. For a deeper
-                look, the <Link href="/outlier-finder">outlier finder</Link> lists every recent video that beat the channel&apos;s usual
-                views.
+                look, the <Link href="/outlier-finder">outlier finder</Link> lists the 10 most viewed of its newest 50 uploads and shows
+                how to score them against the channel&apos;s usual views.
               </li>
               <li>
                 <strong>Checking whether a channel is still active.</strong> Uploads in the last 90 days answers it in one number.
@@ -391,7 +392,7 @@ export default function Page() {
         },
         {
           q: "Why does it say \"Hidden by creator\" for subscribers?",
-          a: "The channel has chosen not to show its subscriber count publicly, so YouTube doesn't share it. The other totals still work. Any estimate that needs the subscriber count is left out.",
+          a: "The channel has chosen not to show its subscriber count publicly, so YouTube doesn't share it. The other totals still work.",
         },
         {
           q: "How many videos does the analysis cover?",

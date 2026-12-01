@@ -35,7 +35,7 @@ export default function Page() {
       tool={tool}
       heading="YouTube Comment Finder"
       intro="Search the comments on any YouTube video for a word or phrase. Paste a video or Shorts link, type what you remember, and get the matching comments with likes, reply counts and dates."
-      updated="November 30, 2026"
+      updated="December 1, 2026"
       afterTool={
         <p>
           YouTube lets you sort a video&apos;s comments, but it gives viewers no search box for them. This tool sends your word or phrase
@@ -180,7 +180,7 @@ export default function Page() {
                 </li>
                 <li>
                   <strong>A recent comment:</strong> on the web, use &quot;Sort by&quot; above the comments and choose &quot;Newest
-                  first&quot;. YouTube suggests the same thing when you can&apos;t see your comment under &quot;Top comments&quot;.
+                  first&quot;. A new comment may not appear under &quot;Top comments&quot;.
                 </li>
                 <li>
                   <strong>Ctrl+F in your browser</strong> (Cmd+F on a Mac): this only searches the comments already loaded on the page.
@@ -188,12 +188,12 @@ export default function Page() {
                   until you open each thread.
                 </li>
                 <li>
-                  <strong>A comment on your own video:</strong> YouTube Studio has a comment search for creators, under Community. On a
-                  computer it matches keywords and topics, with a query of up to 100 characters. YouTube&apos;s{" "}
+                  <strong>A comment on your own video:</strong> YouTube Studio lets creators filter and search the comments on their own
+                  channel, under Community. YouTube&apos;s{" "}
                   <a href={STUDIO_HELP} target="_blank" rel="noopener noreferrer">
-                    help page for it
+                    help page on managing comments
                   </a>{" "}
-                  says plainly: &quot;You cannot search for comments from specific users.&quot;
+                  explains the filters.
                 </li>
               </ul>
               <p>

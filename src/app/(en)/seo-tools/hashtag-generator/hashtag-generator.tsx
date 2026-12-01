@@ -39,7 +39,7 @@ export function HashtagGenerator() {
               ))}
             </ul>
             <p className="mt-4 text-xs text-muted">
-              Pick 3 — only the first three above the title are shown, and using more than 60 makes YouTube ignore all of them.
+              Pick a few. YouTube shows up to three of the most engaging hashtags above the title, and it ignores all of them if a video has more than 60.
             </p>
           </div>
         )}

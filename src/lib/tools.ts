@@ -99,8 +99,8 @@ export const tools: Tool[] = [
   { path: "/thumbnail-tools/thumbnail-tester", name: "Thumbnail Tester", summary: "Preview your thumbnail in feed, search, sidebar and mobile mockups.", hub: "thumbnail-tools", status: "live" },
   { path: "/thumbnail-tools/thumbnail-size-checker", name: "Thumbnail Size Checker", summary: "Check dimensions, aspect ratio and file size before uploading.", hub: "thumbnail-tools", status: "live" },
   { path: "/thumbnail-tools/thumbnail-a-b-preview", name: "Thumbnail A/B Preview", summary: "Compare two thumbnail versions side by side at every size.", hub: "thumbnail-tools", status: "live" },
-  { path: "/thumbnail-tools/profile-picture-downloader", name: "Profile Picture Downloader", summary: "Any channel's avatar in full resolution, up to 800px.", hub: "thumbnail-tools", status: "live" },
-  { path: "/thumbnail-tools/banner-downloader", name: "Banner Downloader", summary: "Any channel's banner art in HD — TV, desktop, tablet and mobile crops.", hub: "thumbnail-tools", status: "live" },
+  { path: "/thumbnail-tools/profile-picture-downloader", name: "Profile Picture Downloader", summary: "Any channel's avatar at 176, 400 or 800 pixels.", hub: "thumbnail-tools", status: "live" },
+  { path: "/thumbnail-tools/banner-downloader", name: "Banner Downloader", summary: "Any channel's banner in full size plus TV, desktop, tablet and mobile crops.", hub: "thumbnail-tools", status: "live" },
 
   // SEO
   { path: "/seo-tools/tag-extractor", name: "Tag Extractor", summary: "See the tags, title keywords and hashtags of any public video.", hub: "seo-tools", status: "live" },
@@ -121,7 +121,7 @@ export const tools: Tool[] = [
   { path: "/revenue-calculator/live-stream-earnings-calculator", name: "Live Stream Earnings Calculator", summary: "Estimate live income from ads, Super Chat and memberships, cuts included.", hub: "revenue-calculator", status: "live" },
 
   // Transcripts
-  { path: "/transcript-tools/transcript-extractor", name: "Transcript Extractor", summary: "Get a transcript as text, SRT or VTT.", hub: "transcript-tools", status: "live" },
+  { path: "/transcript-tools/transcript-extractor", name: "Transcript Extractor", summary: "Turn a pasted transcript into text, SRT or VTT.", hub: "transcript-tools", status: "live" },
   { path: "/transcript-tools/transcript-summarizer", name: "Transcript Summarizer", summary: "AI summary and key points from a transcript.", hub: "transcript-tools", status: "live" },
   { path: "/transcript-tools/timestamp-generator", name: "Timestamp Generator", summary: "Chapters in YouTube's 0:00 format from a transcript.", hub: "transcript-tools", status: "live" },
 

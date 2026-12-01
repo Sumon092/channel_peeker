@@ -23,7 +23,7 @@ export function KeywordTool({ mode, placeholder, emptyNote }: { mode: "research"
         submitLabel="Find keywords"
         loading={state.status === "loading"}
         autoRun
-        note="Free, no account. Phrases come from YouTube's public search suggestions — nothing is sent to AI."
+        note="Free, no account. Phrases come from YouTube's public search suggestions. Nothing is sent to AI."
         onSubmit={(topic) => run({ q: topic, mode })}
       />
 
@@ -50,8 +50,8 @@ export function KeywordTool({ mode, placeholder, emptyNote }: { mode: "research"
               </ul>
             )}
             <p className="mt-4 text-xs text-muted">
-              Real phrases from YouTube&apos;s search suggestions — what people actually type. Google doesn&apos;t publish exact search
-              volumes for YouTube, and we won&apos;t invent them.
+              Phrases from YouTube&apos;s search suggestions, which YouTube calls predictions. They show what people tend to search
+              for, not how often. YouTube doesn&apos;t publish search volume, and we won&apos;t invent it.
             </p>
           </div>
         )}

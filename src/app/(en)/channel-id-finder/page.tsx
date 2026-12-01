@@ -38,7 +38,7 @@ export default function Page() {
       tool={tool}
       heading="YouTube Channel ID Finder"
       intro="Paste a @handle, a channel link or any video from the channel, and get its channel ID: the 24-character code starting with UC that stays the same when the handle or name changes."
-      updated="November 30, 2026"
+      updated="December 1, 2026"
       afterTool={
         <p>
           YouTube shows you a channel&apos;s name and @handle, but not its ID. Many apps, plugins and API calls only accept the ID. This
@@ -160,7 +160,7 @@ export default function Page() {
                   Legacy username
                 </th>
                 <td>youtube.com/user/YouTube</td>
-                <td>No. Only older channels have one, and newer channels have none.</td>
+                <td>YouTube&apos;s help doesn&apos;t describe a way to change it. Only older channels have one.</td>
               </tr>
             </tbody>
           </table>

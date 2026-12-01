@@ -46,7 +46,7 @@ export default function Page() {
       dataBadge="Runs in your browser"
       heading="YouTube Playlist ID Finder"
       intro="Paste a YouTube playlist link, or the link of a video you opened from a playlist, and get the playlist ID and a clean playlist URL you can copy."
-      updated="November 30, 2026"
+      updated="December 1, 2026"
       afterTool={
         <p>
           The playlist ID is the part of a YouTube link that follows <code>list=</code>. It is easy to see on a playlist page and easy to get wrong
@@ -384,7 +384,7 @@ export default function Page() {
         },
         {
           q: "Why does the tool say there is no playlist in my link?",
-          a: "The link is a valid YouTube link but has no list= part, or the value after list= isn't a full playlist ID. This happens with plain video links, channel links, and the Watch later and Liked videos lists.",
+          a: "The link is a valid YouTube link but has no list= part, or the value after list= isn't a full playlist ID. This happens with plain video links, channel links, and the Watch later and Liked videos lists. A playlist page link whose list= value isn't a full ID gets a \"couldn't recognize\" message instead.",
         },
         {
           q: "Does the tool check that the playlist exists?",

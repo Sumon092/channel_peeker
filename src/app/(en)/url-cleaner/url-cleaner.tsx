@@ -86,8 +86,8 @@ export function UrlCleaner() {
           )}
           <p className="text-xs text-muted">
             {result.removed.length > 0
-              ? `Removed: ${result.removed.map((r) => `${r}=`).join(", ")} — kept only the video, playlist and timestamp.`
-              : "That link was already clean — nothing to remove."}
+              ? `Removed: ${result.removed.map((r) => `${r}=`).join(", ")}. Kept only the video, playlist and timestamp.`
+              : "That link was already clean. Nothing to remove."}
           </p>
         </div>
       )}

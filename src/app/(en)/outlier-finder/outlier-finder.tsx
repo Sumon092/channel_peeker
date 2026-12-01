@@ -99,13 +99,15 @@ function ResultCard({ channel: c, videos, medians, fetchedAt }: Result) {
       {!derived && (
         <p className="mt-4 rounded-xl bg-surface-2 px-4 py-3 text-sm text-muted">
           Outlier multipliers (views vs the channel&apos;s median) are channelpeeker estimates and aren&apos;t enabled yet. Until then,
-          here are the channel&apos;s top recent videos by views — YouTube&apos;s own figures.
+          here are the channel&apos;s top recent videos by views, using YouTube&apos;s own figures.
         </p>
       )}
 
       {shown.length === 0 ? (
         <p className="mt-4 rounded-xl bg-surface-2 px-4 py-3 text-sm text-muted">
-          No recent video beats the channel&apos;s median by {threshold}× — performance is steady. Try a lower threshold.
+          {derived
+            ? `No recent video beats the channel's median by ${threshold}×, so performance is steady. Try a lower threshold.`
+            : "This channel has no recent public videos with a view count to list."}
         </p>
       ) : (
         <ul className="mt-4 space-y-3">
@@ -115,7 +117,7 @@ function ResultCard({ channel: c, videos, medians, fetchedAt }: Result) {
                 href={`https://www.youtube.com/watch?v=${v.id}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${v.title} — opens on YouTube in a new tab`}
+                aria-label={`${v.title} (opens on YouTube in a new tab)`}
                 className="relative h-12 w-[86px] shrink-0 overflow-hidden rounded-md bg-surface-2"
               >
                 {v.thumbnailUrl && <Image src={v.thumbnailUrl} alt="" fill sizes="86px" className="object-cover" />}

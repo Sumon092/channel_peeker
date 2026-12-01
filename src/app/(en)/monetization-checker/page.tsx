@@ -38,7 +38,7 @@ export default function Page() {
       tool={tool}
       heading="YouTube Monetization Checker"
       intro="Find out whether a YouTube channel meets the Partner Program requirements, and what its public signals say about monetization. Paste a channel link, @handle or video link."
-      updated="November 27, 2026"
+      updated="December 1, 2026"
       afterTool={
         <p>
           One thing to know before you start: YouTube doesn&apos;t publish whether a channel is monetized. Only the owner can see that
@@ -103,6 +103,7 @@ export default function Page() {
               <li>
                 <strong>Estimated monthly earnings:</strong> $22.9K – $91.6K, labelled &quot;Estimate, not a payout&quot;. It&apos;s based on
                 the views of the 11 videos uploaded in the last 30 days, assuming a mixed niche and a US, UK, Canadian or Australian audience.
+                Long-form and Shorts estimates are added together into this one figure; the earnings estimator shows them separately.
                 It only appears when a channel meets the public ad revenue requirements. Otherwise the box says &quot;Not shown: this channel
                 doesn&apos;t meet the public ad revenue requirements.&quot;
               </li>
@@ -372,8 +373,9 @@ export default function Page() {
                 audience size.
               </p>
               <p>
-                Earnings are usually measured as RPM (revenue per mille): what a creator earns for every 1,000 views after YouTube&apos;s
-                share, across all their views, including ones with no ads.
+                YouTube measures earnings as RPM (revenue per mille): what a creator earns for every 1,000 views after YouTube&apos;s
+                share, across all their views, including ones with no ads. YouTube&apos;s RPM counts every revenue source, such as
+                memberships and Premium. The table below covers ad revenue only, so a real RPM in YouTube Studio is usually a little higher.
               </p>
               <table>
                 <caption className="caption-bottom pt-2 text-left text-sm text-muted">
@@ -382,7 +384,7 @@ export default function Page() {
                 <thead>
                   <tr>
                     <th scope="col">Niche</th>
-                    <th scope="col">Estimated RPM range (US$ per 1,000 views)</th>
+                    <th scope="col">Estimated ad-only RPM (US$ per 1,000 views)</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -392,7 +394,7 @@ export default function Page() {
                       <tr key={n.id}>
                         <th scope="row">{n.name}</th>
                         <td className="tabular-nums">
-                          {usd2(r.low)} – {usd2(r.high)}
+                          {usd2(r.low)} to {usd2(r.high)}
                         </td>
                       </tr>
                     );
@@ -400,7 +402,7 @@ export default function Page() {
                 </tbody>
               </table>
               <p>
-                These are estimates, not payouts. Your real RPM depends on your audience&apos;s location, video length, season and how many
+                These are this tool&apos;s assumptions, not payouts or YouTube figures. Your real RPM depends on your audience&apos;s location, video length, season and how many
                 ads your videos show.
               </p>
               <p>
@@ -514,7 +516,7 @@ export default function Page() {
         },
         {
           q: "How much does a monetized channel earn?",
-          a: "It varies hugely by topic, audience location and video length. Finance and tech channels can earn many times more per view than entertainment channels. Our earnings estimator gives you a realistic range.",
+          a: "It varies hugely by topic, audience location and video length. Finance and tech channels can earn many times more per view than entertainment channels. Our earnings estimator gives a rough range based on its stated assumptions.",
           link: { text: "earnings estimator", href: "/revenue-calculator/channel-earnings-estimator" },
         },
         {

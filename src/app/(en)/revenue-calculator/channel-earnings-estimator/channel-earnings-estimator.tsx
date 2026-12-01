@@ -137,8 +137,8 @@ function ResultCard({ channel: c, views30dLong, views30dShorts, uploads30d, fetc
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs leading-relaxed text-muted">
-          channelpeeker estimate from the last 30 days&apos; upload views and our published CPM table — assumes the channel is monetized
-          (check with the Monetization Checker) and excludes memberships and sponsorships.
+          channelpeeker estimate from views on videos published in the last 30 days and our published CPM table. It assumes the channel
+          is monetized (check with the Monetization Checker) and excludes memberships and sponsorships.
         </p>
         <FetchedAt iso={fetchedAt} />
       </div>

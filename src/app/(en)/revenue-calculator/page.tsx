@@ -30,10 +30,10 @@ export default function Page() {
   return (
     <ToolPage
       tool={tool}
-      dataBadge="Math shown, nothing invented"
+      dataBadge="Math shown, assumptions labelled"
       heading="YouTube Revenue Calculator"
       intro="Estimate what a channel earns from ads on long-form videos. Enter monthly views, pick a niche and an audience, and get a low to high range with every step of the math shown."
-      updated="November 30, 2026"
+      updated="December 1, 2026"
       afterTool={
         <p>
           Nobody outside a channel can see what it really earns. YouTube shows that only to the owner. So this calculator doesn&apos;t
@@ -127,7 +127,7 @@ export default function Page() {
               you set anything from 1 to 100. Your real figure is in YouTube Studio (see below).
             </li>
             <li>
-              <strong>The CPM ranges are our estimates.</strong> CPM is what advertisers pay per 1,000 views that carried an ad. YouTube
+              <strong>The CPM ranges are our estimates.</strong> Here CPM means what advertisers pay per 1,000 views that carried an ad, which YouTube calls playback-based CPM. YouTube
               doesn&apos;t publish CPMs by topic, and no outside source can measure them reliably. The ranges below are broad working
               numbers that we review every quarter (last reviewed November 2026). They are not YouTube data.
             </li>
@@ -313,7 +313,7 @@ export default function Page() {
               <p>
                 The calculator goes from views to money, but you can turn it around by hand. Divide your goal by the &quot;per 1,000
                 views&quot; figure for your niche, then multiply by 1,000. For $1,000 a month in the mixed niche at default settings,
-                that&apos;s $1,000 ÷ $2.64 × 1,000 at the high end and $1,000 ÷ $0.66 × 1,000 at the low end: roughly 379,000 to 1,520,000
+                that&apos;s $1,000 ÷ $2.64 × 1,000 at the high end and $1,000 ÷ $0.66 × 1,000 at the low end: roughly 379,000 to 1,515,000
                 views a month. Enter either number to check it. It&apos;s a wide gap, and that&apos;s the honest answer for a channel
                 with no revenue history.
               </p>
@@ -333,7 +333,8 @@ export default function Page() {
                   <a href={SHORTS_HELP} target="_blank" rel="noopener noreferrer">
                     Shorts monetization policies
                   </a>{" "}
-                  explain. Use the <Link href="/revenue-calculator/shorts-revenue-calculator">Shorts revenue calculator</Link>.
+                  explain. From February 1, 2027, a channel also needs 10 million qualified Shorts views in the last 90 days to earn
+                  from the pool each month. Use the <Link href="/revenue-calculator/shorts-revenue-calculator">Shorts revenue calculator</Link>.
                 </li>
                 <li>
                   <strong>Live streams.</strong> Ads, Super Chat and memberships together. YouTube pays 70% of net revenue from
@@ -402,7 +403,7 @@ export default function Page() {
         },
         {
           q: "How much is 1 million YouTube views worth?",
-          a: "It depends on the niche and audience you choose. With the default settings, 1,000,000 monthly views gives an estimate of $660 to $2,640, which the result shows as $660 to $2.6K. The same views in the finance niche give $4,950 to $13,200. With the music niche and the lowest audience multiplier, it's $50 to $198. These are this tool's assumptions, not YouTube figures.",
+          a: "It depends on the niche and audience you choose. With the default settings, 1,000,000 monthly views gives an estimate of $660 to $2,640, which the result shows as $660 to $2.6K. The same views in the finance niche give $4,950 to $13,200 (shown as $5K to $13.2K). With the music niche and the lowest audience multiplier, it's $50 to $198. These are this tool's assumptions, not YouTube figures.",
         },
         {
           q: "Is this the same number I'll see in YouTube Studio?",
@@ -437,7 +438,7 @@ export default function Page() {
         },
         {
           q: "How many views do I need before YouTube pays me?",
-          a: "There's no view count that switches payment on. A channel has to join the YouTube Partner Program first, which today takes 1,000 subscribers plus 4,000 watch hours in the last 12 months or 10 million Shorts views in the last 90 days. The watch hour and Shorts targets double for new applicants on February 1, 2027. Our monetization checker has the details.",
+          a: "There's no view count that switches payment on. A channel has to join the YouTube Partner Program first, which today takes 1,000 subscribers plus 4,000 qualified watch hours in the last 12 months or 10 million qualified Shorts views in the last 90 days. From February 1, 2027, new applicants need 8,000 hours or 20 million Shorts views instead. Our monetization checker has the details.",
           link: { text: "monetization checker", href: "/monetization-checker" },
         },
         {

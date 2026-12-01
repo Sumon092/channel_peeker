@@ -39,9 +39,9 @@ export function SponsorshipRateCalculator() {
       )}
 
       <p className="mt-4 text-xs leading-relaxed text-muted">
-        The math: expected views ÷ 1,000 × ${SPONSOR_CPM_LOW}–${SPONSOR_CPM_HIGH} (typical sponsor CPM for a dedicated integration);
-        mentions price at roughly 40–50% of that. A channelpeeker estimate — niche fit, audience trust and exclusivity can move rates well
-        outside this range, in both directions.
+        The math: expected views ÷ 1,000 × ${SPONSOR_CPM_LOW} to ${SPONSOR_CPM_HIGH} for a dedicated integration; mentions are priced at
+        40% to 50% of that. These rates are this tool&apos;s assumptions, not published market figures. Niche fit, audience trust and
+        exclusivity can move a real deal well outside this range, in both directions.
       </p>
     </div>
   );

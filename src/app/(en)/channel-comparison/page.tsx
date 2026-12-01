@@ -48,7 +48,7 @@ export default function Page() {
       tool={tool}
       heading="YouTube Channel Comparison"
       intro="Put 2 to 4 YouTube channels next to each other and compare their subscribers, total views, video count, creation date and country. Paste a @handle or channel link for each one to get started."
-      updated="November 30, 2026"
+      updated="December 1, 2026"
       afterTool={
         <p>
           This is a plain comparison of the public numbers YouTube publishes for every channel. Each channel gets a column, each number
@@ -210,7 +210,8 @@ export default function Page() {
           <p>
             Views of all the channel&apos;s videos added together, over its whole life. YouTube&apos;s documentation says this covers
             every format (long-form videos, live streams and Shorts) and that a view is counted &quot;the moment a video begins to
-            play&quot;, autoplay included. Two things follow. A channel that posts a lot of Shorts can pile up a very large total quickly.
+            play&quot;, autoplay included. Since November 2026 it also includes co-views, YouTube&apos;s estimate of people watching
+            together on a TV screen. Two things follow. A channel that posts a lot of Shorts can pile up a very large total quickly.
             And an old channel has had more years to collect views. The total is exact, but the table shortens it for display.
           </p>
           <h3>Videos</h3>
@@ -260,8 +261,8 @@ export default function Page() {
                   <Link href="/channel-analyzer" className="font-medium text-accent-strong underline">
                     Channel Analyzer
                   </Link>{" "}
-                  reads one channel&apos;s recent uploads and shows its median views, like rate and how many videos it posted in the last
-                  90 days. Run it on each channel you compared.
+                  reads one channel&apos;s newest 50 uploads and shows how many it posted in the last 90 days, a views per upload chart
+                  and its most viewed recent videos. Run it on each channel you compared.
                 </li>
               </ul>
             </>
@@ -340,7 +341,7 @@ export default function Page() {
         },
         {
           q: "What can I paste into the boxes?",
-          a: "A @handle (with or without the @), a youtube.com/@handle link, a youtube.com/channel/UC... link, a bare channel ID, an old youtube.com/user/ link, or a link to any video, Short or live stream from the channel. Old /c/ custom links, playlist links and channel names typed as plain words don't work.",
+          a: "A @handle (with or without the @), a youtube.com/@handle link, a youtube.com/channel/UC... link, a bare channel ID, an old youtube.com/user/ link, or a link to any video, Short or live stream from the channel. Old /c/ custom links, playlist links and channel names with spaces don't work.",
         },
         {
           q: "Why do subscriber counts have a ≈ sign?",

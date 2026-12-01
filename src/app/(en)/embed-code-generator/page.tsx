@@ -64,7 +64,7 @@ export default function Page() {
       dataBadge="Runs in your browser"
       heading="YouTube Embed Code Generator"
       intro="Paste a YouTube video link and copy iframe code that scales to any screen. You can switch on privacy-enhanced mode and choose the second where the video starts."
-      updated="November 30, 2026"
+      updated="December 1, 2026"
       afterTool={
         <p>
           YouTube&apos;s own Share menu gives you a fixed-size player. On a narrow phone screen a fixed player can stick out past the edge
@@ -207,14 +207,13 @@ export default function Page() {
                   Viewers are sent back to YouTube when they press play.
                 </li>
                 <li>
-                  <strong>Error 153.</strong> YouTube blocks playback when the embedding page doesn&apos;t say where it is, which
-                  browsers do through the Referer header. The code from this tool already sets the{" "}
+                  <strong>Error 153.</strong> YouTube&apos;s help page on embedding says playback is blocked with this error when the
+                  request carries no HTTP Referer, the header that tells YouTube which page the player is on. The code from this tool already sets the{" "}
                   <a href={REFERER_POLICY} target="_blank" rel="noopener noreferrer">
                     referrer policy YouTube recommends
                   </a>
-                  . If you still see the error, check that your site or a privacy plugin isn&apos;t sending a no-referrer policy. You
-                  will also see it if you open the HTML file straight from your computer or put the embed address in the address bar,
-                  because there is no surrounding web page in either case.
+                  . If you still see the error, check that your site or a privacy plugin isn&apos;t sending a no-referrer policy. Opening
+                  the HTML file straight from your computer can also cause it, because a local file has no web address to send.
                 </li>
                 <li>
                   <strong>The video is private or was deleted.</strong> The tool builds code for any valid-looking ID. It doesn&apos;t
@@ -305,7 +304,7 @@ export default function Page() {
         },
         {
           q: "Why does my embed show Error 153?",
-          a: "YouTube shows it when the page holding the player doesn't send a Referer header. The code from this tool sets the referrer policy YouTube recommends, so look for a no-referrer setting on your site or in a plugin. Opening the HTML file straight from your computer causes it too.",
+          a: "YouTube's help page on embedding says it appears when the request for the player carries no HTTP Referer. The code from this tool sets the referrer policy YouTube recommends, so look for a no-referrer setting on your site or in a plugin. Opening the HTML file straight from your computer can cause it too.",
           link: { text: "the referrer policy YouTube recommends", href: REFERER_POLICY },
         },
         {

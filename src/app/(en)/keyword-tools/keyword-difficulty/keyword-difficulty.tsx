@@ -22,7 +22,7 @@ export function KeywordDifficulty() {
         placeholder="e.g. home espresso setup"
         submitLabel="Check difficulty"
         loading={state.status === "loading"}
-        note="Free, no account. We look at the channels currently ranking for your keyword on YouTube — nothing is sent to AI."
+        note="Free, no account. We look at the channels currently ranking for your keyword on YouTube. Nothing is sent to AI."
         onSubmit={(topic) => run({ q: topic })}
       />
 
@@ -79,7 +79,7 @@ function ResultCard({ q, results, difficulty, fetchedAt }: Result) {
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-muted">
-          Search results refresh weekly to respect YouTube&apos;s API limits — rankings shown may be up to 7 days old.
+          Search results refresh weekly to respect YouTube&apos;s API limits, so rankings shown may be up to 7 days old.
         </p>
         <FetchedAt iso={fetchedAt} />
       </div>

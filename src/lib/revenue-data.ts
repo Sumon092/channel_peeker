@@ -64,8 +64,8 @@ export const SPONSOR_CPM_HIGH = 50;
 export const CREATOR_SHARE_FAN_FUNDING = 0.7;
 
 /**
- * Live stream ad CPMs typically run below long-form VOD CPMs — fewer ad slots
- * and lower advertiser demand. Multiplier applied to the niche CPM range.
+ * This tool's assumption that live stream ad CPMs are about half of long-form CPMs.
+ * YouTube publishes no live ad rates. Multiplier applied to the niche CPM range.
  */
 export const LIVE_CPM_MULTIPLIER = 0.5;
 

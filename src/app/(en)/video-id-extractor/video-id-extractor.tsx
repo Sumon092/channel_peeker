@@ -25,7 +25,7 @@ export function VideoIdExtractor() {
         autoComplete="off"
         spellCheck={false}
         value={url}
-        placeholder="watch?v=…, youtu.be/…, /shorts/…, /embed/… — all work"
+        placeholder="watch?v=…, youtu.be/…, /shorts/…, /embed/… all work"
         onChange={(e) => setUrl(e.target.value)}
         className="mt-2 w-full field-pill px-5 py-3.5"
       />

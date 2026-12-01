@@ -2,6 +2,7 @@ import { readYouTubeInput } from "@/lib/api";
 import { AppError, errorResponse } from "@/lib/errors";
 import { enforceRateLimit } from "@/lib/rate-limit";
 import { getVideo } from "@/lib/youtube/videos";
+import { tagCharacters } from "@/lib/tag-limit";
 import type { VideoSummary } from "@/lib/youtube/types";
 
 type Status = "pass" | "warn" | "fail";
@@ -46,15 +47,15 @@ function buildChecks(v: VideoSummary): Check[] {
   const hasLink = /https?:\/\//.test(v.description);
   add("links", "Links in description", 5, hasLink ? "pass" : "warn", hasLink ? 5 : 2, hasLink ? "Links present (socials, related videos or sources)." : "No links — a missed chance to route viewers.");
 
-  const tagChars = v.tags.join(",").length;
+  const tagChars = tagCharacters(v.tags);
   if (v.tags.length > 0 && tagChars <= 500)
     add("tags", "Tags", 10, "pass", 10, `${v.tags.length} tags (${tagChars} of 500 characters). Minor ranking weight, but costs nothing.`);
   else if (v.tags.length === 0) add("tags", "Tags", 10, "warn", 4, "No tags. Their weight is small, but they help with misspellings and related topics.");
   else add("tags", "Tags", 10, "warn", 5, `Tags exceed the 500-character limit (${tagChars}); YouTube may ignore extras.`);
 
   const hashtags = (v.description.match(/#[\p{L}\p{N}_]{2,}/gu) ?? []).length + (v.title.match(/#[\p{L}\p{N}_]{2,}/gu) ?? []).length;
-  if (hashtags > 0 && hashtags <= 15) add("hashtags", "Hashtags", 10, "pass", 10, `${hashtags} hashtag${hashtags === 1 ? "" : "s"} — the first 3 show above the title.`);
-  else if (hashtags === 0) add("hashtags", "Hashtags", 10, "warn", 5, "No hashtags. Up to 3 show above the title and aid discovery slightly.");
+  if (hashtags > 0 && hashtags <= 15) add("hashtags", "Hashtags", 10, "pass", 10, `${hashtags} hashtag${hashtags === 1 ? "" : "s"}. YouTube may show up to three of them above the title.`);
+  else if (hashtags === 0) add("hashtags", "Hashtags", 10, "warn", 5, "No hashtags. YouTube can show up to three hashtags above the title.");
   else add("hashtags", "Hashtags", 10, "warn", 2, `${hashtags} hashtags — over 60 and YouTube ignores all of them; keep it to a relevant few.`);
 
   add(

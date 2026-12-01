@@ -4,10 +4,13 @@ import { CircleCheck, CircleX, TriangleAlert, Upload } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useId, useState } from "react";
 
-const RECOMMENDED = { width: 1280, height: 720 };
-const MIN_WIDTH = 640;
-const MAX_BYTES = 2 * 1024 * 1024;
-const TYPES = ["image/jpeg", "image/png", "image/gif", "image/webp"];
+// YouTube Help, "Add custom thumbnails" (answer 72431), checked December 1, 2026: recommended 3840×2160 for videos and
+// 2160×3840 for Shorts, minimum width 640 (videos) or height 640 (Shorts), formats "such as JPG or PNG", 50 MB from a computer.
+const RECOMMENDED_LONG = 3840;
+const RECOMMENDED_SHORT = 2160;
+const MIN_SIDE = 640;
+const MAX_BYTES = 50 * 1024 * 1024;
+const NAMED_TYPES = ["image/jpeg", "image/png"];
 
 interface Checked {
   name: string;
@@ -25,27 +28,45 @@ const fmtBytes = (b: number) => (b >= 1024 * 1024 ? `${(b / 1024 / 1024).toFixed
 function checks(c: Checked): { status: Status; text: string }[] {
   const ratio = c.width / c.height;
   const is169 = Math.abs(ratio - 16 / 9) < 0.01;
+  const is916 = Math.abs(ratio - 9 / 16) < 0.01;
+  const vertical = c.height > c.width;
+  // Shorts thumbnails are judged on height, video thumbnails on width.
+  const minSide = vertical ? c.height : c.width;
+  const big = vertical ? c.width >= RECOMMENDED_SHORT && c.height >= RECOMMENDED_LONG : c.width >= RECOMMENDED_LONG && c.height >= RECOMMENDED_SHORT;
+  const rec = vertical ? `${RECOMMENDED_SHORT}×${RECOMMENDED_LONG}` : `${RECOMMENDED_LONG}×${RECOMMENDED_SHORT}`;
+  const kind = vertical ? "Shorts" : "video";
+  const side = vertical ? "height" : "width";
+  const typeName = c.type ? c.type.replace("image/", "").toUpperCase() : "Unknown";
   return [
     {
-      status: c.width === RECOMMENDED.width && c.height === RECOMMENDED.height ? "pass" : c.width >= MIN_WIDTH ? "warn" : "fail",
+      status: minSide < MIN_SIDE ? "fail" : big ? "pass" : "warn",
       text:
-        c.width === RECOMMENDED.width && c.height === RECOMMENDED.height
-          ? `${c.width}×${c.height} — YouTube's recommended size`
-          : c.width >= MIN_WIDTH
-            ? `${c.width}×${c.height} — accepted, but ${RECOMMENDED.width}×${RECOMMENDED.height} is recommended`
-            : `${c.width}×${c.height} — below YouTube's ${MIN_WIDTH}px minimum width`,
+        minSide < MIN_SIDE
+          ? `${c.width}×${c.height}: below YouTube's minimum ${side} of ${MIN_SIDE} pixels for ${kind} thumbnails`
+          : big
+            ? `${c.width}×${c.height}: meets YouTube's recommended ${rec} for ${kind} thumbnails`
+            : `${c.width}×${c.height}: accepted, but YouTube recommends ${rec} for ${kind} thumbnails and says larger is better`,
     },
     {
-      status: is169 ? "pass" : "warn",
-      text: is169 ? "16:9 aspect ratio — fills the player frame" : `Aspect ratio ${ratio.toFixed(2)}:1 — YouTube pads or crops anything that isn't 16:9`,
+      status: is169 || is916 ? "pass" : "warn",
+      text: is169
+        ? "16:9 aspect ratio, which YouTube recommends for video thumbnails"
+        : is916
+          ? "9:16 aspect ratio, which YouTube recommends for Shorts thumbnails"
+          : `Aspect ratio ${ratio.toFixed(2)}:1. YouTube recommends 16:9 for videos and 9:16 for Shorts`,
     },
     {
       status: c.bytes <= MAX_BYTES ? "pass" : "fail",
-      text: c.bytes <= MAX_BYTES ? `${fmtBytes(c.bytes)} — under the 2 MB limit` : `${fmtBytes(c.bytes)} — over YouTube's 2 MB limit, it will be rejected`,
+      text:
+        c.bytes <= MAX_BYTES
+          ? `${fmtBytes(c.bytes)}: under YouTube's 50 MB limit for uploads from a computer`
+          : `${fmtBytes(c.bytes)}: over YouTube's 50 MB limit for uploads from a computer`,
     },
     {
-      status: TYPES.includes(c.type) ? "pass" : "fail",
-      text: TYPES.includes(c.type) ? `${c.type.replace("image/", "").toUpperCase()} format — accepted` : `${c.type || "Unknown"} — YouTube accepts JPG, PNG, GIF and WebP`,
+      status: NAMED_TYPES.includes(c.type) ? "pass" : "warn",
+      text: NAMED_TYPES.includes(c.type)
+        ? `${typeName} format, one YouTube names`
+        : `${typeName} format. YouTube names JPG and PNG, so convert to one of those to be safe`,
     },
   ];
 }
@@ -86,7 +107,7 @@ export function ThumbnailSizeChecker() {
       >
         <Upload className="h-6 w-6 text-muted" aria-hidden="true" />
         <span className="font-medium">Choose your thumbnail image</span>
-        <span className="text-sm text-muted">Checked right here in your browser — never uploaded</span>
+        <span className="text-sm text-muted">Checked right here in your browser, never uploaded</span>
         <input id={id} type="file" accept="image/*" className="sr-only" onChange={(e) => onFile(e.target.files?.[0])} />
       </label>
 

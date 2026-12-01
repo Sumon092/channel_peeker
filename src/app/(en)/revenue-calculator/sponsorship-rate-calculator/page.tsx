@@ -45,10 +45,10 @@ export default function Page() {
   return (
     <ToolPage
       tool={tool}
-      dataBadge="Math shown, nothing invented"
+      dataBadge="Math shown, assumptions labelled"
       heading="YouTube Sponsorship Rate Calculator"
       intro="Type the views a normal video of yours gets in its first 30 days. You get a starting price range for a sponsored segment and for a short mention, with the sum shown."
-      updated="November 30, 2026"
+      updated="December 1, 2026"
       afterTool={
         <p>
           Nobody publishes an official price list for YouTube sponsorships. YouTube doesn&apos;t set the fee and doesn&apos;t take part in
@@ -199,15 +199,15 @@ export default function Page() {
               <p>
                 Here is why the middle value matters. Five videos got 6,000, 7,500, 8,000, 9,500 and 64,000 views. The mean is 95,000 ÷ 5
                 = 19,000, and the calculator turns that into $380 to $950. The middle value is 8,000, which gives $160 to $400. Four of the
-                five videos would have delivered under half of what the higher quote implies.
+                five videos got well under the 19,000 views the higher quote assumes.
               </p>
               <p>
                 Your own per-video view counts are in YouTube Studio. For a quick outside view, our{" "}
                 <Link href="/channel-analyzer" className="font-medium text-accent-strong underline">
                   Channel Analyzer
                 </Link>{" "}
-                shows the median views of a channel&apos;s recent long-form videos. That figure is views to date, not views at day 30, so
-                it runs a little high for older uploads.
+                shows a channel&apos;s recent uploads and their views, so you can pick the middle value yourself. Those are views to date,
+                not views at day 30, so they run a little high for older uploads.
               </p>
             </>
           ),

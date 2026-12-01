@@ -38,8 +38,8 @@ export default function Page() {
     <ToolPage
       tool={tool}
       heading="YouTube Comment Picker"
-      intro="Pick random giveaway winners from the comments on any public YouTube video. Paste the link, set your entry rules, and draw up to 5 winners. The draw runs in your browser, so nobody can tilt it."
-      updated="November 30, 2026"
+      intro="Pick random giveaway winners from the comments on any public YouTube video. Paste the link, set your entry rules, and draw up to 5 winners. The draw runs in your browser, so we can&apos;t steer it."
+      updated="December 1, 2026"
       afterTool={
         <p>
           Scrolling through the comments and stopping on one isn&apos;t random, and your viewers know it. This picker loads the newest 500
@@ -79,8 +79,8 @@ export default function Page() {
             </p>
             <ul>
               <li>
-                <strong>Video line:</strong> thumbnail, title, channel name and &quot;500 top-level comments loaded (newest 500, the video
-                has more)&quot;. That last note appears whenever a video has more comments than the tool loaded. If it&apos;s missing,
+                <strong>Video line:</strong> thumbnail, title, channel name and &quot;500 top-level comments loaded&quot;, followed by a note
+                that these are the newest 500 and the video has more. That note appears whenever a video has more comments than the tool loaded. If it&apos;s missing,
                 every published top-level comment is in.
               </li>
               <li>
@@ -182,7 +182,8 @@ export default function Page() {
           </p>
           <p>
             &quot;One entry per person&quot; runs second, on the comments that passed. It groups comments by the author&apos;s channel
-            address, not by display name, so two people who share a name stay separate. Because of the order, a person&apos;s off-topic
+            address, so two people who share a display name stay separate. (Only if YouTube returns no channel address does it fall back
+            to the display name.) Because of the order, a person&apos;s off-topic
             comment can&apos;t use up the slot their real entry earned. When someone has several qualifying comments, the newest one is kept
             and shown if they win.
           </p>
@@ -248,15 +249,15 @@ export default function Page() {
                   <strong>Entry must be free.</strong> The page adds a reminder to check your local lottery laws.
                 </li>
                 <li>
-                  <strong>No trading in metrics.</strong> You may not manipulate views, likes, dislikes or subscriber numbers to
+                  <strong>No metric manipulation.</strong> You may not manipulate views, likes, dislikes or subscriber numbers to
                   misrepresent real viewer engagement.
                 </li>
                 <li>
                   <strong>No claim on entries.</strong> You can&apos;t ask viewers to hand over all rights to what they submit.
                 </li>
                 <li>
-                  <strong>YouTube is not your partner.</strong> You can&apos;t suggest it is involved in or endorses the contest, and
-                  contests can&apos;t be run through ad units.
+                  <strong>YouTube is not your partner.</strong> You can&apos;t associate YouTube with your contest without its prior
+                  written consent, and contests can&apos;t be run through ad units.
                 </li>
                 <li>
                   <strong>You need written Official Rules.</strong> They must link to the YouTube Community Guidelines and say that entries

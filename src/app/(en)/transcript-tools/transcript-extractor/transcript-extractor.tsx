@@ -99,7 +99,7 @@ export function TranscriptExtractor() {
         placeholder={"0:00\nhey everyone welcome back\n0:04\ntoday we're looking at…"}
         className="mt-2.5 w-full field-area px-4 py-3 font-mono text-sm"
       />
-      <p className="mt-2 text-xs text-muted">Everything runs in your browser — the transcript is never uploaded.</p>
+      <p className="mt-2 text-xs text-muted">Everything runs in your browser. The transcript is never uploaded.</p>
 
       <div aria-live="polite">
       {outputs && (

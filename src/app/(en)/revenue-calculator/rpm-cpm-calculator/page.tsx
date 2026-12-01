@@ -42,7 +42,7 @@ export default function Page() {
       dataBadge="Math shown, nothing invented"
       heading="YouTube RPM & CPM Calculator"
       intro="Turn a CPM into the ad RPM you'd keep, or turn an RPM back into the CPM behind it. Enter your own numbers and see the ad earnings for any view count."
-      updated="November 30, 2026"
+      updated="December 1, 2026"
       afterTool={
         <p>
           YouTube Studio shows you a CPM and an RPM, and the gap between them confuses almost everyone. Two things sit between the two
@@ -311,8 +311,8 @@ export default function Page() {
                 and any later adjustments YouTube makes to estimated revenue.
               </li>
               <li>
-                <strong>Read shorthand.</strong> Type views as a full number, like 250000 or 250,000. Entries such as 250k or 1.5m
-                aren&apos;t understood. If the monetized views box is left empty it&apos;s treated as 1%, and anything above 100 is treated
+                <strong>Read shorthand.</strong> Type views as a full number, like 250000 or 250,000. Shorthand is misread: 250k
+                counts as 250 and 1.5m as 1. If the monetized views box is left empty it&apos;s treated as 1%, and anything above 100 is treated
                 as 100.
               </li>
               <li>

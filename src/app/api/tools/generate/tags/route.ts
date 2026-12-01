@@ -2,9 +2,7 @@ import { z } from "zod";
 import { cleanTopic, generateJson } from "@/lib/ai";
 import { AppError, errorResponse } from "@/lib/errors";
 import { enforceRateLimit } from "@/lib/rate-limit";
-
-/** YouTube accepts at most 500 characters of tags per video. */
-const TAG_LIMIT = 500;
+import { TAG_LIMIT, tagCharacters, tagCost } from "@/lib/tag-limit";
 
 export async function POST(req: Request) {
   try {
@@ -27,14 +25,15 @@ Answer with pure JSON: {"tags": ["...", "..."]}`,
       if (typeof raw !== "string") continue;
       const tag = raw.trim().toLowerCase().replace(/^#/, "").slice(0, 60);
       if (!tag || seen.has(tag)) continue;
-      // Keep the joined list inside YouTube's limit (commas count when pasted).
-      if (total + tag.length + (tags.length ? 1 : 0) > TAG_LIMIT) break;
+      // Keep the list inside YouTube's limit: commas count, and a tag with a space counts 2 extra for its quotation marks.
+      const cost = tagCost(tag) + (tags.length ? 1 : 0);
+      if (total + cost > TAG_LIMIT) break;
       seen.add(tag);
       tags.push(tag);
-      total += tag.length + (tags.length > 1 ? 1 : 0);
+      total += cost;
     }
     if (tags.length === 0) throw new AppError("upstream", "The AI returned no usable tags. Please try again.");
-    return Response.json({ tags, characters: tags.join(",").length, limit: TAG_LIMIT });
+    return Response.json({ tags, characters: tagCharacters(tags), limit: TAG_LIMIT });
   } catch (err) {
     return errorResponse(err);
   }

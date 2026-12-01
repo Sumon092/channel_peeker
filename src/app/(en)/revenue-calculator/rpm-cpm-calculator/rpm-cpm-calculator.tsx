@@ -115,7 +115,7 @@ export function RpmCpmCalculator() {
 
       <p className="mt-4 text-xs leading-relaxed text-muted">
         The math: RPM = CPM × monetized&nbsp;share × {CREATOR_SHARE} (YouTube&apos;s 55% long-form creator split). Real RPM also includes
-        memberships, Supers and Premium, so your true RPM is usually a bit higher than ads alone. This is arithmetic on numbers you provide —
+        memberships, Supers and Premium, so your true RPM is usually a bit higher than ads alone. This is arithmetic on numbers you provide,
         not an estimate of any specific channel.
       </p>
     </div>

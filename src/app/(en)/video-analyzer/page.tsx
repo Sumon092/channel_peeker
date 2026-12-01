@@ -48,7 +48,7 @@ export default function Page() {
       tool={tool}
       heading="YouTube Video Analyzer"
       intro="Paste a link to any public YouTube video or Short and see its views, likes, comments, length, tag count and caption status on one card, next to the channel that posted it."
-      updated="November 30, 2026"
+      updated="December 1, 2026"
       afterTool={
         <p>
           This is a YouTube video stats checker for videos you don&apos;t own. It reads the same public figures YouTube shows on the watch
@@ -171,8 +171,8 @@ export default function Page() {
               help page on engagement metrics
             </a>{" "}
             says &quot;Views are counted the moment a video starts to play across all formats&quot;, and that covers Shorts, long videos
-            and live streams. Since November 2026, the public count also includes an estimate of people watching together on a TV
-            screen. So a view tells you a playback started. It says nothing about how long it lasted.
+            and live streams. The API documentation adds that autoplay counts too. Since November 2026, the public count also includes
+            co-views, YouTube&apos;s estimate of people watching together on a TV screen. So a view tells you a playback started. It says nothing about how long it lasted.
           </p>
           <p>
             The tile is shortened to one decimal, so 1,842,457,001 becomes 1.8B. When you need the exact figure, click the thumbnail and
@@ -216,9 +216,9 @@ export default function Page() {
 
           <h3>Like rate, comment rate and the channel comparison</h3>
           <p>
-            A card can also carry three figures that we calculate ourselves. They are marked with an asterisk or the words
-            &quot;channelpeeker estimate&quot;, because they are our sums and not YouTube&apos;s numbers. If your card doesn&apos;t show
-            them, you can work out the first two in a few seconds.
+            The tool is built to add three figures that we calculate ourselves, marked with an asterisk or the words
+            &quot;channelpeeker estimate&quot;, because they are our sums and not YouTube&apos;s numbers. They are switched off for now,
+            so every card shows only YouTube&apos;s figures. You can work out the first two yourself in a few seconds.
           </p>
           <ul>
             <li>
@@ -358,7 +358,7 @@ export default function Page() {
                   <Link href="/outlier-finder" className="font-medium text-accent-strong underline">
                     Outlier Finder
                   </Link>{" "}
-                  lists a channel&apos;s videos that beat its own median.
+                  lists the most viewed of a channel&apos;s newest 50 uploads, so you can set a video against its own channel.
                 </li>
                 <li>
                   <strong>Compare like with like.</strong> Shorts and long videos are found and watched in different ways. Since October
@@ -425,7 +425,7 @@ export default function Page() {
         },
         {
           q: "What counts as a view on YouTube?",
-          a: "YouTube counts a public view the moment a video starts to play, for long videos, Shorts and live streams alike. Since November 2026, the public count also includes an estimate of people watching together on a TV.",
+          a: "YouTube counts a public view the moment a video starts to play, for long videos, Shorts and live streams alike, autoplay included. Since November 2026, the public count also includes co-views, an estimate of people watching together on a TV screen.",
           link: { text: "the moment a video starts to play", href: HELP_COUNTING },
         },
         {

@@ -34,7 +34,7 @@ export default function Page() {
       dataBadge="Runs in your browser"
       heading="YouTube Timestamp Link Generator"
       intro="Make a YouTube link with a start time, so the video opens at the moment you want to show. Paste a video, enter the start time and copy the link."
-      updated="November 30, 2026"
+      updated="December 1, 2026"
       afterTool={
         <p>
           Telling someone to &quot;skip to 12:40&quot; is easy to get wrong. A timestamp link carries the start time inside the link
@@ -131,7 +131,7 @@ export default function Page() {
               describes the Start at option
             </a>{" "}
             in the Share box, but it has no page that explains the <code>t</code> part of a link or lists the forms it accepts. That is why
-            this tool sticks to plain seconds, the same style YouTube&apos;s own Share box writes. It is also why we suggest testing a link
+            this tool sticks to plain whole seconds, the simplest form. It is also why we suggest testing a link
             before you rely on it.
           </p>
         </>
@@ -195,7 +195,7 @@ export default function Page() {
                   <a href={CLIPS_HELP} target="_blank" rel="noopener noreferrer">
                     Clips
                   </a>
-                  : a clip is 5 to 60 seconds long and gets its own link. You need to be signed in, and the channel can turn clipping off.
+                  : a clip is 5 to 60 seconds long and gets its own link. Clipping is on by default, but it can be turned off.
                 </li>
                 <li>
                   <strong>Clickable times in your own video&apos;s description.</strong> Those are chapters, and they follow different
@@ -267,7 +267,7 @@ export default function Page() {
         },
         {
           q: "Will the link work in the YouTube app and on TVs?",
-          a: "YouTube doesn't publish a list of where start times are honoured, so we can't promise it for every app and device. The links use the same format YouTube's own Share box produces. Open the link on the kind of device your viewers use to be sure.",
+          a: "YouTube doesn't publish a list of where start times are honoured, so we can't promise it for every app and device. Open the link on the kind of device your viewers use to be sure.",
         },
         {
           q: "Can I make a timestamp link for a YouTube Short?",

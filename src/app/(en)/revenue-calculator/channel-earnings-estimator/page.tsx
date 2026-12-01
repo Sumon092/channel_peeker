@@ -26,7 +26,7 @@ export const metadata = pageMetadata({
 /** What the result is built from: the first three rows are public YouTube data, the rest are this tool's assumptions. */
 const INPUT_ROWS: [string, string, string][] = [
   ["Videos published in the last 30 days", "YouTube (public)", "Taken from the channel's 50 newest public uploads."],
-  ["View count of each of those videos", "YouTube (public)", "The total each video has today, the same number shown under the video."],
+  ["View count of each of those videos", "YouTube (public)", "The total each video had when last fetched, the same counter shown under the video."],
   ["Length of each video", "YouTube (public)", "3 minutes or less is counted as a Short, anything longer as long-form."],
   ["Niche and main audience", "You choose", "The tool does not detect either one."],
   ["Share of views that show an ad", "Our assumption", "60% for long-form. YouTube publishes no such figure for a channel."],
@@ -40,7 +40,7 @@ export default function Page() {
       tool={tool}
       heading="YouTube Channel Earnings Estimator"
       intro="Paste a channel and get a rough monthly ad earnings range, worked out from the public views on the videos it published in the last 30 days. Long-form and Shorts are estimated separately, and every assumption is shown."
-      updated="November 30, 2026"
+      updated="December 1, 2026"
       afterTool={
         <p>
           Nobody outside a channel can see what it earns. YouTube shows revenue only to the owner, in YouTube Studio. What is public is
@@ -168,7 +168,8 @@ export default function Page() {
               page on engagement metrics
             </a>{" "}
             says public views are counted &quot;the moment a video starts to play&quot;, while Partner Program earnings are &quot;based
-            on &apos;engaged views&apos;&quot;. And not every view carries an ad. YouTube&apos;s{" "}
+            on &apos;engaged views&apos;&quot;. Since November 2026 the public count also includes YouTube&apos;s estimate of people
+            watching together on one TV. And not every view carries an ad. YouTube&apos;s{" "}
             <a href={RPM_HELP} target="_blank" rel="noopener noreferrer">
               ad revenue analytics page
             </a>{" "}
@@ -281,7 +282,8 @@ export default function Page() {
                     YouTube Partner Program
                   </a>
                   , YouTube asks for 1,000 subscribers and one of two things: 4,000 qualified watch hours in the last 12 months, or 10 million
-                  qualified Shorts views in the last 90 days. The channel must then pass a review. A channel outside the program earns no ad
+                  qualified Shorts views in the last 90 days (8,000 hours or 20 million Shorts views for new applicants from February 1, 2027).
+                  The channel must then pass a review. A channel outside the program earns no ad
                   revenue, whatever its views.
                 </li>
                 <li>
@@ -384,7 +386,7 @@ export default function Page() {
         },
         {
           q: "How accurate is this YouTube channel earnings estimator?",
-          a: "The view totals are YouTube's own and are exact at the time shown on the result. The money range is only as good as the assumptions: the niche and audience you pick, a 60% share of views with ads, and our rate table. Real earnings can fall outside the range in either direction, and can be zero if the channel isn't monetized.",
+          a: "The view totals are YouTube's own public counts, though cached figures can be a few hours old. The money range is only as good as the assumptions: the niche and audience you pick, a 60% share of views with ads, and our rate table. Real earnings can fall outside the range in either direction, and can be zero if the channel isn't monetized.",
         },
         {
           q: "Which views does the estimate use?",

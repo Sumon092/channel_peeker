@@ -91,7 +91,7 @@ function ResultCard({ video: v, availability: a, fetchedAt }: Result) {
             <p className="font-semibold text-good">No region restrictions set</p>
             <p className="mt-1 text-sm text-muted">
               The uploader (or their rights holders) hasn&apos;t limited this video to specific countries. It can still be unavailable
-              somewhere for other reasons — local law, YouTube availability, or age restriction.
+              somewhere for other reasons, such as local law, YouTube availability or age restriction.
             </p>
           </div>
         )}
@@ -119,7 +119,7 @@ function ResultCard({ video: v, availability: a, fetchedAt }: Result) {
         <div className="rounded-xl bg-surface-2 p-4">
           <p className="text-sm">
             <span className="font-semibold">Embedding:</span>{" "}
-            {a.embeddable === null ? "Unknown" : a.embeddable ? "allowed on other websites." : "turned off — this video can't be embedded on other websites."}
+            {a.embeddable === null ? "Unknown" : a.embeddable ? "allowed on other websites." : "turned off. This video can't be embedded on other websites."}
           </p>
         </div>
       </div>

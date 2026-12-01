@@ -41,10 +41,10 @@ export default function Page() {
   return (
     <ToolPage
       tool={tool}
-      dataBadge="Math shown, nothing invented"
+      dataBadge="Math shown, assumptions labelled"
       heading="YouTube Shorts Revenue Calculator"
       intro="Type your monthly Shorts views, pick where your viewers live, and get a low and a high estimate of what the Shorts ad pool could pay you that month. Every number behind the estimate is listed on this page."
-      updated="November 30, 2026"
+      updated="December 1, 2026"
       afterTool={
         <p>
           This is a planning tool, not a statement of earnings. YouTube does not publish a pay rate for Shorts, so the calculator uses a
@@ -170,7 +170,7 @@ export default function Page() {
               RPM for Shorts
             </a>{" "}
             against engaged views. So engaged views is the better number to type in. If you only have a public count, for example when
-            sizing up another channel, expect the true result to sit lower, since some of those plays were swiped away at once.
+            sizing up another channel, expect the true result to sit lower, since the public count includes every play and replay.
           </p>
 
           <h3>Viewers in more than one region</h3>
@@ -274,7 +274,7 @@ export default function Page() {
                 </li>
               </ul>
               <p>
-                The lower tier of the program (500 subscribers plus 3 million qualified Shorts views in 90 days, or 3,000 watch hours)
+                The lower tier of the program (500 subscribers and 3 public uploads in the last 90 days, plus 3 million qualified Shorts views in 90 days or 3,000 watch hours)
                 opens fan funding and shopping features, not a share of Shorts ad revenue.
               </p>
               <p>
@@ -341,7 +341,7 @@ export default function Page() {
         },
         {
           q: "Should I enter views or engaged views?",
-          a: "Engaged views, if you can see them. YouTube bases Shorts revenue sharing on engaged views, which leave out plays that were swiped away at once. The public view count includes those plays and replays, so it runs higher and will overstate the estimate.",
+          a: "Engaged views, if you can see them. YouTube bases Shorts revenue sharing on engaged views, which it describes as how many viewers chose to keep watching. The public view count includes every play and replay, so it runs higher and will overstate the estimate.",
           link: { text: "bases Shorts revenue sharing on engaged views", href: SHORTS_VIEWS_HELP },
         },
         {

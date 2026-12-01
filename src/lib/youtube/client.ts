@@ -49,6 +49,8 @@ export async function ytGet<T>(endpoint: string, params: Params, { tool, bucket 
   }
   if (res.status === 404) throw new AppError("not_found", "We couldn't find that on YouTube.");
   if (res.status === 403 && reason === "forbidden") throw new AppError("private", "That content is private or restricted.");
+  // commentThreads.list reports a video with comments turned off as 403 commentsDisabled (documented reason).
+  if (res.status === 403 && reason === "commentsDisabled") throw new AppError("private", "Comments are turned off on that video.");
   throw new AppError("upstream", "YouTube returned an error. Please try again in a moment.");
 }
 

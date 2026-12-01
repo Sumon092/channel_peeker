@@ -12,29 +12,22 @@ const STUDIO_HELP = "https://support.google.com/youtube/answer/2673341";
 const API_LIST = "https://developers.google.com/youtube/v3/docs/playlistItems/list";
 
 export const metadata = pageMetadata({
-  title: "YouTube Outlier Finder: Spot a Channel's Breakout Videos",
+  title: "YouTube Outlier Finder: A Channel's Top Recent Videos",
   description:
-    "Find the outlier videos on any YouTube channel. Each video's views are set against the channel's median, with Shorts scored apart. Free, no signup.",
+    "See the 10 most viewed of any YouTube channel's newest 50 uploads, and learn to score them by hand against the channel's median. Free.",
   path: tool.path,
 });
 
-/** Made-up sample channel for the worked example. Long-form median 12,000 (4th of 7), Shorts median 40,000 (mean of 30,000 and 50,000). */
+/**
+ * Made-up sample channel for the worked example: 7 long videos (median 12,000, the 4th of 7) and 4 Shorts
+ * (median 40,000, halfway between 30,000 and 50,000). Rows are the first five the tool would list, most viewed first.
+ */
 const EXAMPLE_ROWS: [string, string, string, string, string][] = [
-  ["Long video A", "126,000", "12,000", "10.5×", "2×+, 5×+ and 10×+"],
-  ["Short A", "400,000", "40,000", "10×", "2×+, 5×+ and 10×+"],
-  ["Long video B", "31,000", "12,000", "2.6×", "2×+ only"],
-  ["Short B", "50,000", "40,000", "1.25×", "Not listed"],
-  ["Long video C", "14,000", "12,000", "1.2×", "Not listed"],
-];
-
-/** How the code sorts each upload into a group. Mirrors src/app/api/tools/outliers/route.ts. */
-const GROUP_ROWS: [string, string][] = [
-  ["3 minutes (180 seconds) or shorter", "Short. Compared with the median of the channel's other Shorts in the sample."],
-  ["Longer than 3 minutes", "Long-form. Compared with the median of the other long videos in the sample."],
-  ["Finished live stream or Premiere", "Grouped by its length like any other video, so almost always long-form."],
-  ["Stream that is live now or still scheduled", "It has no length yet, so it is grouped with long-form."],
-  ["Private, scheduled or deleted video", "Left out. YouTube does not share it."],
-  ["Video with no public view count", "Left out of the list and of the median."],
+  ["1", "Short A", "400,000", "40,000", "10"],
+  ["2", "Long video A", "126,000", "12,000", "10.5"],
+  ["3", "Short B", "50,000", "40,000", "1.25"],
+  ["4", "Long video B", "31,000", "12,000", "2.6"],
+  ["5", "Short C", "30,000", "40,000", "0.75"],
 ];
 
 export default function Page() {
@@ -42,13 +35,13 @@ export default function Page() {
     <ToolPage
       tool={tool}
       heading="YouTube Outlier Finder"
-      intro="Paste a channel and see which of its newest 50 uploads did far better than that channel's usual views. Each outlier video gets a plain multiplier, such as 5×, and the sum behind it is explained on this page."
-      updated="November 30, 2026"
+      intro="Paste a channel to see the 10 most viewed videos among its newest 50 uploads, with YouTube's own view counts. This page then shows you how to score that shortlist against the channel's usual views to find its real outliers."
+      updated="December 1, 2026"
       afterTool={
         <p>
-          A big view count says little on its own. 40,000 views is a quiet week for one channel and a record for another. An outlier is
-          measured against the channel&apos;s own normal: this tool divides each video&apos;s views by the median views of the same
-          channel&apos;s recent uploads, and it scores Shorts and long videos separately so one format can&apos;t drown out the other.
+          A big view count says little on its own. 40,000 views is a quiet week for one channel and a record for another. An outlier video
+          is one that did far better than the same channel&apos;s normal. The tool gives you the shortlist: the recent uploads with the
+          most views. It does not score them for you at present, so the steps below show how to do that sum yourself in a few minutes.
         </p>
       }
       howTo={[
@@ -58,167 +51,197 @@ export default function Page() {
         </>,
         <>
           <strong>Press Find outliers.</strong> The tool reads the channel&apos;s newest 50 public uploads and their current view counts.
-          You see the channel name, its subscriber count and a list of videos.
+          You see the channel&apos;s name, handle and subscriber count, then a list of up to 10 videos.
         </>,
         <>
-          <strong>Pick a threshold.</strong> The list starts at 2×+. Switch to 5×+ or 10×+ to keep only the bigger outliers. The strongest
-          one is always at the top.
+          <strong>Read the list.</strong> It holds the 10 most viewed of those 50 uploads, highest first. Each row has the thumbnail, the
+          video&apos;s length, its title, its view count and its publish date. Videos of 3 minutes or less carry a &quot;Short&quot; label.
         </>,
         <>
-          <strong>Open the outliers.</strong> Click a thumbnail to watch the video on YouTube. Compare its title, thumbnail and topic with
-          the channel&apos;s ordinary uploads, or run the channel through the{" "}
-          <Link href="/channel-analyzer" className="font-medium text-accent-strong underline">
-            channel analyzer
-          </Link>{" "}
-          for the wider picture.
+          <strong>Score the ones that interest you.</strong> Click a thumbnail to open the video on YouTube, then follow{" "}
+          <a href="#score" className="font-medium text-accent-strong underline">
+            the sum below
+          </a>{" "}
+          to check whether it is a true outlier or just a normal result for that channel.
         </>,
       ]}
       howToTip="Old /c/ custom links can't be looked up. If you have one, paste the channel's @handle or a link to one of its videos instead."
       resultSection={{
-        eyebrow: "Worked example",
-        title: "One made-up channel, scored by hand",
+        eyebrow: "The result",
+        title: "What the list is, and what it is not",
         content: (
           <>
             <p>
-              The numbers below are invented so you can redo the sums. Say a channel&apos;s sample holds 7 long videos and 4 Shorts.
+              The list is a ranking by raw views. The video at the top is the most viewed of the channel&apos;s newest 50 public uploads. The
+              10th row is the 10th most viewed. The other 40 are not shown.
             </p>
             <ul>
               <li>
-                <strong>Long videos, sorted by views:</strong> 8,000, 9,500, 10,000, 12,000, 14,000, 31,000 and 126,000. The middle one (the
-                4th of 7) is 12,000. That is the long-form median.
+                <strong>The sample.</strong> The newest 50 public uploads. Fifty is the most YouTube&apos;s{" "}
+                <a href={API_LIST} target="_blank" rel="noopener noreferrer">
+                  API
+                </a>{" "}
+                returns in one request, and the tool reads one. Long videos, Shorts and streams all count toward the 50. If the channel has
+                fewer public uploads, all of them are used.
               </li>
               <li>
-                <strong>Shorts, sorted by views:</strong> 20,000, 30,000, 50,000 and 400,000. With an even count there is no single middle
-                video, so the median is halfway between the two middle ones: (30,000 + 50,000) ÷ 2 = 40,000.
+                <strong>What is left out.</strong> Private, scheduled and deleted videos, and any video with no public view count.
+              </li>
+              <li>
+                <strong>One mixed list.</strong> Shorts and long videos are ranked together. On a channel where one format gets far more
+                views, that format can fill most of the 10 rows.
+              </li>
+              <li>
+                <strong>The views.</strong> Each count is the video&apos;s public lifetime total at the time of the check, shown in short
+                form. The time of the check is printed under the list.
+              </li>
+              <li>
+                <strong>The note in the result.</strong> It says outlier multipliers aren&apos;t enabled yet. That is the same for every
+                visitor. See the section on{" "}
+                <a href="#multipliers" className="font-medium text-accent-strong underline">
+                  automatic multipliers
+                </a>
+                .
               </li>
             </ul>
-            <p>Each video is then divided by the median of its own group and rounded to one decimal place:</p>
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Video</th>
-                  <th scope="col">Views</th>
-                  <th scope="col">Median of its group</th>
-                  <th scope="col">Multiplier</th>
-                  <th scope="col">Listed at</th>
-                </tr>
-              </thead>
-              <tbody>
-                {EXAMPLE_ROWS.map(([video, views, med, mult, listed]) => (
-                  <tr key={video}>
-                    <th scope="row" className="font-normal">
-                      {video}
-                    </th>
-                    <td className="tabular-nums">{views}</td>
-                    <td className="tabular-nums">{med}</td>
-                    <td className="tabular-nums">{mult}</td>
-                    <td>{listed}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p>Two things stand out.</p>
             <p>
-              First, Short B has more views than Long video B (50,000 against 31,000), yet only the long video is an outlier. It beat what
-              long videos normally do on this channel. The Short did roughly what Shorts normally do.
-            </p>
-            <p>
-              Second, the median matters. The plain average of the seven long videos is 210,500 ÷ 7, about 30,071, because the 126,000 hit
-              pulls it up. Against that average, the hit would score only 4.2× and Long video B would score 1.0× and vanish from the list.
-              The median is not moved by the very video you are trying to detect.
+              A most-viewed list is a good place to start, but it is not yet a list of outliers. It favors videos that have been up
+              longer and the format that draws more views. The sum in the next section corrects for the second of those, and reading the
+              dates corrects for the first.
             </p>
           </>
         ),
       }}
-      meaningHeading="How the outlier multiplier is worked out"
+      meaningId="score"
+      meaningHeading="How to score the list yourself"
       meaning={
         <>
           <p>
-            The formula is short: <strong>multiplier = a video&apos;s views ÷ the median views of the same format in the sample</strong>.
-            Everything else is detail about what goes into that sum.
+            The usual outlier sum is short: <strong>a video&apos;s views ÷ the median views of the channel&apos;s recent videos of the same
+            format</strong>. A result of 5 means the video got five times what is normal for that channel. You need one number the tool does
+            not show: the median.
+          </p>
+          <ol>
+            <li>
+              Open the channel on YouTube and go to its list of videos. Stay within one format: long videos or Shorts, not both.
+            </li>
+            <li>Write down the view counts of the most recent uploads. Twenty is enough to start.</li>
+            <li>
+              Sort the numbers from low to high and take the middle one. With an even count, add the two middle numbers and halve the total.
+              That is the median.
+            </li>
+            <li>Divide the views of each video in the tool&apos;s list by the median for its format.</li>
+          </ol>
+          <p>
+            Do not take the median of the 10 listed videos. They are the channel&apos;s best recent results, so their middle value is far
+            above what the channel normally gets.
+          </p>
+
+          <h3>A worked example</h3>
+          <p>
+            These numbers are invented so you can redo the sums. Say a channel&apos;s recent uploads are 7 long videos and 4 Shorts.
           </p>
           <ul>
             <li>
-              <strong>The sample.</strong> The channel&apos;s newest 50 public uploads, newest first. Fifty is the most YouTube&apos;s{" "}
-              <a href={API_LIST} target="_blank" rel="noopener noreferrer">
-                API
-              </a>{" "}
-              returns in one request, and the tool reads one. Older videos are not looked at.
+              <strong>Long videos, sorted by views:</strong> 8,000, 9,500, 10,000, 12,000, 14,000, 31,000 and 126,000. The middle one (the
+              4th of 7) is 12,000. That is the long-form median.
             </li>
             <li>
-              <strong>The baseline.</strong> The median, not the average. Half the videos in the group got more views than the median and
-              half got less.
-            </li>
-            <li>
-              <strong>Two groups.</strong> Shorts get their own median and long videos get theirs. The two formats often sit at very
-              different view levels on one channel, so a shared median would describe neither.
-            </li>
-            <li>
-              <strong>The views.</strong> Each video&apos;s public view count at the time of the check. It is a lifetime total, not views in
-              the first day or week.
-            </li>
-            <li>
-              <strong>The filter.</strong> 2×+, 5×+ and 10×+ are simple cut-offs on the rounded multiplier. They are our own choices, not
-              YouTube benchmarks. Nothing below 2× is listed.
+              <strong>Shorts, sorted by views:</strong> 20,000, 30,000, 50,000 and 400,000. With an even count the median is halfway between
+              the two middle ones: (30,000 + 50,000) ÷ 2 = 40,000.
             </li>
           </ul>
-          <p>How each upload is grouped:</p>
+          <p>The tool would list these videos by views. Here are its first five rows, with the sum added by hand:</p>
           <table>
             <thead>
               <tr>
-                <th scope="col">Upload</th>
-                <th scope="col">How it is treated</th>
+                <th scope="col">Row in the list</th>
+                <th scope="col">Video</th>
+                <th scope="col">Views</th>
+                <th scope="col">Median of its format</th>
+                <th scope="col">Views ÷ median</th>
               </tr>
             </thead>
             <tbody>
-              {GROUP_ROWS.map(([upload, treated]) => (
-                <tr key={upload}>
+              {EXAMPLE_ROWS.map(([row, video, views, med, score]) => (
+                <tr key={row}>
+                  <td className="tabular-nums">{row}</td>
                   <th scope="row" className="font-normal">
-                    {upload}
+                    {video}
                   </th>
-                  <td>{treated}</td>
+                  <td className="tabular-nums">{views}</td>
+                  <td className="tabular-nums">{med}</td>
+                  <td className="tabular-nums">{score}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-
-          <h3>Shorts are sorted by length alone</h3>
           <p>
-            YouTube&apos;s{" "}
+            The order by views and the order by score are not the same. Short B is third in the list with 50,000 views, yet it scores 1.25:
+            an ordinary Short for this channel. Long video B sits below it with 31,000 views and scores 2.6, because long videos here
+            normally get 12,000. Short C is in the top five by views and is below the channel&apos;s normal.
+          </p>
+
+          <h3>Why the median and not the average</h3>
+          <p>
+            The plain average of the seven long videos is 210,500 ÷ 7, about 30,071, because the 126,000 hit pulls it up. Against that
+            average the hit would score only 4.2, and Long video B would score 1.0 and look ordinary. The median is not moved by the very
+            video you are trying to detect.
+          </p>
+
+          <h3>What counts as an outlier</h3>
+          <p>
+            YouTube publishes no outlier score and no threshold. Any cut-off is a choice. We treat 2 or more as worth a look, 5 or more as
+            strong and 10 or more as rare. Use the same line for every channel you compare, and say which one you used.
+          </p>
+
+          <h3>Keep Shorts and long videos apart</h3>
+          <p>
+            The two formats often sit at very different view levels on one channel, so a single median would describe neither. The
+            &quot;Short&quot; label in the list helps you sort the rows, with one caution: the tool labels by length alone. YouTube&apos;s{" "}
             <a href={SHORTS_HELP} target="_blank" rel="noopener noreferrer">
               help page on three-minute Shorts
             </a>{" "}
             says a video uploaded on or after October 15, 2024 counts as a Short when it is square or vertical and up to three minutes long.
-            The public data we read has no field that says &quot;this is a Short&quot;, and it does not give the video&apos;s shape. So the
-            tool uses length only: 180 seconds or less is treated as a Short. That means a widescreen clip of two minutes is grouped with
-            the Shorts here, and so is a vertical video of that length posted before October 2024, even though YouTube treats both as
-            long-form. Rows the tool treats as Shorts carry a &quot;Short&quot; label, so you can spot a wrong call.
+            The public data we read does not give a video&apos;s shape, so anything of 180 seconds or less gets the label here. A widescreen
+            clip of two minutes is labeled &quot;Short&quot; in the list even though YouTube treats it as a long video. Open the video if
+            you are unsure.
           </p>
 
-          <h3>New videos are not handled specially</h3>
+          <h3>Mind the dates</h3>
           <p>
-            A video posted yesterday is in the sample like any other. It has had little time to collect views, so its multiplier is low
-            for now, and it sits in the median too. On a channel that posts daily this hardly matters. On a channel with only a few uploads
-            in a group, several fresh videos can pull the median down and make the older ones look stronger. Each row shows the publish
-            date, so check it before you draw a conclusion, and run the channel again in a week or two.
-          </p>
-          <p>
-            The opposite also applies. For a channel that posts once a month, 50 uploads reach back about four years, and the oldest videos
-            have had all that time to gather views.
-          </p>
-
-          <h3>If you see no × figures</h3>
-          <p>
-            The multiplier is a channelpeeker estimate, not a YouTube figure. When estimates are switched off, the result carries a note
-            saying multipliers aren&apos;t enabled yet. In that case you get the 10 most viewed videos out of the newest 50, with
-            YouTube&apos;s own view counts, and no threshold buttons. You can still do the sum yourself with the steps further down this
-            page. Our <Link href="/methodology">methodology page</Link> explains how we separate YouTube&apos;s data from our estimates.
+            A video posted yesterday has had little time to collect views. It will rarely reach the list, and if you include several fresh
+            uploads in your median they pull it down and make older videos look stronger. Leave out the last few days when you write down
+            the counts. The opposite also applies: for a channel that posts once a month, 50 uploads reach back about four years, and the
+            oldest videos have had all that time to gather views. Each row shows the publish date so you can judge.
           </p>
         </>
       }
       extraSection={[
         {
-          eyebrow: "Reading the list",
+          eyebrow: "Our estimates",
+          title: "Automatic multipliers are switched off for now",
+          id: "multipliers",
+          content: (
+            <>
+              <p>
+                The tool is built to do the sum above for you: divide each video&apos;s views by the median of the same format among the
+                newest 50 uploads, show the result as a figure such as 5×, and let you filter the list at 2×, 5× and 10×. Those figures are
+                channelpeeker estimates, not YouTube data.
+              </p>
+              <p>
+                <strong>They are not shown at present, to anyone.</strong> Until they are switched on, every result is the plain
+                most-viewed list described on this page, with YouTube&apos;s own view counts and nothing calculated by us. Our{" "}
+                <Link href="/methodology" className="font-medium text-accent-strong underline">
+                  methodology page
+                </Link>{" "}
+                explains how we keep YouTube&apos;s figures and our estimates apart.
+              </p>
+            </>
+          ),
+        },
+        {
+          eyebrow: "Reading an outlier",
           title: "What an outlier does and doesn't tell you",
           content: (
             <>
@@ -244,43 +267,16 @@ export default function Page() {
                   what viewers want now.
                 </li>
                 <li>
-                  <strong>Look for the same idea twice.</strong> One 5× video on one channel may be luck. Run a few channels in the same
-                  niche. If the same kind of video is an outlier on several of them, the signal is stronger.
+                  <strong>Look for the same idea twice.</strong> One video at 5 times the median on one channel may be luck. Run a few
+                  channels in the same niche. If the same kind of video stands out on several of them, the signal is stronger.
                 </li>
               </ul>
-            </>
-          ),
-        },
-        {
-          eyebrow: "Without a tool",
-          title: "How to find a channel's outliers by hand",
-          content: (
-            <>
-              <p>You can do the same sum yourself with a channel page and a calculator.</p>
-              <ol>
-                <li>Open the channel on YouTube and go to its list of videos. Stay within one format: long videos or Shorts, not both.</li>
-                <li>Write down the view counts of the most recent uploads. Twenty is enough to start.</li>
-                <li>
-                  Sort the numbers from low to high and take the middle one. With an even count, take the two middle numbers, add them and
-                  halve the total. That is the median.
-                </li>
-                <li>Divide each video&apos;s views by the median. Anything at 2 or above is an outlier by this tool&apos;s rule.</li>
-              </ol>
               <p>
-                It works, with two drawbacks. YouTube shortens the counts it shows on a channel page (for example &quot;12K views&quot;), so
-                your result is rougher than one made from exact counts. And it takes a while for 50 videos.
-              </p>
-              <p>
-                Simply looking for a channel&apos;s most viewed videos is not the same thing. That ranks by raw views, which favors old
-                videos and, on many channels, one format. An outlier is about the ratio to normal, not the total.
-              </p>
-              <p>
-                For your own channel, YouTube Studio has its own view of this. Its{" "}
-                <a href={STUDIO_HELP} target="_blank" rel="noopener noreferrer">
-                  dashboard help page
-                </a>{" "}
-                describes a &quot;Latest content performance&quot; card with ranking data. That view is only open to the channel&apos;s
-                owner, which is why outside tools work from public view counts.
+                For the wider picture of a channel (upload pace, totals and its top videos), use the{" "}
+                <Link href="/channel-analyzer" className="font-medium text-accent-strong underline">
+                  channel analyzer
+                </Link>
+                .
               </p>
             </>
           ),
@@ -291,13 +287,12 @@ export default function Page() {
           content: (
             <ul>
               <li>
-                <strong>Comparing multipliers across channels.</strong> 5× on a channel whose views swing wildly is less unusual than 5× on
-                a channel that is very steady. The multiplier describes one channel only.
+                <strong>Comparing scores across channels.</strong> 5 on a channel whose views swing wildly is less unusual than 5 on a
+                channel that is very steady. A score describes one channel only.
               </li>
               <li>
-                <strong>Trusting a median built from very few videos.</strong> If the sample holds just two Shorts, the Shorts median is
-                the halfway point between them and the multipliers mean little. With one video in a group, that video is the median and
-                scores exactly 1×.
+                <strong>Trusting a median built from very few videos.</strong> With just two Shorts, the median is the halfway point between
+                them and the scores mean little.
               </li>
               <li>
                 <strong>Assuming scores from different tools match.</strong> Some tools divide by the average, some by the median. Some
@@ -309,7 +304,7 @@ export default function Page() {
                 <a href={VIEWS_HELP} target="_blank" rel="noopener noreferrer">
                   help page on how metrics are counted
                 </a>{" "}
-                says counts can be slowed, frozen or adjusted while views are checked. A multiplier can shift a little between two runs.
+                says counts can be slowed, frozen or adjusted while views are checked. A score can shift a little from one day to the next.
               </li>
             </ul>
           ),
@@ -320,25 +315,32 @@ export default function Page() {
           content: (
             <ul>
               <li>
-                <strong>Search all of YouTube by topic or keyword.</strong> It checks one channel at a time.
+                <strong>Score the videos for you.</strong> At present it shows no multipliers, no median and no threshold filter.
               </li>
               <li>
-                <strong>Look past the newest 50 uploads.</strong> An older hit won&apos;t appear, however large it was.
+                <strong>Show more than 10 videos,</strong> or look past the newest 50 uploads. An older hit won&apos;t appear, however large
+                it was.
+              </li>
+              <li>
+                <strong>Filter by format or date, or export the list.</strong>
+              </li>
+              <li>
+                <strong>Search all of YouTube by topic or keyword.</strong> It checks one channel at a time.
               </li>
               <li>
                 <strong>Show speed.</strong> There are no views per hour or per day, because YouTube publishes only the running total.
               </li>
               <li>
                 <strong>Explain the cause.</strong> Click-through rate, watch time and traffic sources are private to the channel owner.
-              </li>
-              <li>
-                <strong>Show the median itself, filter by format or date, or export the list.</strong> You can estimate the median by
-                dividing a listed video&apos;s views by its multiplier.
+                For your own channel, YouTube Studio has more: its{" "}
+                <a href={STUDIO_HELP} target="_blank" rel="noopener noreferrer">
+                  dashboard help page
+                </a>{" "}
+                describes a &quot;Latest content performance&quot; card with ranking data.
               </li>
               <li>
                 <strong>Show live numbers.</strong> View counts are stored for up to 2 hours for videos less than a week old and up to 12
-                hours for older ones. A brand-new upload can take up to 2 hours to join the sample. The time of the check is printed under
-                the result.
+                hours for older ones. A brand-new upload can take up to 2 hours to join the sample.
               </li>
             </ul>
           ),
@@ -350,50 +352,50 @@ export default function Page() {
           a: "A video that got far more views than the same channel usually gets. It is measured as a ratio, not a total. A video with 30,000 views can be an outlier on a channel that normally gets 10,000, while 2 million views can be ordinary on a channel that normally gets 2 million.",
         },
         {
-          q: "How is the outlier score calculated here?",
-          a: "The video's views are divided by the median views of the same format (Shorts or long-form) among the channel's newest 50 public uploads. The result is rounded to one decimal place. A video with 60,000 views on a channel whose long-form median is 12,000 scores 5×.",
-        },
-        {
-          q: "Why the median and not the average?",
-          a: "Because the average is pulled up by the very hit you are looking for. In the example on this page, one 126,000-view video lifts the average of seven videos to about 30,071, while the median stays at 12,000. Against the average the hit scores 4.2×. Against the median it scores 10.5×, and a second, smaller outlier stays visible.",
-        },
-        {
-          q: "Is 2×, 5× or 10× an official YouTube threshold?",
-          a: "No. YouTube publishes no outlier score and no thresholds. The three cut-offs are our own round numbers for sorting the list. Other tools use other cut-offs.",
-        },
-        {
-          q: "How many videos does the tool analyze?",
-          a: "The channel's newest 50 public uploads, with Shorts, long videos and streams all counted in that 50. Private, scheduled and deleted videos are skipped. If a channel has fewer than 50 public uploads, all of them are used.",
-        },
-        {
-          q: "How does the tool decide what is a Short?",
-          a: "By length only. Anything of 180 seconds or less is treated as a Short, because the public data has no Short label and no video shape. YouTube's own rule also asks for a square or vertical shape, so a short widescreen clip can be grouped with the Shorts here. Each row treated as a Short is labeled.",
-          link: { text: "YouTube's own rule", href: SHORTS_HELP },
-        },
-        {
-          q: "Are videos from the last few days treated differently?",
-          a: "No. They are scored and counted in the median like every other video. Their multipliers are low while views are still arriving, so check the publish date on each row and run the channel again later.",
-        },
-        {
-          q: "Why does the list say no video beats the median?",
-          a: "No video in the sample reached the threshold you picked. Try 2×+. If that is empty too, the channel's views are steady from video to video, which is useful to know in itself.",
+          q: "What does this tool show right now?",
+          a: "The 10 most viewed videos among a channel's newest 50 public uploads, highest first, with each video's thumbnail, length, title, view count and publish date. Videos of 3 minutes or less are labeled Short. The figures are YouTube's own. Nothing is scored.",
         },
         {
           q: "Why are there no multipliers in my result?",
-          a: "The multiplier is our own estimate and can be switched off. When it is, the result shows a note and lists the 10 most viewed of the newest 50 uploads with YouTube's own view counts. A format whose median is zero also gets no multiplier.",
+          a: "They are currently switched off for everyone, not just for you. The multiplier is our own estimate, not YouTube data, and it is not shown at present. The result carries a note saying so. Until that changes, you can work out the same figure by hand with the steps on this page.",
+        },
+        {
+          q: "How do I calculate an outlier score myself?",
+          a: "Divide the video's views by the median views of the channel's recent videos of the same format. To get the median, write down the recent view counts from the channel's page on YouTube, sort them and take the middle one. A video with 60,000 views on a channel whose long videos have a median of 12,000 scores 5.",
+        },
+        {
+          q: "Why the median and not the average?",
+          a: "Because the average is pulled up by the very hit you are looking for. In the example on this page, one 126,000-view video lifts the average of seven videos to about 30,071, while the median stays at 12,000. Against the average the hit scores 4.2. Against the median it scores 10.5, and a second, smaller outlier stays visible.",
+        },
+        {
+          q: "Is there an official YouTube threshold for an outlier?",
+          a: "No. YouTube publishes no outlier score and no thresholds. We treat 2 times the median as worth a look, 5 as strong and 10 as rare. Those are our own round numbers, and other tools use other cut-offs.",
+        },
+        {
+          q: "Is the top video in the list always an outlier?",
+          a: "No. The list is ranked by raw views, so the top row is simply the most viewed recent upload. On a steady channel it may be only a little above normal. Score it against the median before you call it an outlier.",
+        },
+        {
+          q: "How many videos does the tool read?",
+          a: "The channel's newest 50 public uploads, with Shorts, long videos and streams all counted in that 50. Private, scheduled and deleted videos are skipped. The 10 with the most views are listed. If a channel has fewer than 10 public uploads, you see all of them.",
+        },
+        {
+          q: "How does the tool decide what is a Short?",
+          a: "By length only. Anything of 180 seconds or less gets the Short label, because the public data does not give a video's shape. YouTube's own rule also asks for a square or vertical shape, so a short widescreen clip can be labeled Short here by mistake.",
+          link: { text: "YouTube's own rule", href: SHORTS_HELP },
+        },
+        {
+          q: "Why is the list mostly Shorts (or mostly long videos)?",
+          a: "Shorts and long videos are ranked together by views. If one format gets far more views on that channel, it takes most of the 10 rows. That is one reason to score each format against its own median.",
         },
         {
           q: "Can I find outliers for a whole niche or keyword?",
-          a: "Not in one search. This tool checks one channel at a time. To study a niche, run several of its channels and note which kinds of video are outliers on more than one of them. The channel comparison tool puts up to four channels side by side.",
+          a: "Not in one search. This tool checks one channel at a time. To study a niche, run several of its channels and note which kinds of video stand out on more than one of them. The channel comparison tool puts up to four channels side by side.",
           link: { text: "channel comparison tool", href: "/channel-comparison" },
         },
         {
-          q: "Does a high multiplier mean I should copy that video?",
-          a: "No. It means the video is worth studying. Work out what set it apart (topic, title, thumbnail or timing) and whether that would suit your own audience. Copying a title or thumbnail outright rarely transfers, and a view count can't tell you why people watched.",
-        },
-        {
           q: "Where does the data come from?",
-          a: "From the official YouTube Data API: the channel's upload list and each video's public view count, length, title and publish date. The multiplier is a channelpeeker estimate worked out from those figures. It is not provided or approved by YouTube.",
+          a: "From the official YouTube Data API: the channel's upload list and each video's public view count, length, title and publish date. Everything in the result is YouTube's own figure.",
         },
         {
           q: "Is it free? Is there a limit?",

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { AppError, errorResponse } from "@/lib/errors";
+import { decodeEntities } from "@/lib/html-entities";
 import { cached, TTL } from "@/lib/kv";
 import { enforceRateLimit } from "@/lib/rate-limit";
 import { getChannelById } from "@/lib/youtube/channels";
@@ -49,7 +50,7 @@ export async function POST(req: Request) {
       const c = byId.get(r.channelId);
       return {
         videoId: r.videoId,
-        videoTitle: r.videoTitle,
+        videoTitle: decodeEntities(r.videoTitle),
         channelTitle: c?.title ?? "Unknown",
         subscribers: c?.subscribers ?? null,
         subscribersHidden: c?.subscribersHidden ?? false,

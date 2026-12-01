@@ -50,7 +50,7 @@ export default function Page() {
       dataBadge="Runs in your browser"
       heading="YouTube Video ID Extractor"
       intro="Paste any YouTube video link and get the 11-character video ID on its own, ready to copy. It works with watch, youtu.be, Shorts, live and embed links, with or without extra parameters."
-      updated="November 30, 2026"
+      updated="December 1, 2026"
       afterTool={
         <p>
           A YouTube link often carries more than the video: a timestamp, a playlist, a tracking code. An API call, an embed code or a
@@ -64,7 +64,7 @@ export default function Page() {
           link or an embed address. The <code>https://</code> at the front is optional.
         </>,
         <>
-          <strong>Read the ID.</strong> It appears under the box as soon as the link is recognised. There is no button to press and
+          <strong>Read the ID.</strong> It appears under the box as soon as the link is recognized. There is no button to press and
           nothing to wait for.
         </>,
         <>
@@ -333,7 +333,7 @@ export default function Page() {
               </li>
               <li>
                 <strong>Text around the link.</strong> Paste the link alone. A whole message, or a full iframe embed code, is not
-                recognised. From an embed code, paste only the <code>src</code> address.
+                recognized. From an embed code, paste only the <code>src</code> address.
               </li>
               <li>
                 <strong>Links that are not YouTube pages.</strong> Shortened links from other services, search engine redirect links
@@ -341,8 +341,8 @@ export default function Page() {
                 copy the address YouTube shows.
               </li>
               <li>
-                <strong>Playlist and channel links.</strong> A link with no video in it gives the message &quot;Paste a link to a
-                single video.&quot;
+                <strong>Playlist and channel links.</strong> A link with no video in it gives an error, usually &quot;Paste a link to
+                a single video.&quot;, instead of an ID.
               </li>
               <li>
                 <strong>Proof that the video exists.</strong> The ID is read from the text you paste. Nothing is looked up, so the tool
@@ -401,7 +401,7 @@ export default function Page() {
         },
         {
           q: "Why does the tool say my link isn't from YouTube?",
-          a: "It accepts youtube.com, youtu.be and youtube-nocookie.com addresses. Shortened links from other services, redirect links copied from a search page and thumbnail image addresses are not recognised. Open the video on YouTube and copy the address from there.",
+          a: "It accepts youtube.com, youtu.be and youtube-nocookie.com addresses. Shortened links from other services, redirect links copied from a search page and thumbnail image addresses are not recognized. Open the video on YouTube and copy the address from there.",
         },
         {
           q: "Is my link sent to a server?",

@@ -36,7 +36,7 @@ export default function Page() {
       tool={tool}
       heading="YouTube Region Restriction Checker"
       intro="Paste a YouTube video link to see the countries where it is blocked, or the only countries where it can be watched, plus whether it can be embedded on other websites."
-      updated="November 30, 2026"
+      updated="December 1, 2026"
       afterTool={
         <p>
           When a video won&apos;t play where you live, YouTube only tells you about your own country. It doesn&apos;t show the full list.
@@ -66,7 +66,7 @@ export default function Page() {
           <>
             <p>
               The top of the card shows the video&apos;s thumbnail, title and channel, so you can confirm you checked the right one. Under
-              that is the region answer, then the embedding line, then the time we fetched the data.
+              that is the region answer, then the embedding line, then a time stamp for the video&apos;s details.
             </p>
             <p>
               The region answer depends on what YouTube returns. The country lists in this table are samples we made up to show the layout.
@@ -94,7 +94,7 @@ export default function Page() {
             </table>
             <p>
               Countries are sorted by their two-letter code, so Germany (DE) comes before Japan (JP). The names are in English. The last line
-              of the card reads &quot;Embedding: allowed on other websites&quot; or says that embedding is turned off.
+              of the card reads &quot;Embedding: allowed on other websites&quot; or says that embedding is turned off. If YouTube returns no value, it reads Unknown.
             </p>
           </>
         ),
@@ -183,7 +183,7 @@ export default function Page() {
                     block a video in specific territories
                   </a>
                   , which it also calls geo-fencing. That page states the feature is only available to partners who use YouTube Studio Content
-                  Manager. This is why you mostly see country lists on videos from labels, studios, broadcasters and sports leagues.
+                  Manager, which larger rights holders such as labels, studios and broadcasters use.
                 </li>
                 <li>
                   <strong>A copyright claim on someone else&apos;s video.</strong> When an upload matches a work in Content ID, the copyright
@@ -258,7 +258,7 @@ export default function Page() {
               </ol>
               <p>
                 The details page shows what was claimed and who claimed it. YouTube lists four ways to respond: leave the claim as it is,
-                remove the claimed content, share revenue, or dispute the claim if you think it is wrong. The same page notes that claims
+                remove the claimed content, share revenue (for claimed music, if you are in the YouTube Partner Program), or dispute the claim if you think it is wrong. The same page notes that claims
                 are different from copyright strikes and usually don&apos;t affect your channel or account.
               </p>
               <p>
@@ -297,8 +297,9 @@ export default function Page() {
                 embedding on particular sites, and that detail isn&apos;t public.
               </li>
               <li>
-                <strong>Changes from the last few hours.</strong> Results are kept for up to 12 hours. The time under the result shows when
-                we fetched it.
+                <strong>Changes from the last few hours.</strong> Region results are kept for up to 12 hours, so a recent change may not
+                show yet. The time under the result belongs to the video&apos;s details, which are cached separately, so the region answer
+                can be older than that time.
               </li>
             </ul>
           ),
@@ -356,7 +357,7 @@ export default function Page() {
         },
         {
           q: "How current is the result?",
-          a: "We keep each video's result for up to 12 hours to save API quota. The time under the result shows when it was fetched. Rights holders can change a restriction at any time, so check again before you rely on an old result.",
+          a: "We keep each video's region result for up to 12 hours to save API quota, so it can be up to 12 hours old even when the time under the result looks newer. Rights holders can change a restriction at any time, so check again before you rely on an old result.",
         },
         {
           q: "Why isn't the tool showing a result?",

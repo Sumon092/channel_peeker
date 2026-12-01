@@ -32,7 +32,7 @@ export function PlaylistIdFinder() {
       />
       {url.trim() && !playlistId && (
         <p role="alert" className="mt-2 text-sm font-medium text-bad">
-          {parsed && !parsed.ok ? parsed.message : "That link has no playlist in it — look for list= in the URL."}
+          {parsed && !parsed.ok ? parsed.message : "That link has no playlist in it. Look for list= in the URL."}
         </p>
       )}
 

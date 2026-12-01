@@ -42,9 +42,9 @@ export function ShortsRevenueCalculator() {
       )}
 
       <p className="mt-4 text-xs leading-relaxed text-muted">
-        Shorts pay from a shared ad pool at roughly ${SHORTS_RPM_LOW.toFixed(2)}–${SHORTS_RPM_HIGH.toFixed(2)} per 1,000 views (already
-        after the 45% creator split), adjusted for where your audience lives. A channelpeeker estimate — Shorts RPM varies by month and music
-        usage; your YouTube Studio has the real figure.
+        Shorts pay from a shared ad pool. This tool assumes ${SHORTS_RPM_LOW.toFixed(2)} to ${SHORTS_RPM_HIGH.toFixed(2)} per 1,000 views
+        (already after the 45% creator share), adjusted for where your audience lives. That rate is our assumption, not a YouTube figure,
+        and real Shorts RPM changes from month to month. Your YouTube Studio has the real number.
       </p>
     </div>
   );

@@ -22,7 +22,7 @@ const SIZES = [
   { key: "desktop2x", suffix: "=w2560-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj" },
   { key: "tablet", suffix: "=w1707-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj" },
   { key: "desktop", suffix: "=w1060-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj" },
-  { key: "source", suffix: "" },
+  { key: "source", suffix: "=s0" },
 ] as const satisfies readonly { key: keyof WidgetStrings["banner"]["sizes"]; suffix: string }[];
 
 export function BannerDownloader() {

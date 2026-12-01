@@ -13,7 +13,7 @@ const CHANNEL_URLS = "https://support.google.com/youtube/answer/6180214";
 export const metadata = pageMetadata({
   title: "YouTube URL Cleaner: Remove si and Tracking From Links",
   description:
-    "Strip si=, pp= and feature= from any YouTube link in one paste. The video, playlist and start time are kept. Runs in your browser, free, no signup.",
+    "Strip si=, pp= and feature= from a YouTube link in one paste. The video, playlist and start time are kept. Runs in your browser, free, no signup.",
   path: tool.path,
 });
 
@@ -54,7 +54,7 @@ export default function Page() {
       dataBadge="Runs in your browser"
       heading="YouTube URL Cleaner"
       intro="Paste a YouTube link and get it back without si= and the other extras. The video, the playlist and the start time stay. Everything else goes."
-      updated="November 30, 2026"
+      updated="December 1, 2026"
       afterTool={
         <p>
           Copy a link with YouTube&apos;s Share button and it comes with <code>?si=</code> and a string of letters on the end. Links picked
@@ -330,7 +330,7 @@ export default function Page() {
         },
         {
           q: "Does removing si affect the creator?",
-          a: "The video and the view are the same either way. YouTube doesn't say what si feeds into, so we can't tell you whether the visit is labelled differently in the creator's analytics.",
+          a: "The link opens the same video either way. YouTube doesn't say what si feeds into, so we can't tell you whether the visit is labelled differently in the creator's analytics.",
         },
         {
           q: "Can I clean several links at once?",

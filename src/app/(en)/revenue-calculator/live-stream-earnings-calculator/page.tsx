@@ -20,7 +20,7 @@ const YPP_HELP = "https://support.google.com/youtube/answer/72851";
 export const metadata = pageMetadata({
   title: "YouTube Live Stream Earnings Calculator: Ads and Super Chat",
   description:
-    "Estimate monthly YouTube live stream earnings from ads, Super Chat, Super Stickers and channel memberships, with YouTube's 30% share taken off. Free.",
+    "Estimate monthly YouTube live stream earnings from ads, Super Chat, Super Stickers and channel memberships, with YouTube's share off each line. Free.",
   path: tool.path,
 });
 
@@ -51,11 +51,11 @@ export default function Page() {
   return (
     <ToolPage
       tool={tool}
-      dataBadge="Math shown, nothing invented"
+      dataBadge="Math shown, assumptions labelled"
       heading="YouTube Live Stream Earnings Calculator"
       highlight="Live Stream Earnings Calculator"
       intro="Estimate what a month of YouTube live streams pays from ads, Super Chat, Super Stickers and channel memberships. YouTube's share is taken off each line, so you see what reaches you."
-      updated="November 30, 2026"
+      updated="December 1, 2026"
       afterTool={
         <p>
           A live stream earns in three ways at once, and they behave differently. Ad money can only be estimated from views. Super Chat and
@@ -303,7 +303,7 @@ export default function Page() {
             <>
               <p>
                 None of the three lines pays anything until the features are switched on for your channel. These are YouTube&apos;s rules as
-                published on November 30, 2026.
+                published on December 1, 2026.
               </p>
               <ul>
                 <li>
@@ -312,7 +312,8 @@ export default function Page() {
                     YouTube Partner Program
                   </a>
                   . One route in is 1,000 subscribers with 4,000 qualified watch hours in the last 12 months. The other is 1,000 subscribers
-                  with 10 million qualified Shorts views in the last 90 days.
+                  with 10 million qualified Shorts views in the last 90 days. From February 1, 2027, new applicants need 8,000 hours or
+                  20 million Shorts views instead.
                 </li>
                 <li>
                   <strong>Super Chat, Super Stickers and memberships.</strong> YouTube&apos;s{" "}
