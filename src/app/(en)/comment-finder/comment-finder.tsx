@@ -186,7 +186,7 @@ function Results(r: Result) {
           <button
             type="button"
             onClick={() => downloadCsv(r)}
-            className="rounded-lg bg-surface-2 px-3 py-2 text-sm font-medium transition hover:bg-surface-3 active:scale-[0.97]"
+            className="rounded-lg bg-surface-2 px-3 py-2.5 text-sm font-medium transition hover:bg-surface-3 active:scale-[0.97]"
           >
             {f.downloadCsv}
           </button>

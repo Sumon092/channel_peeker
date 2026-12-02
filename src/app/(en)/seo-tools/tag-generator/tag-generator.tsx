@@ -30,9 +30,9 @@ export function TagGenerator() {
         {state.status === "done" && (
           <div className="result-enter rounded-3xl border border-border bg-surface p-5 shadow-panel sm:p-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="font-medium">
+              <p className="font-medium tabular-nums">
                 {state.data.tags.length} tags{" "}
-                <span className="text-sm font-normal text-muted">
+                <span className="text-sm font-normal tabular-nums text-muted">
                   ({state.data.characters} of {state.data.limit} characters)
                 </span>
               </p>

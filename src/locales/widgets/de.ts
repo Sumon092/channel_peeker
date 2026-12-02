@@ -441,7 +441,8 @@ export const widgets: WidgetStrings = {
     exampleFirstVideo: "Das erste YouTube-Video",
     examplePremiere: "Eine Premiere",
     publishedOn: "Veröffentlicht am",
-    ago: "vor {age}",
+    // "vor" needs dative (Tagen); the shared units are nominative (Tage), so use "… her".
+    ago: "{age} her",
     justNow: "Vor weniger als einer Minute",
     units: { hour: { one: "{n} Stunde", other: "{n} Stunden" }, minute: { one: "{n} Minute", other: "{n} Minuten" } },
     timeZoneLabel: "Uhrzeit anzeigen in",

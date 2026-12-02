@@ -46,10 +46,10 @@ function FooterList({ title, items }: { title: string; items: { href: string; la
   return (
     <div>
       <h2 className="font-semibold text-white">{title}</h2>
-      <ul className="mt-4 space-y-2.5">
+      <ul className="mt-4 space-y-1">
         {items.map((item) => (
           <li key={item.href}>
-            <Link href={item.href} className="text-ink-muted hover:text-white">
+            <Link href={item.href} className="inline-flex min-h-6 items-center text-ink-muted hover:text-white">
               {item.label}
             </Link>
           </li>

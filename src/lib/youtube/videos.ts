@@ -220,7 +220,8 @@ export async function getVideoDates(id: string, tool: string): Promise<{ data: V
   }
   const entry = { data, fetchedAt: new Date().toISOString() };
   // A miss is remembered for an hour so repeated lookups of a deleted video don't burn quota.
-  const ttl = !data ? TTL.hour : data.liveBroadcast ? 10 * TTL.minute : 2 * TTL.hour;
+  // Misses stay short: a private or scheduled video can go public at any moment.
+  const ttl = !data ? 5 * TTL.minute : data.liveBroadcast ? 10 * TTL.minute : 2 * TTL.hour;
   await kv.set(key, entry, ttl).catch(() => {});
   return entry;
 }

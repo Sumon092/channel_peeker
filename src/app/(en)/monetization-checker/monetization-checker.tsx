@@ -226,7 +226,7 @@ function TierBlock({ tier, ctx }: { tier: "fan" | "ad"; ctx: Ctx }) {
   return (
     <section className="rounded-2xl border border-border">
       <div className="px-4 pt-4">
-        <h3 className="font-semibold">{m.tiers[tier].title}</h3>
+        <h2 className="font-semibold">{m.tiers[tier].title}</h2>
         <p className="text-sm text-muted">{m.tiers[tier].unlocks}</p>
       </div>
       <div className={`mx-4 mt-3 rounded-xl border px-4 py-3 ${verdictTone[t.verdict]}`}>
@@ -255,7 +255,7 @@ function ActiveChannel({ ctx }: { ctx: Ctx }) {
   const path = activityPath(n);
   return (
     <section className="rounded-2xl border border-border px-4 py-4">
-      <h3 className="font-semibold">{now ? a.titleNow : a.title2027}</h3>
+      <h2 className="font-semibold">{now ? a.titleNow : a.title2027}</h2>
       <p className="mt-1 text-sm leading-relaxed text-muted">{now ? a.ruleNow : a.rule2027}</p>
       <p className="mt-3 text-sm font-medium">{line}</p>
       <p className="mt-0.5 text-sm leading-relaxed text-muted">
@@ -280,7 +280,7 @@ function SelfCheckPanel({ ctx }: { ctx: Ctx }) {
     <section className="rounded-2xl border border-border px-4 py-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="font-semibold">{t.title}</h3>
+          <h2 className="font-semibold">{t.title}</h2>
           <p className="mt-1 text-sm leading-relaxed text-muted">{t.intro}</p>
         </div>
         <a
@@ -352,7 +352,7 @@ function RecentList({ items, onPick }: { items: { input: string; title: string; 
         type="button"
         onClick={() => clearRecent(RECENT_KEY)}
         aria-label={t.clearAria}
-        className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-muted transition hover:text-foreground"
+        className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-muted transition hover:text-text"
       >
         <X className="h-3.5 w-3.5" aria-hidden="true" /> {t.clear}
       </button>
@@ -368,7 +368,7 @@ function EarningsBox({ r, param, m, intl }: { r: Result; param: string; m: M; in
   return (
     <section className="rounded-2xl border border-border px-4 py-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-semibold">{t.title}</h3>
+        <h2 className="font-semibold">{t.title}</h2>
         {range && <span className="rounded-full bg-surface-2 px-2.5 py-1 text-xs font-medium text-muted">{t.badge}</span>}
       </div>
       {range ? (

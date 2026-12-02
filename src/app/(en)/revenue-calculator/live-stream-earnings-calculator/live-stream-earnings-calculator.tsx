@@ -50,8 +50,9 @@ export function LiveStreamEarningsCalculator() {
   return (
     <div className="rounded-3xl border border-border bg-surface p-5 text-left shadow-panel sm:p-6">
       <div className="grid gap-4 sm:grid-cols-3">
-        <label className="text-sm font-medium" htmlFor={`${id}-v`}>
-          Monthly live views
+        {/* div, not label: the error text below must not become part of the field's name. */}
+        <div className="text-sm font-medium">
+          <label htmlFor={`${id}-v`}>Monthly live views</label>
           <input
             id={`${id}-v`}
             type="text"
@@ -63,11 +64,11 @@ export function LiveStreamEarningsCalculator() {
             className={`mt-2 font-normal ${inputCls}`}
           />
           {errs.v && (
-            <span id={`${id}-v-err`} className="mt-1 block text-sm font-medium text-bad">
+            <span id={`${id}-v-err`} role="alert" className="mt-1 block text-sm font-medium text-bad">
               {errs.v}
             </span>
           )}
-        </label>
+        </div>
         <label className="text-sm font-medium" htmlFor={`${id}-n`}>
           Niche
           <select id={`${id}-n`} value={nicheId} onChange={(e) => setNicheId(e.target.value)} className={`mt-2 font-normal ${inputCls}`}>
@@ -88,8 +89,8 @@ export function LiveStreamEarningsCalculator() {
             ))}
           </select>
         </label>
-        <label className="text-sm font-medium" htmlFor={`${id}-sc`}>
-          Super Chat & Stickers / month (gross $)
+        <div className="text-sm font-medium">
+          <label htmlFor={`${id}-sc`}>Super Chat & Stickers / month (gross $)</label>
           <input
             id={`${id}-sc`}
             type="text"
@@ -101,13 +102,13 @@ export function LiveStreamEarningsCalculator() {
             className={`mt-2 font-normal ${inputCls}`}
           />
           {errs.sc && (
-            <span id={`${id}-sc-err`} className="mt-1 block text-sm font-medium text-bad">
+            <span id={`${id}-sc-err`} role="alert" className="mt-1 block text-sm font-medium text-bad">
               {errs.sc}
             </span>
           )}
-        </label>
-        <label className="text-sm font-medium" htmlFor={`${id}-mb`}>
-          Channel members
+        </div>
+        <div className="text-sm font-medium">
+          <label htmlFor={`${id}-mb`}>Channel members</label>
           <input
             id={`${id}-mb`}
             type="text"
@@ -119,13 +120,13 @@ export function LiveStreamEarningsCalculator() {
             className={`mt-2 font-normal ${inputCls}`}
           />
           {errs.mb && (
-            <span id={`${id}-mb-err`} className="mt-1 block text-sm font-medium text-bad">
+            <span id={`${id}-mb-err`} role="alert" className="mt-1 block text-sm font-medium text-bad">
               {errs.mb}
             </span>
           )}
-        </label>
-        <label className="text-sm font-medium" htmlFor={`${id}-mp`}>
-          Membership price ($/month)
+        </div>
+        <div className="text-sm font-medium">
+          <label htmlFor={`${id}-mp`}>Membership price ($/month)</label>
           <input
             id={`${id}-mp`}
             type="text"
@@ -137,11 +138,11 @@ export function LiveStreamEarningsCalculator() {
             className={`mt-2 font-normal ${inputCls}`}
           />
           {errs.mp && (
-            <span id={`${id}-mp-err`} className="mt-1 block text-sm font-medium text-bad">
+            <span id={`${id}-mp-err`} role="alert" className="mt-1 block text-sm font-medium text-bad">
               {errs.mp}
             </span>
           )}
-        </label>
+        </div>
       </div>
 
       <div className="mt-5 rounded-xl bg-surface-2 px-4 py-4 text-center" role="status">

@@ -28,6 +28,8 @@ function FaqAnswer({ a, link }: Faq) {
       {/^https?:\/\//.test(link.href) ? (
         <a href={link.href} target="_blank" rel="noopener noreferrer" className="font-medium text-accent-strong underline">
           {link.text}
+          {/* External FAQ links exist only on English pages. */}
+          <span className="sr-only"> (opens in new tab)</span>
         </a>
       ) : (
         <Link href={link.href} className="font-medium text-accent-strong underline">
@@ -159,7 +161,7 @@ export function ToolPage({ tool, heading, highlight, intro, children, howTo, how
         </ol>
         {howToTip && (
           <p className="mx-auto mt-8 max-w-3xl text-center leading-relaxed text-muted">
-            <strong className="text-foreground">{L?.tipLabel ?? "Tip:"}</strong> {howToTip}
+            <strong className="text-text">{L?.tipLabel ?? "Tip:"}</strong> {howToTip}
           </p>
         )}
       </section>
@@ -213,7 +215,7 @@ export function ToolPage({ tool, heading, highlight, intro, children, howTo, how
           <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <SectionHeading eyebrow={L?.keepGoing ?? "Keep going"} title={L?.relatedHeading ?? "Related tools"} />
-              <Link href={hub.path ?? "/tools"} className="inline-flex items-center gap-1 text-sm font-medium text-accent-strong hover:underline">
+              <Link href={hub.path ?? "/tools"} className="-my-2.5 inline-flex items-center gap-1 py-2.5 text-sm font-medium text-accent-strong hover:underline">
                 {L ? L.allTools : `All ${hub.path ? hub.name.toLowerCase() : "tools"}`} <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>

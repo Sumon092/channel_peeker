@@ -15,7 +15,7 @@ function Slot({ label, url, onFile }: { label: string; url: string | null; onFil
   return (
     <label
       htmlFor={id}
-      className="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-border bg-bg px-4 py-6 text-center transition hover:border-accent has-[:focus-visible]:border-accent has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-accent/20"
+      className="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-[var(--field-border)] bg-bg px-4 py-6 text-center transition hover:border-accent has-[:focus-visible]:border-accent has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-accent/20"
     >
       <Upload className="h-5 w-5 text-muted" aria-hidden="true" />
       <span className="text-sm font-medium">{url ? `Swap version ${label}` : `Upload version ${label}`}</span>
@@ -47,31 +47,34 @@ export function ThumbnailAbPreview() {
         <Slot label="B" url={b} onFile={make(setB)} />
       </div>
 
-      {a && b && (
-        <div className="mt-6 space-y-6" aria-live="polite">
-          {SIZES.map((size) => (
-            <figure key={size.label} className="rounded-xl border border-border bg-bg p-4">
-              <figcaption className="text-xs font-medium text-muted">{size.label}</figcaption>
-              <div className="mt-3 flex flex-wrap items-start gap-4">
-                {[
-                  ["A", a],
-                  ["B", b],
-                ].map(([label, url]) => (
-                  <div key={label} className={size.className}>
-                    <span className="relative block aspect-video w-full overflow-hidden rounded-lg bg-surface-3">
-                      <Image src={url as string} alt={`Version ${label}`} fill unoptimized className="object-cover" />
-                      <span className="absolute left-1 top-1 rounded-sm bg-black/80 px-1.5 text-[10px] font-bold text-white">{label}</span>
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </figure>
-          ))}
-          <p className="text-xs text-muted">
-            Squint test: at sidebar size, which version still tells the story? That&apos;s usually your winner.
-          </p>
-        </div>
-      )}
+      {/* Live region stays mounted so the first result is announced, not only later changes. */}
+      <div aria-live="polite">
+        {a && b && (
+          <div className="mt-6 space-y-6">
+            {SIZES.map((size) => (
+              <figure key={size.label} className="rounded-xl border border-border bg-bg p-4">
+                <figcaption className="text-xs font-medium text-muted">{size.label}</figcaption>
+                <div className="mt-3 flex flex-wrap items-start gap-4">
+                  {[
+                    ["A", a],
+                    ["B", b],
+                  ].map(([label, url]) => (
+                    <div key={label} className={size.className}>
+                      <span className="relative block aspect-video w-full overflow-hidden rounded-lg bg-surface-3">
+                        <Image src={url as string} alt={`Version ${label}`} fill unoptimized className="object-cover" />
+                        <span className="absolute left-1 top-1 rounded-sm bg-black/80 px-1.5 text-[10px] font-bold text-white">{label}</span>
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </figure>
+            ))}
+            <p className="text-xs text-muted">
+              Squint test: at sidebar size, which version still tells the story? That&apos;s usually your winner.
+            </p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

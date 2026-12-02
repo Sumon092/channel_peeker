@@ -39,24 +39,26 @@ export function EmbedCodeGenerator() {
         value={url}
         placeholder="https://www.youtube.com/watch?v=… or youtu.be/…"
         onChange={(e) => setUrl(e.target.value)}
+        aria-invalid={Boolean(url.trim() && !videoId)}
+        aria-describedby={url.trim() && !videoId ? `${id}-err` : undefined}
         className="mt-2 w-full field-pill px-5 py-3"
       />
       {url.trim() && !videoId && (
-        <p role="alert" className="mt-2 text-sm font-medium text-bad">
+        <p id={`${id}-err`} role="status" className="mt-2 text-sm font-medium text-bad">
           {parsed && !parsed.ok ? parsed.message : "Paste a link to a single video."}
         </p>
       )}
 
       <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-        <label className="flex items-center gap-2">
+        <label className="flex min-h-10 items-center gap-2">
           <input type="checkbox" checked={responsive} onChange={(e) => setResponsive(e.target.checked)} className="h-4 w-4 accent-[var(--accent)]" />
           Responsive (fills its container, 16:9)
         </label>
-        <label className="flex items-center gap-2">
+        <label className="flex min-h-10 items-center gap-2">
           <input type="checkbox" checked={privacy} onChange={(e) => setPrivacy(e.target.checked)} className="h-4 w-4 accent-[var(--accent)]" />
           Privacy-enhanced (youtube-nocookie.com)
         </label>
-        <label className="flex items-center gap-2">
+        <label className="flex min-h-10 items-center gap-2">
           Start at
           <input
             type="number"
@@ -65,7 +67,7 @@ export function EmbedCodeGenerator() {
             value={start}
             placeholder="0"
             onChange={(e) => setStart(e.target.value)}
-            className="w-20 field-pill px-3 py-1.5 text-center text-sm"
+            className="w-20 field-pill px-3 py-2.5 text-center text-sm"
           />
           seconds
         </label>
@@ -78,7 +80,7 @@ export function EmbedCodeGenerator() {
             <p className="text-sm font-medium">Embed code</p>
             <CopyButton text={code} label="Copy code" />
           </div>
-          <pre tabIndex={0} aria-label="Embed code" className="mt-2 overflow-x-auto rounded-xl bg-surface-2 p-4 font-mono text-xs leading-relaxed">{code}</pre>
+          <pre tabIndex={0} role="region" aria-label="Embed code" className="mt-2 overflow-x-auto rounded-xl bg-surface-2 p-4 font-mono text-xs leading-relaxed">{code}</pre>
         </div>
       )}
       </div>

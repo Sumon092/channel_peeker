@@ -295,11 +295,11 @@ function ViewsPanel({ fields, set, t }: { fields: ViewsFields; set: (f: Partial<
               </div>
               <p className="mt-3 text-sm text-muted">
                 {!r.remaining ? (
-                  <strong className="text-foreground">{t.passLine}</strong>
+                  <strong className="text-text">{t.passLine}</strong>
                 ) : (
                   <>
                     {tfmt(needBefore, { total: f(r.remaining.total) })}
-                    <strong className="text-foreground">{f(r.remaining.more)}</strong>
+                    <strong className="text-text">{f(r.remaining.more)}</strong>
                     {tfmt(needAfter ?? "", { total: f(r.remaining.total) })}
                   </>
                 )}
@@ -561,7 +561,7 @@ function TabList({ tab, onChange, t, ids }: { tab: Tab; onChange: (t: Tab) => vo
           aria-controls={ids[k].panel}
           tabIndex={tab === k ? 0 : -1}
           onClick={() => onChange(k)}
-          className={`flex-1 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-medium transition ${tab === k ? "bg-surface text-foreground shadow-sm" : "text-muted hover:text-foreground"}`}
+          className={`flex-1 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-medium transition ${tab === k ? "bg-surface text-text shadow-sm" : "text-muted hover:text-text"}`}
         >
           {t.tabs[k]}
         </button>

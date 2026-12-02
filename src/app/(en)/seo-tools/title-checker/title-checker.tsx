@@ -46,43 +46,46 @@ export function TitleChecker() {
         className="mt-2.5 w-full field-pill px-5 py-3.5"
       />
 
-      {title.trim() && (
-        <div aria-live="polite">
-          <ul className="mt-4 space-y-2">
-            {checks.map((c) => (
-              <li key={c.text} className="flex items-center gap-2 text-sm">
-                {c.ok ? (
-                  <CircleCheck className="h-4 w-4 shrink-0 text-good" aria-hidden="true" />
-                ) : (
-                  <TriangleAlert className="h-4 w-4 shrink-0 text-warn" aria-hidden="true" />
-                )}
-                {c.text}
-              </li>
-            ))}
-          </ul>
+      {/* Live region stays mounted so the first result is announced, not only later changes. */}
+      <div aria-live="polite">
+        {title.trim() && (
+          <div>
+            <ul className="mt-4 space-y-2">
+              {checks.map((c) => (
+                <li key={c.text} className="flex items-center gap-2 text-sm">
+                  {c.ok ? (
+                    <CircleCheck className="h-4 w-4 shrink-0 text-good" aria-hidden="true" />
+                  ) : (
+                    <TriangleAlert className="h-4 w-4 shrink-0 text-warn" aria-hidden="true" />
+                  )}
+                  {c.text}
+                </li>
+              ))}
+            </ul>
 
-          <p className="mt-5 text-sm font-medium">How it will look</p>
-          <div className="mt-2 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-xl border border-border bg-bg p-4">
-              <p className="text-xs text-muted">Desktop search result</p>
-              <div className="mt-2 flex gap-3">
-                <span className="h-12 w-[86px] shrink-0 rounded-md bg-surface-3" aria-hidden="true" />
-                <p className="text-sm font-medium leading-snug">{truncate(title, DESKTOP_CUTOFF)}</p>
+            <p className="mt-5 text-sm font-medium">How it will look</p>
+            <div className="mt-2 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-xl border border-border bg-bg p-4">
+                <p className="text-xs text-muted">Desktop search result</p>
+                <div className="mt-2 flex gap-3">
+                  <span className="h-12 w-[86px] shrink-0 rounded-md bg-surface-3" aria-hidden="true" />
+                  <p className="text-sm font-medium leading-snug">{truncate(title, DESKTOP_CUTOFF)}</p>
+                </div>
+              </div>
+              <div className="rounded-xl border border-border bg-bg p-4">
+                <p className="text-xs text-muted">Compact mobile card</p>
+                <div className="mt-2 flex gap-3">
+                  <span className="h-10 w-[72px] shrink-0 rounded-md bg-surface-3" aria-hidden="true" />
+                  <p className="text-sm font-medium leading-snug">{truncate(title, MOBILE_CUTOFF)}</p>
+                </div>
               </div>
             </div>
-            <div className="rounded-xl border border-border bg-bg p-4">
-              <p className="text-xs text-muted">Compact mobile card</p>
-              <div className="mt-2 flex gap-3">
-                <span className="h-10 w-[72px] shrink-0 rounded-md bg-surface-3" aria-hidden="true" />
-                <p className="text-sm font-medium leading-snug">{truncate(title, MOBILE_CUTOFF)}</p>
-              </div>
-            </div>
+            <p className="mt-3 text-xs text-muted">
+              Cutoffs are approximate — YouTube truncates by pixel width, not characters, so wide letters shorten the visible text.
+            </p>
           </div>
-          <p className="mt-3 text-xs text-muted">
-            Cutoffs are approximate — YouTube truncates by pixel width, not characters, so wide letters shorten the visible text.
-          </p>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

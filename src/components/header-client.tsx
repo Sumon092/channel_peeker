@@ -2,12 +2,20 @@
 
 import { Menu } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import type { ChromeStrings } from "@/lib/widget-i18n";
 import { Logo } from "./logo";
 import { ToolsMenu, type ToolsMenuGroup } from "./tools-menu";
 
 /** Header markup (client for the menu's open state); labels arrive already localized from SiteHeader. */
 export function HeaderClient({ groups, c }: { groups: ToolsMenuGroup[]; c: ChromeStrings }) {
+  // The mobile menu is a <details>: client-side navigation doesn't close it, so close it on route change and on Escape.
+  const menuRef = useRef<HTMLDetailsElement>(null);
+  const pathname = usePathname();
+  useEffect(() => {
+    if (menuRef.current) menuRef.current.open = false;
+  }, [pathname]);
 
   const nav = [
     { href: "/methodology", label: c.methodology },
@@ -34,7 +42,16 @@ export function HeaderClient({ groups, c }: { groups: ToolsMenuGroup[]; c: Chrom
           </Link>
         </nav>
 
-        <details className="relative md:hidden">
+        <details
+          ref={menuRef}
+          className="relative md:hidden"
+          onKeyDown={(e) => {
+            if (e.key === "Escape" && menuRef.current?.open) {
+              menuRef.current.open = false;
+              menuRef.current.querySelector("summary")?.focus();
+            }
+          }}
+        >
           <summary className="flex cursor-pointer list-none items-center rounded-full p-2 hover:bg-surface-2 [&::-webkit-details-marker]:hidden" aria-label={c.openMenu}>
             <Menu className="h-6 w-6" aria-hidden="true" />
           </summary>

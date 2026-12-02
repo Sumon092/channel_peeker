@@ -39,7 +39,7 @@ export function ThumbnailTester() {
       <div className="grid gap-4 sm:grid-cols-3">
         <label
           htmlFor={id}
-          className="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-border bg-bg px-4 py-5 text-center transition hover:border-accent has-[:focus-visible]:border-accent has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-accent/20"
+          className="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-[var(--field-border)] bg-bg px-4 py-5 text-center transition hover:border-accent has-[:focus-visible]:border-accent has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-accent/20"
         >
           <Upload className="h-5 w-5 text-muted" aria-hidden="true" />
           <span className="text-sm font-medium">{url ? "Swap thumbnail" : "Upload thumbnail"}</span>
@@ -56,65 +56,68 @@ export function ThumbnailTester() {
         </label>
       </div>
 
-      {url && (
-        <div className="mt-6 grid gap-5 lg:grid-cols-2" aria-live="polite">
-          <figure className="rounded-xl border border-border bg-bg p-4">
-            <figcaption className="text-xs font-medium text-muted">Home feed (desktop)</figcaption>
-            <div className="mt-3 max-w-sm">
-              <Thumb url={url} className="block aspect-video w-full" />
-              <div className="mt-2.5 flex gap-2.5">
-                <Avatar />
-                <div className="min-w-0">
-                  <p className="line-clamp-2 text-sm font-semibold leading-snug">{title || "Untitled"}</p>
-                  <p className="mt-0.5 text-xs text-muted">
-                    {channel || "Channel"} · 12K views · 3 hours ago
-                  </p>
+      {/* Live region stays mounted so the first result is announced, not only later changes. */}
+      <div aria-live="polite">
+        {url && (
+          <div className="mt-6 grid gap-5 lg:grid-cols-2">
+            <figure className="rounded-xl border border-border bg-bg p-4">
+              <figcaption className="text-xs font-medium text-muted">Home feed (desktop)</figcaption>
+              <div className="mt-3 max-w-sm">
+                <Thumb url={url} className="block aspect-video w-full" />
+                <div className="mt-2.5 flex gap-2.5">
+                  <Avatar />
+                  <div className="min-w-0">
+                    <p className="line-clamp-2 text-sm font-semibold leading-snug">{title || "Untitled"}</p>
+                    <p className="mt-0.5 text-xs text-muted">
+                      {channel || "Channel"} · 12K views · 3 hours ago
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
-          </figure>
+            </figure>
 
-          <figure className="rounded-xl border border-border bg-bg p-4">
-            <figcaption className="text-xs font-medium text-muted">Search result</figcaption>
-            <div className="mt-3 flex gap-3">
-              <Thumb url={url} className="aspect-video w-40 sm:w-48" />
-              <div className="min-w-0">
-                <p className="line-clamp-2 text-sm font-semibold leading-snug">{title || "Untitled"}</p>
-                <p className="mt-1 text-xs text-muted">12K views · 3 hours ago</p>
-                <p className="mt-1 text-xs text-muted">{channel || "Channel"}</p>
-              </div>
-            </div>
-          </figure>
-
-          <figure className="rounded-xl border border-border bg-bg p-4">
-            <figcaption className="text-xs font-medium text-muted">Suggested sidebar</figcaption>
-            <div className="mt-3 flex max-w-sm gap-2">
-              <Thumb url={url} className="aspect-video w-32" />
-              <div className="min-w-0">
-                <p className="line-clamp-2 text-xs font-semibold leading-snug">{title || "Untitled"}</p>
-                <p className="mt-0.5 text-[11px] text-muted">{channel || "Channel"}</p>
-                <p className="text-[11px] text-muted">12K views</p>
-              </div>
-            </div>
-          </figure>
-
-          <figure className="rounded-xl border border-border bg-bg p-4">
-            <figcaption className="text-xs font-medium text-muted">Mobile feed</figcaption>
-            <div className="mx-auto mt-3 w-full max-w-[280px]">
-              <Thumb url={url} className="block aspect-video w-full" />
-              <div className="mt-2 flex gap-2">
-                <Avatar />
+            <figure className="rounded-xl border border-border bg-bg p-4">
+              <figcaption className="text-xs font-medium text-muted">Search result</figcaption>
+              <div className="mt-3 flex gap-3">
+                <Thumb url={url} className="aspect-video w-40 sm:w-48" />
                 <div className="min-w-0">
                   <p className="line-clamp-2 text-sm font-semibold leading-snug">{title || "Untitled"}</p>
-                  <p className="mt-0.5 text-[11px] text-muted">
-                    {channel || "Channel"} · 12K views
-                  </p>
+                  <p className="mt-1 text-xs text-muted">12K views · 3 hours ago</p>
+                  <p className="mt-1 text-xs text-muted">{channel || "Channel"}</p>
                 </div>
               </div>
-            </div>
-          </figure>
-        </div>
-      )}
+            </figure>
+
+            <figure className="rounded-xl border border-border bg-bg p-4">
+              <figcaption className="text-xs font-medium text-muted">Suggested sidebar</figcaption>
+              <div className="mt-3 flex max-w-sm gap-2">
+                <Thumb url={url} className="aspect-video w-32" />
+                <div className="min-w-0">
+                  <p className="line-clamp-2 text-xs font-semibold leading-snug">{title || "Untitled"}</p>
+                  <p className="mt-0.5 text-[11px] text-muted">{channel || "Channel"}</p>
+                  <p className="text-[11px] text-muted">12K views</p>
+                </div>
+              </div>
+            </figure>
+
+            <figure className="rounded-xl border border-border bg-bg p-4">
+              <figcaption className="text-xs font-medium text-muted">Mobile feed</figcaption>
+              <div className="mx-auto mt-3 w-full max-w-[280px]">
+                <Thumb url={url} className="block aspect-video w-full" />
+                <div className="mt-2 flex gap-2">
+                  <Avatar />
+                  <div className="min-w-0">
+                    <p className="line-clamp-2 text-sm font-semibold leading-snug">{title || "Untitled"}</p>
+                    <p className="mt-0.5 text-[11px] text-muted">
+                      {channel || "Channel"} · 12K views
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </figure>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

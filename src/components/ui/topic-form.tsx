@@ -62,8 +62,8 @@ export function TopicForm({ label, placeholder, submitLabel, loading, autoRun = 
         />
         <button
           type="submit"
-          disabled={loading}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-accent-fill px-7 py-3.5 font-medium text-white transition hover:bg-accent-fill-strong active:scale-[0.97] disabled:opacity-70"
+          aria-disabled={loading}
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-accent-fill px-7 py-3.5 font-medium text-white transition hover:bg-accent-fill-strong active:scale-[0.97] aria-disabled:opacity-70"
         >
           {loading ? (
             <>
@@ -76,6 +76,10 @@ export function TopicForm({ label, placeholder, submitLabel, loading, autoRun = 
           )}
         </button>
       </div>
+      {/* Always mounted so screen readers hear the request start; the skeleton below is aria-hidden. */}
+      <p role="status" className="sr-only">
+        {loading ? "Generating…" : ""}
+      </p>
       {error && (
         <p id={`${id}-err`} role="alert" className="mt-2 text-sm font-medium text-bad">
           {error}

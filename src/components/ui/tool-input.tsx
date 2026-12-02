@@ -107,6 +107,10 @@ export function ToolInput({ label, placeholder, examples = [], submitLabel = "Go
           )}
         </button>
       </div>
+      {/* Always mounted so screen readers hear the request start; the skeleton below is aria-hidden. */}
+      <p role="status" className="sr-only">
+        {loading ? w.working : ""}
+      </p>
       {error && (
         <p id={`${id}-err`} role="alert" className="mt-2 text-sm font-medium text-bad">
           {error}
@@ -123,7 +127,7 @@ export function ToolInput({ label, placeholder, examples = [], submitLabel = "Go
                 setValue(ex.value);
                 submit(ex.value);
               }}
-              className="rounded-lg bg-surface-2 px-3 py-2 font-medium transition hover:bg-surface-3"
+              className="rounded-lg bg-surface-2 px-3 py-2.5 font-medium transition hover:bg-surface-3"
             >
               {ex.label}
             </button>

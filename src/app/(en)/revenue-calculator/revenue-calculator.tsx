@@ -24,8 +24,9 @@ export function RevenueCalculator() {
   return (
     <div className="rounded-3xl border border-border bg-surface p-5 text-left shadow-panel sm:p-6">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <label className="text-sm font-medium" htmlFor={`${id}-v`}>
-          Monthly long-form views
+        {/* div, not label: the error text below must not become part of the field's name. */}
+        <div className="text-sm font-medium">
+          <label htmlFor={`${id}-v`}>Monthly long-form views</label>
           <input
             id={`${id}-v`}
             type="text"
@@ -41,7 +42,7 @@ export function RevenueCalculator() {
               Enter views as a number, like 100,000.
             </p>
           )}
-        </label>
+        </div>
         <label className="text-sm font-medium" htmlFor={`${id}-n`}>
           Niche
           <select id={`${id}-n`} value={nicheId} onChange={(e) => setNicheId(e.target.value)} className={`mt-2 font-normal ${selectCls}`}>
@@ -77,18 +78,21 @@ export function RevenueCalculator() {
         </label>
       </div>
 
-      {monthly && (
-        <div className="mt-5 grid gap-3 sm:grid-cols-2" aria-live="polite">
-          <div className="rounded-xl bg-surface-2 px-4 py-4 text-center">
-            <p className="text-xs text-muted">Estimated monthly ad earnings</p>
-            <p className="mt-1 text-2xl font-black tabular-nums tracking-tight">{formatRange(monthly)}</p>
+      {/* Live region stays mounted so the first result is announced, not only later changes. */}
+      <div aria-live="polite">
+        {monthly && (
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-xl bg-surface-2 px-4 py-4 text-center">
+              <p className="text-xs text-muted">Estimated monthly ad earnings</p>
+              <p className="mt-1 text-2xl font-black tabular-nums tracking-tight">{formatRange(monthly)}</p>
+            </div>
+            <div className="rounded-xl bg-surface-2 px-4 py-4 text-center">
+              <p className="text-xs text-muted">Estimated yearly ad earnings</p>
+              <p className="mt-1 text-2xl font-black tabular-nums tracking-tight">{formatRange({ low: monthly.low * 12, high: monthly.high * 12 })}</p>
+            </div>
           </div>
-          <div className="rounded-xl bg-surface-2 px-4 py-4 text-center">
-            <p className="text-xs text-muted">Estimated yearly ad earnings</p>
-            <p className="mt-1 text-2xl font-black tabular-nums tracking-tight">{formatRange({ low: monthly.low * 12, high: monthly.high * 12 })}</p>
-          </div>
-        </div>
-      )}
+        )}
+      </div>
 
       <p className="mt-4 text-xs leading-relaxed text-muted">
         The math: views ÷ 1,000 × monetized share × 55% creator split × niche CPM range × audience multiplier. A channelpeeker estimate using

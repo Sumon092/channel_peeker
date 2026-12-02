@@ -48,14 +48,14 @@ export function ThumbnailDownloader() {
 
   return (
     <div className="space-y-5">
-      <div role="tablist" aria-label={t.modeLabel} className="mx-auto flex w-fit gap-1 rounded-full bg-surface-2 p-1 text-sm font-medium">
+      <div role="group" aria-label={t.modeLabel} className="mx-auto flex w-fit gap-1 rounded-full bg-surface-2 p-1 text-sm font-medium">
         {(["single", "bulk"] as const).map((m) => (
           <button
             key={m}
-            role="tab"
-            aria-selected={mode === m}
+            type="button"
+            aria-pressed={mode === m}
             onClick={() => setMode(m)}
-            className={`rounded-full px-5 py-2 transition ${mode === m ? "bg-surface shadow-sm" : "text-muted hover:text-text"}`}
+            className={`rounded-full px-5 py-2.5 transition ${mode === m ? "bg-surface shadow-sm" : "text-muted hover:text-text"}`}
           >
             {m === "single" ? t.single : fmt(t.bulk, { n: MAX_BULK })}
           </button>
@@ -101,6 +101,7 @@ function BulkForm({ loading, onSubmit }: { loading: boolean; onSubmit: (inputs: 
 
   function submit(e: FormEvent) {
     e.preventDefault();
+    if (loading) return;
     if (lines.length === 0) return setError(t.bulkEmpty);
     if (lines.length > MAX_BULK) return setError(fmt(t.bulkTooMany, { max: MAX_BULK, n: lines.length }));
     setError(null);
@@ -118,6 +119,8 @@ function BulkForm({ loading, onSubmit }: { loading: boolean; onSubmit: (inputs: 
         value={text}
         onChange={(e) => setText(e.target.value)}
         spellCheck={false}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? "bulk-err" : undefined}
         placeholder={"https://www.youtube.com/watch?v=…\nhttps://youtu.be/…\nhttps://www.youtube.com/shorts/…"}
         className="mt-2.5 w-full resize-y rounded-2xl border border-border bg-bg px-5 py-4 font-mono text-sm outline-none transition placeholder:text-muted focus:border-accent focus:ring-4 focus:ring-accent/12"
       />
@@ -125,12 +128,12 @@ function BulkForm({ loading, onSubmit }: { loading: boolean; onSubmit: (inputs: 
         <span className={`text-sm ${lines.length > MAX_BULK ? "font-medium text-bad" : "text-muted"}`}>
           {fmt(t.linksCount, { n: lines.length, max: MAX_BULK })}
         </span>
-        <button type="submit" disabled={loading} className="rounded-full bg-accent-fill px-7 py-3 font-medium text-white transition hover:bg-accent-fill-strong active:scale-[0.97] disabled:opacity-70">
+        <button type="submit" aria-disabled={loading} className="rounded-full bg-accent-fill px-7 py-3 font-medium text-white transition hover:bg-accent-fill-strong active:scale-[0.97] aria-disabled:opacity-70">
           {loading ? w.working : t.bulkSubmit}
         </button>
       </div>
       {error && (
-        <p role="alert" className="mt-2 text-sm font-medium text-bad">
+        <p id="bulk-err" role="alert" className="mt-2 text-sm font-medium text-bad">
           {error}
         </p>
       )}
@@ -205,6 +208,7 @@ function VideoCard({ video }: { video: VideoThumbs }) {
             className="mt-1 inline-flex items-center gap-1 text-sm text-muted hover:text-text"
           >
             {t.watchOnYouTube} <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="sr-only"> {w.opensInNewTab}</span>
           </a>
           {!hasMaxres && (
             <p className="mt-3 flex gap-2 rounded-xl bg-surface px-3 py-2 text-xs text-muted">
@@ -228,9 +232,10 @@ function VideoCard({ video }: { video: VideoThumbs }) {
                 </p>
               </div>
               <div className="flex gap-2">
-                <CopyButton text={s.url} label={t.copyLink} className="rounded-full! border-0 bg-surface-2 hover:bg-surface-3" />
+                <CopyButton text={s.url} label={t.copyLink} ariaLabel={`${t.copyLink}: ${t.sizeLabels[s.key] ?? s.label}`} className="rounded-full! border-0 bg-surface-2 hover:bg-surface-3" />
                 <a
                   href={downloadHref(video.id, s)}
+                  aria-label={`${w.download}: ${t.sizeLabels[s.key] ?? s.label}`}
                   className="inline-flex items-center gap-1.5 rounded-full bg-text px-4 py-1.5 text-sm font-medium text-bg transition hover:opacity-85"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" /> {w.download}
