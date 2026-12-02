@@ -25,7 +25,7 @@ const faq = [
   },
   {
     q: "Where does the data come from?",
-    a: "Public data comes from the official YouTube Data API. Anything we calculate, like medians, outlier multipliers and earnings ranges, is labeled as a channelpeeker estimate and explained on our methodology page.",
+    a: "Public data comes from the official YouTube Data API. Anything we calculate, like earnings ranges, is labeled as a channelpeeker estimate and explained on our methodology page.",
   },
   {
     q: "Is channelpeeker affiliated with YouTube?",

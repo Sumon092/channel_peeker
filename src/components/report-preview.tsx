@@ -1,8 +1,9 @@
-import { ArrowUpRight, BadgeCheck, ChartColumnBig, Clock, Search, Tags, TrendingUp } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, ChartColumnBig, Image as ImageIcon, Search, Tags, TrendingUp } from "lucide-react";
 
 /**
  * Static product preview for the home hero: a wide, dashboard-style channel report.
  * All figures are illustrative sample data for a fictional channel and are labeled as such.
+ * It shows only figures the tools display today: medians, rates and multipliers stay out until derived metrics are approved.
  */
 
 // Views per upload for the last 20 videos (sample data).
@@ -18,22 +19,22 @@ function chartPath(values: number[], w: number, h: number) {
 
 const stats = [
   { label: "Subscribers", value: "≈ 412K", delta: null },
-  { label: "Median views (30d)", value: "48.2K", delta: "+18%" },
-  { label: "Uploads / week", value: "2.1", delta: null },
-  { label: "Engagement rate", value: "4.8%", delta: "+0.6" },
+  { label: "Total views", value: "31.6M", delta: null },
+  { label: "Videos", value: "238", delta: null },
+  { label: "Uploads (90 days)", value: "26", delta: null },
 ];
 
 const outliers = [
-  { title: "I rebuilt my studio for $500", views: "1.2M views", mult: "11.4×", time: "14:08", tone: "from-[#3f3f46] to-[#18181b]" },
-  { title: "The camera settings nobody uses", views: "486K views", mult: "4.6×", time: "9:41", tone: "from-[#57534e] to-[#1c1917]" },
-  { title: "Why my Shorts stopped growing", views: "311K views", mult: "3.0×", time: "0:58", tone: "from-[#334155] to-[#0f172a]" },
+  { title: "I rebuilt my studio for $500", views: "1.2M views", time: "14:08", tone: "from-[#3f3f46] to-[#18181b]" },
+  { title: "The camera settings nobody uses", views: "486K views", time: "9:41", tone: "from-[#57534e] to-[#1c1917]" },
+  { title: "Why my Shorts stopped growing", views: "311K views", time: "0:58", tone: "from-[#334155] to-[#0f172a]" },
 ];
 
 const nav = [
   { icon: ChartColumnBig, label: "Overview", active: true },
   { icon: TrendingUp, label: "Outliers" },
   { icon: Tags, label: "Tags & SEO" },
-  { icon: Clock, label: "Best time" },
+  { icon: ImageIcon, label: "Thumbnails" },
 ];
 
 export function ReportPreview() {
@@ -129,8 +130,8 @@ export function ReportPreview() {
               {/* Outliers */}
               <div className="rounded-xl border border-border p-4">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium">Top outliers</span>
-                  <span className="text-muted">vs channel median</span>
+                  <span className="font-medium">Most viewed</span>
+                  <span className="text-muted">Newest 50 uploads</span>
                 </div>
                 <ul className="mt-3 space-y-3">
                   {outliers.map((o) => (
@@ -142,7 +143,6 @@ export function ReportPreview() {
                         <p className="truncate text-sm">{o.title}</p>
                         <p className="text-xs text-muted">{o.views}</p>
                       </div>
-                      <span className="text-sm font-bold text-accent">{o.mult}</span>
                     </li>
                   ))}
                 </ul>

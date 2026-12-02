@@ -231,7 +231,7 @@ export function ToolPage({ tool, heading, highlight, intro, children, howTo, how
           {
             "@context": "https://schema.org",
             "@type": "WebApplication",
-            name: i18n ? name : `${tool.name} for YouTube`,
+            name: i18n ? name : /youtube/i.test(tool.name) ? tool.name : `${tool.name} for YouTube`,
             url: absoluteUrl(pagePath),
             description: i18n ? intro : tool.summary,
             applicationCategory: "MultimediaApplication",

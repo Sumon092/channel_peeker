@@ -50,14 +50,15 @@ export function FeatureBento() {
         path="/channel-analyzer"
         className="lg:col-span-2"
         title="Channel analytics"
-        body="Medians, upload cadence, Shorts vs long-form and top videos for any public channel."
+        body="Subscribers, total views, uploads in the last 90 days and top videos for any public channel."
         visual={
           <div className="rounded-2xl border border-border bg-bg p-4">
             <div className="grid grid-cols-3 gap-3">
               {[
-                ["Median views", "48.2K"],
-                ["Uploads / week", "2.1"],
-                ["Shorts share", "34%"],
+                // Only figures the Channel Analyzer shows today (medians and rates stay off until derived metrics are approved).
+                ["Subscribers", "≈ 1.2M"],
+                ["Total views", "48.2M"],
+                ["Uploads (90 days)", "26"],
               ].map(([k, v]) => (
                 <div key={k}>
                   <p className="text-xs text-muted">{k}</p>
@@ -112,13 +113,13 @@ export function FeatureBento() {
       <Cell
         path="/outlier-finder"
         title="Outlier finder"
-        body="Spot videos that beat a channel's median by 2×, 5× or 10×."
+        body="The 10 most viewed of a channel's 50 newest uploads."
         visual={
           <ul className="space-y-2.5">
             {[
-              ["I rebuilt my studio for $500", "11.4×"],
-              ["The settings nobody uses", "4.6×"],
-              ["Why my Shorts stalled", "3.0×"],
+              ["I rebuilt my studio for $500", "1.9M views"],
+              ["The settings nobody uses", "742K views"],
+              ["Why my Shorts stalled", "388K views"],
             ].map(([t, m]) => (
               <li key={t} className="flex items-center gap-3">
                 <span className="h-9 w-16 shrink-0 rounded-md bg-linear-to-br from-[#3f3f46] to-[#18181b]" />

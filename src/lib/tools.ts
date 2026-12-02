@@ -73,12 +73,12 @@ export const hubs: Hub[] = [
 
 export const tools: Tool[] = [
   // Analytics
-  { path: "/channel-analyzer", name: "Channel Analyzer", summary: "Stats, upload cadence, top videos and a shareable report for any channel.", hub: "analytics", status: "live" },
-  { path: "/video-analyzer", name: "Video Analyzer", summary: "Views, engagement and context for any video, next to its channel.", hub: "analytics", status: "live" },
+  { path: "/channel-analyzer", name: "Channel Analyzer", summary: "Stats, top videos and a shareable report for any channel.", hub: "analytics", status: "live" },
+  { path: "/video-analyzer", name: "Video Analyzer", summary: "Views, likes, comments and context for any video, next to its channel.", hub: "analytics", status: "live" },
   { path: "/channel-comparison", name: "Channel Comparison", summary: "Compare 2 to 4 channels side by side.", hub: "analytics", status: "live" },
   { path: "/channel-id-finder", name: "Channel ID Finder", summary: "Turn a @handle, channel URL or video link into a channel ID.", hub: "analytics", status: "live" },
   { path: "/monetization-checker", name: "Monetization Checker", summary: "See which Partner Program requirements a channel meets, honestly.", hub: "analytics", status: "live" },
-  { path: "/outlier-finder", name: "Outlier Finder", summary: "Find videos that beat a channel's median views by 2×, 5× or 10×.", hub: "analytics", status: "live" },
+  { path: "/outlier-finder", name: "Outlier Finder", summary: "The 10 most viewed of a channel's 50 newest uploads.", hub: "analytics", status: "live" },
   { path: "/channel-age-checker", name: "Channel Age Checker", summary: "See exactly when a channel was created and how old it is.", hub: "analytics", status: "live" },
   { path: "/video-upload-date-checker", name: "Video Upload Date Checker", summary: "The exact date and time any video was published, and its age.", hub: "analytics", status: "live" },
   { path: "/comment-finder", name: "Comment Finder", summary: "Search any video's comments for a word, name or phrase, and export to CSV.", hub: "analytics", status: "live" },
@@ -129,7 +129,7 @@ export const tools: Tool[] = [
   { path: "/keyword-tools/keyword-research", name: "Keyword Research", summary: "Search suggestions expanded with A–Z and question modifiers.", hub: "keyword-tools", status: "live" },
   { path: "/keyword-tools/keyword-difficulty", name: "Keyword Difficulty", summary: "How strong the channels ranking for a keyword are.", hub: "keyword-tools", status: "live" },
   { path: "/keyword-tools/related-keywords", name: "Related Keywords", summary: "Related search terms around a topic.", hub: "keyword-tools", status: "live" },
-  { path: "/keyword-tools/long-tail-finder", name: "Long-tail Finder", summary: "Longer, easier keywords for small channels.", hub: "keyword-tools", status: "live" },
+  { path: "/keyword-tools/long-tail-finder", name: "Long-tail Finder", summary: "Longer, more specific phrases from YouTube's search suggestions.", hub: "keyword-tools", status: "live" },
 ];
 
 export type InputKind = "video" | "channel" | "playlist";
