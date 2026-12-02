@@ -11,13 +11,16 @@ interface SearchItem {
   snippet?: { channelId?: string; title?: string };
 }
 
-/** Top-10 search results for a keyword. search.list costs 100 units, so results cache for 7 days. */
+/**
+ * Top-10 search results for a keyword. search.list has its own bucket: 100 calls a day at 1 unit each
+ * (developers.google.com/youtube/v3/determine_quota_cost), so results cache for 7 days.
+ */
 async function topRanking(q: string) {
   return cached(`yt:kwdiff:${q.toLowerCase()}:v1`, 7 * TTL.day, async () => {
     const res = await ytGet<{ items?: SearchItem[] }>(
       "search",
       { part: "snippet", q, type: "video", maxResults: 10, fields: "items(id(videoId),snippet(channelId,title))" },
-      { tool: "keyword-difficulty", bucket: "search", units: 100 },
+      { tool: "keyword-difficulty", bucket: "search", units: 1 },
     );
     return (res.items ?? [])
       .map((i) => ({ videoId: i.id?.videoId ?? "", channelId: i.snippet?.channelId ?? "", videoTitle: i.snippet?.title ?? "" }))

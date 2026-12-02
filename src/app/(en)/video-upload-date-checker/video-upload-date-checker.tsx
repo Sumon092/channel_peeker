@@ -55,11 +55,17 @@ export function VideoUploadDateChecker() {
   const { w } = useI18n();
   const { state, run } = useToolRequest<Result>("/api/tools/video-upload-date");
 
-  // Make every result shareable: put the video in the URL without a navigation.
-  const shared = state.status === "done" ? `?v=${state.data.video.id}` : null;
+  // Make every result shareable: put the video in the URL without a navigation. Only "v" changes (other
+  // parameters and the hash stay), and a failed lookup removes it so the address never points at an older video.
+  const sharedId = state.status === "done" ? state.data.video.id : state.status === "error" ? "" : null;
   useEffect(() => {
-    if (shared) history.replaceState(null, "", shared);
-  }, [shared]);
+    if (sharedId === null) return;
+    const u = new URL(location.href);
+    u.searchParams.delete("q");
+    if (sharedId) u.searchParams.set("v", sharedId);
+    else u.searchParams.delete("v");
+    history.replaceState(null, "", `${u.pathname}${u.search}${u.hash}`);
+  }, [sharedId]);
 
   return (
     <div className="space-y-4">

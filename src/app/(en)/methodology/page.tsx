@@ -144,7 +144,7 @@ export default function Page() {
       <p>
         Keyword tools use YouTube&apos;s public search suggestions — real phrases people type. We don&apos;t show monthly search volumes
         because Google doesn&apos;t publish them for YouTube; any precise volume number you see elsewhere is an estimate. Keyword Difficulty
-        shows the top-10 ranking videos from the official API; because a search costs 100 quota units, results are cached for 7 days.
+        shows the top-10 ranking videos from the official API; because YouTube allows only 100 searches a day, results are cached for 7 days.
       </p>
 
       <h2>AI tools</h2>

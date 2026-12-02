@@ -223,11 +223,11 @@ export const content: LocalizedPageContent = {
           p: "Das hängt viel stärker vom Thema ab als von der Zahl der Aufrufe. Werbetreibende zahlen mehr, um Menschen zu erreichen, die gerade Geld ausgeben wollen. Deshalb kann ein Kanal über Finanzen oder Software pro Aufruf ein Vielfaches dessen verdienen, was ein Gaming- oder Unterhaltungskanal mit gleich großem Publikum bekommt.",
         },
         {
-          p: "Einnahmen werden meist als RPM (Revenue per Mille) gemessen: was ein Creator pro 1.000 Aufrufe nach dem Anteil von YouTube verdient, über alle Aufrufe hinweg, auch die ohne Werbung.",
+          p: "Einnahmen werden meist als RPM (Revenue per Mille) gemessen: was ein Creator pro 1.000 Aufrufe nach dem Anteil von YouTube verdient, über alle Aufrufe hinweg, auch die ohne Werbung. Der RPM von YouTube zählt alle Einnahmequellen mit, etwa Kanalmitgliedschaften und Premium. Die Tabelle unten deckt nur Werbeeinnahmen ab, daher liegt ein echter RPM in YouTube Studio meist etwas höher.",
         },
         {
           table: {
-            head: ["Nische", "Geschätzter RPM-Bereich (US-$ pro 1.000 Aufrufe)"],
+            head: ["Nische", "Geschätzter RPM nur aus Werbung (US-$ pro 1.000 Aufrufe)"],
             rows: RPM_ROWS,
             caption: "Für ein Publikum aus den USA, Großbritannien, Kanada oder Australien, nach den Annahmen des Einnahmenrechners.",
           },

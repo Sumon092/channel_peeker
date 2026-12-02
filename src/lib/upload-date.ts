@@ -30,17 +30,25 @@ export function calendarDate(d: Date, timeZone: string): Date {
 }
 
 /** The zone's offset from UTC at that instant, in minutes (330 for India, -420 for Los Angeles in summer). */
+// One formatter per zone: the time-zone picker asks for ~420 offsets, and building a formatter is the slow part.
+const offsetFormatters = new Map<string, Intl.DateTimeFormat>();
+
 export function offsetMinutes(d: Date, timeZone: string): number {
-  const parts = new Intl.DateTimeFormat("en-u-ca-gregory-nu-latn", {
-    timeZone,
-    hourCycle: "h23",
-    year: "numeric",
-    month: "numeric",
-    day: "numeric",
-    hour: "numeric",
-    minute: "numeric",
-    second: "numeric",
-  }).formatToParts(d);
+  let f = offsetFormatters.get(timeZone);
+  if (!f) {
+    f = new Intl.DateTimeFormat("en-u-ca-gregory-nu-latn", {
+      timeZone,
+      hourCycle: "h23",
+      year: "numeric",
+      month: "numeric",
+      day: "numeric",
+      hour: "numeric",
+      minute: "numeric",
+      second: "numeric",
+    });
+    offsetFormatters.set(timeZone, f);
+  }
+  const parts = f.formatToParts(d);
   const get = (type: string) => Number(parts.find((p) => p.type === type)?.value);
   const wall = Date.UTC(get("year"), get("month") - 1, get("day"), get("hour"), get("minute"), get("second"));
   return Math.round((wall - Math.floor(d.getTime() / 1000) * 1000) / 60_000);

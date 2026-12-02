@@ -177,7 +177,7 @@ export const content: Record<string, LocalizedToolContent> = {
       },
       {
         q: "Kann ich auch das Profilbild eines Kanals herunterladen?",
-        a: "Ja, dafür gibt es unseren Profilbild-Downloader. Er liefert das Kanalbild in voller Auflösung bis 800 px.",
+        a: "Ja, dafür gibt es unseren Profilbild-Downloader. Er liefert das Kanalbild als Quadrat in 176, 400 oder 800 Pixeln.",
       },
     ],
     dataBadge: API_BADGE,

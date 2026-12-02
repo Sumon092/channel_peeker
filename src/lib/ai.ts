@@ -50,7 +50,8 @@ export async function generateJson<T>(prompt: string, tool: string): Promise<T> 
   try {
     return JSON.parse(text) as T;
   } catch {
-    console.error(`[gemini] ${tool} unparseable output: ${text.slice(0, 200)}`);
+    // Log the shape, not the text: replies can echo what visitors pasted (transcripts, topics).
+    console.error(`[gemini] ${tool} unparseable output: ${text.length} chars, ${text.trimEnd().endsWith("}") ? "complete" : "cut off"}`);
     throw new AppError("upstream", "The AI returned an unexpected format. Please try again.");
   }
 }

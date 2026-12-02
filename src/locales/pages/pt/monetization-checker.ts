@@ -223,11 +223,11 @@ export const content: LocalizedPageContent = {
           p: "Depende muito mais do tema do que do número de visualizações. Os anunciantes pagam mais para alcançar pessoas prestes a gastar dinheiro, então um canal de finanças ou de software pode ganhar várias vezes mais por visualização do que um canal de games ou de entretenimento com o mesmo público.",
         },
         {
-          p: "Os ganhos costumam ser medidos em RPM (receita por mil): quanto o criador ganha a cada 1.000 visualizações depois da parte do YouTube, considerando todas as visualizações, inclusive as que não tiveram anúncio.",
+          p: "Os ganhos costumam ser medidos em RPM (receita por mil): quanto o criador ganha a cada 1.000 visualizações depois da parte do YouTube, considerando todas as visualizações, inclusive as que não tiveram anúncio. O RPM do YouTube conta todas as fontes de receita, como assinaturas de canal e Premium. A tabela abaixo cobre só a receita de anúncios, então um RPM real no YouTube Studio costuma ser um pouco maior.",
         },
         {
           table: {
-            head: ["Nicho", "Faixa estimada de RPM (US$ por 1.000 visualizações)"],
+            head: ["Nicho", "RPM estimado só com anúncios (US$ por 1.000 visualizações)"],
             rows: RPM_ROWS,
             caption: "Para um público dos EUA, Reino Unido, Canadá ou Austrália, com base nas premissas do estimador de ganhos.",
           },

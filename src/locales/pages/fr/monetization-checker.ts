@@ -223,11 +223,11 @@ export const content: LocalizedPageContent = {
           p: "Cela dépend bien plus du sujet que du nombre de vues. Les annonceurs paient plus cher pour toucher des gens sur le point de dépenser de l'argent : une chaîne finance ou logiciels peut donc gagner plusieurs fois plus par vue qu'une chaîne de jeux vidéo ou de divertissement avec une audience de même taille.",
         },
         {
-          p: "Les revenus se mesurent généralement en RPM (revenu pour mille vues) : ce que gagne un créateur pour 1 000 vues après la part de YouTube, sur l'ensemble de ses vues, y compris celles sans annonce.",
+          p: "Les revenus se mesurent généralement en RPM (revenu pour mille vues) : ce que gagne un créateur pour 1 000 vues après la part de YouTube, sur l'ensemble de ses vues, y compris celles sans annonce. Le RPM de YouTube compte toutes les sources de revenus, comme les abonnements à la chaîne et Premium. Le tableau ci-dessous ne couvre que les revenus publicitaires : un RPM réel dans YouTube Studio est donc généralement un peu plus élevé.",
         },
         {
           table: {
-            head: ["Niche", "Fourchette de RPM estimée ($ US pour 1 000 vues)"],
+            head: ["Niche", "RPM estimé, publicité seule ($ US pour 1 000 vues)"],
             rows: RPM_ROWS,
             caption: "Pour une audience aux États-Unis, au Royaume-Uni, au Canada ou en Australie, d'après les hypothèses de l'estimateur de revenus.",
           },

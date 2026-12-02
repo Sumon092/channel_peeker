@@ -181,7 +181,7 @@ export const content: Record<string, LocalizedToolContent> = {
       },
       {
         q: "채널 프로필 사진도 받을 수 있나요?",
-        a: "네, 프로필 사진 다운로더를 이용하세요. 최대 800px 원본 화질로 받을 수 있습니다.",
+        a: "네, 프로필 사진 다운로더를 이용하세요. 176, 400, 800픽셀 정사각형 크기로 받을 수 있습니다.",
       },
     ],
     dataBadge: API_BADGE,

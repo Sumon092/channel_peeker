@@ -223,11 +223,11 @@ export const content: LocalizedPageContent = {
           p: "Depende mucho más del tema que del número de vistas. Los anunciantes pagan más por llegar a personas a punto de gastar dinero, así que un canal de finanzas o de software puede ganar varias veces más por vista que uno de videojuegos o entretenimiento con una audiencia del mismo tamaño.",
         },
         {
-          p: "Las ganancias suelen medirse en RPM (ingresos por cada mil vistas): lo que gana un creador por cada 1,000 vistas después de la parte de YouTube, contando todas sus vistas, incluso las que no tuvieron anuncios.",
+          p: "Las ganancias suelen medirse en RPM (ingresos por cada mil vistas): lo que gana un creador por cada 1,000 vistas después de la parte de YouTube, contando todas sus vistas, incluso las que no tuvieron anuncios. El RPM de YouTube cuenta todas las fuentes de ingresos, como las membresías del canal y Premium. La tabla de abajo solo cubre ingresos por anuncios, así que un RPM real en YouTube Studio suele ser un poco más alto.",
         },
         {
           table: {
-            head: ["Nicho", "Rango estimado de RPM (US$ por cada 1,000 vistas)"],
+            head: ["Nicho", "RPM estimado solo por anuncios (US$ por cada 1,000 vistas)"],
             rows: RPM_ROWS,
             caption: "Para una audiencia de EE. UU., Reino Unido, Canadá o Australia, según los supuestos del estimador de ganancias.",
           },
