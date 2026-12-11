@@ -52,6 +52,7 @@ Copy `.env.example` and fill it in on the host. Summary of what matters in produ
   ```
 - HTTPS terminated at the proxy; HTTP → HTTPS redirect.
 - No database and no file storage — the app is stateless apart from the KV cache, so there is nothing to back up.
+- **Memory headroom for builds.** `deploy.sh` runs `next build` on the live server, which needs roughly 1.5–2 GB on top of everything already running. The server has 8 GB RAM shared with other apps (Docker, MySQL, other Next.js sites), so it relies on swap: `/swapfile` (2 GB) + `/swapfile2` (4 GB, added 2026-12-11), 6 GB in total, both listed in `/etc/fstab`. Check with `free -m` and `swapon --show`. If swap stays mostly used even when no build is running, the server needs more RAM; more swap won't fix that.
 
 ## 4. Deploy and rollback
 
@@ -98,6 +99,10 @@ Switches `current` back to `previous` and reloads (about 2 seconds). Running it 
 
 - `./deploy.sh status` — current/previous release, all releases, pm2 state.
 - `./deploy.sh --build-only [ref]` — build and verify a release without going live; later `./deploy.sh switch <release>`.
+
+### If the build is killed
+
+A deploy that stops with `Killed` during `next build` ran out of memory: the kernel's OOM killer stopped the build. Confirm with `dmesg | grep -i "out of memory"`. `deploy.sh` removes the failed release and switches nothing, so the live site is unaffected. Check that both swap files are active (`swapon --show`, see §3), then run `./deploy.sh` again; this happened once on 2026-12-11, before the 4 GB swap file was added, and the retry succeeded.
 
 ### First run on a server
 
