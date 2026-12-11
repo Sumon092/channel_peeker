@@ -472,6 +472,7 @@ export interface ChromeStrings {
   footerTools: string;
   footerCompany: string;
   footerLegal: string;
+  footerFeatured: string;
   changelog: string;
   privacy: string;
   terms: string;
@@ -997,6 +998,7 @@ export const EN_CHROME: ChromeStrings = {
   footerTools: "Tools",
   footerCompany: "Company",
   footerLegal: "Legal",
+  footerFeatured: "Featured on",
   changelog: "Changelog",
   privacy: "Privacy policy",
   terms: "Terms",

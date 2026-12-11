@@ -33,6 +33,21 @@ export function FooterClient({ hubLinks, year, c }: { hubLinks: { href: string; 
         <FooterList title={c.footerCompany} items={company} />
         <FooterList title={c.footerLegal} items={legal} />
       </div>
+      {/* "Featured on" row: room for up to 3 launch-directory badges. Keep each embed exactly as the
+          directory gives it (they verify the link, image URL and attributes); size only via CSS here. */}
+      <div className="border-t border-ink-border">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-6">
+          <h2 className="text-xs font-semibold uppercase tracking-wide text-ink-muted">{c.footerFeatured}</h2>
+          <ul className="flex flex-wrap items-center gap-4 [&_img]:h-auto [&_img]:max-w-[200px]">
+            <li>
+              <a href="https://smollaunch.com" target="_blank" rel="noopener">
+                {/* eslint-disable-next-line @next/next/no-img-element -- third-party badge must stay a plain <img> */}
+                <img src="https://smollaunch.com/badges/featured.svg" alt="ChannelPeeker — Featured on Smol Launch" loading="lazy" width="250" height="60" />
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
       <div className="border-t border-ink-border">
         <p className="mx-auto max-w-7xl px-4 py-6 text-xs leading-relaxed text-ink-muted">
           {c.disclaimer} {c.trademark} © {year} {site.name}.

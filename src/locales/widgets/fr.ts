@@ -526,6 +526,7 @@ export const chrome: ChromeStrings = {
   footerTools: "Outils",
   footerCompany: "Société",
   footerLegal: "Mentions légales",
+  footerFeatured: "Présenté sur",
   changelog: "Journal des modifications",
   privacy: "Politique de confidentialité",
   terms: "Conditions d'utilisation",

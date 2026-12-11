@@ -526,6 +526,7 @@ export const chrome: ChromeStrings = {
   comingSoon: "+{n} in Arbeit",
   footerTools: "Tools",
   footerCompany: "Unternehmen",
+  footerFeatured: "Vorgestellt auf",
   footerLegal: "Rechtliches",
   changelog: "Changelog",
   privacy: "Datenschutz",
