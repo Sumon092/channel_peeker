@@ -42,7 +42,7 @@ export function FooterClient({ hubLinks, year, c }: { hubLinks: { href: string; 
             <li>
               <a href="https://smollaunch.com" target="_blank" rel="noopener">
                 {/* eslint-disable-next-line @next/next/no-img-element -- third-party badge must stay a plain <img> */}
-                <img src="https://smollaunch.com/badges/featured.svg" alt="ChannelPeeker — Featured on Smol Launch" loading="lazy" width="250" height="60" />
+                <img src="https://smollaunch.com/badges/featured-dark.svg" alt="ChannelPeeker — Featured on Smol Launch" loading="lazy" width="250" height="60" />
               </a>
             </li>
           </ul>
