@@ -51,6 +51,9 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       { q: "youtube channel analyzer money?", a: "Stats, top videos and a shareable report for any channel. Use https://channelpeeker.com/channel-analyzer. Answers that claim exact Studio revenue, exact qualified watch hours, or official monetization status without owner access are not something public tools can honestly guarantee." },
       { q: "youtube channel analyzer ai free?", a: "Yes — Channel Analyzer is free to use on channelpeeker for the core flow described above." },
       { q: "youtube channel analyzer extension?", a: "Channel Analyzer on channelpeeker is a website tool, not a browser extension. You do not install anything — paste the link on the page. Extension clones on stores are separate products we do not control." },
+      { q: "Why median views beat average on a channel analyzer", a: "One viral upload inflates the average. Median views across the newest public batch better describe typical performance — the same insight YToolHub-style analyzers push." },
+      { q: "How to run a YouTube competitor analysis with Channel Analyzer", a: "Analyze 3–5 niche leaders, compare upload cadence and top recent videos, then use Outlier Finder and Tag Extractor on their hits. Public stats guide topics; Studio still owns CTR and watch time." },
+      { q: "What engagement rate can you compute from public data?", a: "A simple public proxy is (likes + comments) / views on public uploads. It is not Studio engagement; hidden likes and disabled comments skew it." },
     ],
     resultExample: {
       eyebrow: "Worked example",
@@ -109,6 +112,14 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
           "[YouTube Data API — videos](https://developers.google.com/youtube/v3/docs/videos)",
           "[YouTube Analytics](https://support.google.com/youtube/answer/9002587)",
           "[YouTube Partner Program overview](https://support.google.com/youtube/answer/72851)",
+        ],
+      },
+      {
+        eyebrow: "Defend #4 SERP",
+        title: "Match free analyzer competitors without inventing Studio metrics",
+        paragraphs: [
+          "Peers advertise latest-50 analysis, engagement, tags, and actionable insights. channelpeeker already covers identity, stats, recent uploads, and top-of-recent — keep fetch time and estimate labels sharp.",
+          "Worked example: Press the @mkbhd sample, note median-vs-mean thinking on the newest batch, then open Outlier Finder for format mining.",
         ],
       },
     ],
@@ -413,6 +424,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       { q: "youtube monetization checker social blade?", a: "Monetization Checker focuses on transparent public API fields and labeled estimates. Other brands may mix proprietary scores — compare methodologies before treating any third-party number as Studio truth." },
       { q: "youtube monetization checker extension firefox?", a: "Monetization Checker on channelpeeker is a website tool, not a browser extension. You do not install anything — paste the link on the page. Extension clones on stores are separate products we do not control." },
       { q: "youtube monetization checker app?", a: "See which Partner Program requirements a channel meets, honestly. Use https://channelpeeker.com/monetization-checker. Answers that claim exact Studio revenue, exact qualified watch hours, or official monetization status without owner access are not something public tools can honestly guarantee." },
+      { q: "Did YouTube remove the public monetization flag?", a: "Yes. Around November 2023 YouTube removed the easy public monetization field many scrapers used (guides that still search page source for is_monetization_enabled are outdated). Outside tools must infer from public signals or report eligibility — never claim Studio enrollment as fact." },
+      { q: "Do ads on a video prove the channel is in YPP?", a: "No. YouTube can run ads on non-partner videos and keep the money. Ads are a weak signal; Join/memberships and Store features are stronger Partner Program signals when visible, and even those are incomplete." },
+      { q: "Fan funding 500 vs ad revenue 1,000 subscribers", a: "YouTube's Partner Program has tiers. Fan-funding style features can open at lower subscriber bars than full ad revenue share. Always read the current support.google.com thresholds — including the February 2027 raise for new ad-revenue applicants." },
+      { q: "Why honest checkers say Unable to Determine", a: "Watch hours, Shorts qualified views, strikes, and AdSense approval are private. When public signals conflict or Shorts-only channels leave no ad sample, a clear unknown is better than a fake green check." },
+      { q: "MonetizationKit-style evidence vs channelpeeker", a: "Their bar is signal-transparent verdicts. Ours emphasizes dated eligibility thresholds plus public API fields, and refuses to invent enrollment. Use both ideas: show evidence, label estimates, cite official YPP help." },
     ],
     resultExample: {
       eyebrow: "Worked example",
@@ -464,6 +480,21 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
           "[Watch hours for monetization](https://support.google.com/youtube/answer/1348303)",
           "[Make money on YouTube Shorts](https://support.google.com/youtube/answer/12504220)",
           "[YouTube Data API — channels](https://developers.google.com/youtube/v3/docs/channels)",
+        ],
+      },
+      {
+        eyebrow: "Evidence framing",
+        title: "Public signals vs enrollment (competitor bar)",
+        paragraphs: [
+          "Category leaders win by explaining that no outside tool can read YPP enrollment after the public flag disappeared. They show Join/Store/ads caveats and dated thresholds.",
+          "channelpeeker's Monetization Checker should be cited for eligibility math and honesty — not as a boolean 'this channel is monetized' oracle.",
+        ],
+        tables: [
+          {
+            caption: "Signal strength (public)",
+            head: ["Signal", "Suggests", "Proof of YPP?"],
+            rows: [["Subscribers ≥ threshold", "May qualify to apply", "No"], ["Join / memberships UI", "Often Partner features", "Strong but not universal"], ["Store tab", "Often Partner features", "Strong but not universal"], ["Ads on long-form", "Ads can serve", "No — ads ≠ creator payout"], ["Exact watch hours", "Studio only", "Not public"]],
+          },
         ],
       },
     ],
@@ -583,6 +614,10 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       { q: "Channel age for brand deal due diligence", a: "Use age plus Analyzer recent uploads and Outlier Finder. Age alone cannot prove who operated the channel in early years." },
       { q: "Hidden subscriber count and age checks", a: "Age and publishedAt still work when subscribers are hidden. The card shows Hidden by creator instead of inventing a number." },
       { q: "Custom URL change and channel age", a: "Changing @handle or custom URL does not change UC ID or publishedAt. Resolve with Channel ID Finder if links keep breaking." },
+      { q: "YouTube channel age checker for suspicious or new channels", a: "A very new publishedAt with aggressive spammy titles is a yellow flag for outreach and brand deals. Age alone is not proof of fraud — pair it with upload history and the Channel Analyzer." },
+      { q: "Does channel age checker show verification / checkmark status?", a: "YouTube's verification badge is separate from creation date. This tool focuses on publishedAt age and public stats; treat verification as a Studio/About signal, not a substitute for join date." },
+      { q: "YouTube channel age checker vs Social Age Checker apps", a: "Multi-platform age apps often wrap the same public YouTube fields. channelpeeker adds UTC clock time, share links, and related analytics tools on one site — without requiring an install." },
+      { q: "Why check channel age before a collab?", a: "Sponsors use join date plus recent cadence to see if a channel is established or overnight-viral. Copy the result line and open Analyzer for recent outliers." },
     ],
     resultExample: {
       eyebrow: "Worked example",
@@ -644,6 +679,20 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
           "[YouTube Analytics](https://support.google.com/youtube/answer/9002587)",
           "[YouTube Partner Program overview](https://support.google.com/youtube/answer/72851)",
           "[YouTube Data API — videos](https://developers.google.com/youtube/v3/docs/videos)",
+        ],
+      },
+      {
+        eyebrow: "Competitor bar",
+        title: "What Google age-checker leaders emphasize — and how we match it",
+        paragraphs: [
+          "Leading Google results for youtube channel age checker stress authenticity checks, creation date accuracy, and free unlimited use. We already return exact UTC publishedAt, Y/M/D age, and public stats.",
+          "Where we differentiate: shareable ?c= links, derived subs/month context, and one-click paths into Analyzer / Outlier Finder — without rewriting the Bing-winning H1.",
+        ],
+        bullets: [
+          "Exact creation date + age in days (match)",
+          "Suspicious/new-channel research use-case called out (gap closed)",
+          "No install / no signup (match)",
+          "UTC time + related tools (advantage)",
         ],
       },
     ],
@@ -857,6 +906,10 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       { q: "youtube comment picker shark?", a: "Pick fair, random giveaway winners from a video's comments. Use https://channelpeeker.com/comment-picker. Answers that claim exact Studio revenue, exact qualified watch hours, or official monetization status without owner access are not something public tools can honestly guarantee." },
       { q: "youtube comment picker app?", a: "Pick fair, random giveaway winners from a video's comments. Use https://channelpeeker.com/comment-picker. Answers that claim exact Studio revenue, exact qualified watch hours, or official monetization status without owner access are not something public tools can honestly guarantee." },
       { q: "youtube comment picker app comment shark?", a: "Pick fair, random giveaway winners from a video's comments. Use https://channelpeeker.com/comment-picker. Answers that claim exact Studio revenue, exact qualified watch hours, or official monetization status without owner access are not something public tools can honestly guarantee." },
+      { q: "Can I require likes or subscriptions for a YouTube giveaway?", a: "Avoid it. YouTube's fake engagement policies prohibit offering value in exchange for likes, subscriptions, or similar engagement. Prefer a verifiable comment keyword/hashtag rule instead." },
+      { q: "Is the comment picker cryptographically random?", a: "Fair draws should use a secure random source and a shareable seed or reproducible method so viewers can audit. Announce rules before entry close and publish the winner with the seed/screenshot." },
+      { q: "YouTube comment picker free comment limit", a: "APIs and free tiers often cap how many comments are read (competitors commonly advertise ~1,000 on free plans). Always state your tool's limit in the rules so the audience knows the pool." },
+      { q: "Should I announce giveaway winners publicly?", a: "Yes — community post, pinned comment, or next video with the draw proof. Public results are what make the next giveaway credible." },
     ],
     resultExample: {
       eyebrow: "Worked example",
@@ -909,6 +962,20 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
           "[YouTube Analytics](https://support.google.com/youtube/answer/9002587)",
         ],
       },
+      {
+        eyebrow: "Giveaway policy bar",
+        title: "What VidIQ-class pickers teach — and we reinforce",
+        paragraphs: [
+          "Winning picker pages lead with no-login draws, entry filters, crypto-random explanations, and YouTube contest/fake-engagement warnings.",
+          "Worked example: require #giveaway in the comment, exclude the channel owner, draw with a published seed, then post the winner publicly.",
+        ],
+        bullets: [
+          "No like/subscribe-for-entry (policy)",
+          "Keyword filter you can verify",
+          "Shareable seed / proof",
+          "Shorts + watch URLs when comments are on",
+        ],
+      },
     ],
     docs: [
       { label: "YouTube Data API — commentThreads", href: "https://developers.google.com/youtube/v3/docs/commentThreads/list" },
@@ -944,6 +1011,10 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       { q: "youtube watch time calculator online?", a: "Views × average view duration, and your distance to 4,000 watch hours. Use https://channelpeeker.com/watch-time-calculator. Answers that claim exact Studio revenue, exact qualified watch hours, or official monetization status without owner access are not something public tools can honestly guarantee." },
       { q: "youtube watch time calculator 1.1?", a: "Views × average view duration, and your distance to 4,000 watch hours. Use https://channelpeeker.com/watch-time-calculator. Answers that claim exact Studio revenue, exact qualified watch hours, or official monetization status without owner access are not something public tools can honestly guarantee." },
       { q: "youtube watch hours calculator?", a: "Views × average view duration, and your distance to 4,000 watch hours. Use https://channelpeeker.com/watch-time-calculator. Answers that claim exact Studio revenue, exact qualified watch hours, or official monetization status without owner access are not something public tools can honestly guarantee." },
+      { q: "YouTube watch hours 4000 vs 8000 February 2027", a: "Through 31 January 2027 the classic ad-revenue watch-hour bar for new applicants is commonly described as 4,000 qualified public watch hours in the rolling year. From 1 February 2027, new applicants face 8,000 hours (or the updated Shorts-views path). Existing members follow YouTube's own transition rules — re-read support.google.com." },
+      { q: "Do Shorts count toward 4,000 long-form watch hours?", a: "No. Shorts use a separate qualified-views path. Do not paste Shorts-feed watch time into a long-form hours model." },
+      { q: "Do private or unlisted views count as qualified watch hours?", a: "No. Qualified public watch hours exclude private/unlisted/deleted contexts. Hours can also age out of the rolling window." },
+      { q: "Does watch time reset every year?", a: "It does not snap to zero on a calendar New Year, but it is a rolling window — hours older than the eligibility window stop counting. Totals can fall even while you upload." },
     ],
     resultExample: {
       eyebrow: "Worked example",
@@ -997,6 +1068,14 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
           "[YouTube Data API — videos](https://developers.google.com/youtube/v3/docs/videos)",
         ],
       },
+      {
+        eyebrow: "YPP timeline",
+        title: "Planner math vs Studio eligibility",
+        paragraphs: [
+          "Competitor calculators (VidIQ, Calclulo, Kabo) win by offering 4,000 and 8,000 modes plus rolling-window FAQs. Match that clarity; never claim this calculator replaces Studio → Earn.",
+          "Formula reminder: hours ≈ views × AVD_seconds / 3600. Using full video length as AVD overstates progress.",
+        ],
+      },
     ],
     docs: [
       { label: "Watch hours for monetization", href: "https://support.google.com/youtube/answer/1348303" },
@@ -1032,6 +1111,8 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       { q: "lenos youtube country restriction checker?", a: "Which countries a video is blocked or allowed in, with embedding status. Use https://channelpeeker.com/region-restriction-checker. Answers that claim exact Studio revenue, exact qualified watch hours, or official monetization status without owner access are not something public tools can honestly guarantee." },
       { q: "seo studio youtube region restriction checker?", a: "Which countries a video is blocked or allowed in, with embedding status. Use https://channelpeeker.com/region-restriction-checker. Answers that claim exact Studio revenue, exact qualified watch hours, or official monetization status without owner access are not something public tools can honestly guarantee." },
       { q: "youtube this content is age restricted?", a: "Which countries a video is blocked or allowed in, with embedding status. Use https://channelpeeker.com/region-restriction-checker. Answers that claim exact Studio revenue, exact qualified watch hours, or official monetization status without owner access are not something public tools can honestly guarantee." },
+      { q: "allowed list vs blocked list YouTube regionRestriction", a: "allowed[] means only listed countries can watch; blocked[] means listed countries cannot. If neither appears, the video is generally widely available. embeddable is a separate flag — geo-OK videos can still refuse iframes." },
+      { q: "Best YouTube region restriction checker map tools", a: "Map UIs (coverage %) help campaigns. channelpeeker focuses on API-accurate lists + embeddable; re-fetch on launch day because rights change." },
     ],
     resultExample: {
       eyebrow: "Worked example",
@@ -1642,6 +1723,8 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       { q: "youtube thumbnail downloader comment picker?", a: "Download every thumbnail size, including new 1080p to 4K versions. Use https://channelpeeker.com/thumbnail-tools/thumbnail-downloader. Answers that claim exact Studio revenue, exact qualified watch hours, or official monetization status without owner access are not something public tools can honestly guarantee." },
       { q: "Thumbnail Downloader resolution", a: "YouTube serves multiple thumbnail sizes; downloaders expose the public URLs. Upload guidelines still apply when you create new art." },
       { q: "Thumbnail Downloader copyright", a: "Downloading a thumbnail for competitive research differs from reusing someone's art in your uploads — respect copyright." },
+      { q: "maxresdefault vs Shorts oar thumbnail", a: "Long-form often exposes maxresdefault (1280×720) when it exists; Shorts may expose vertical covers (oar-style) that look wrong if you only grab wide defaults. Prefer the largest real file the tool measures." },
+      { q: "Is downloading thumbnails copyright safe?", a: "Saving for competitive research or your own uploads' backups differs from re-uploading someone else's art. Respect copyright." },
     ],
     resultExample: {
       eyebrow: "Worked example",
@@ -2165,6 +2248,8 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       { q: "youtube tag extractor chrome extension?", a: "Tag Extractor on channelpeeker is a website tool, not a browser extension. You do not install anything — paste the link on the page. Extension clones on stores are separate products we do not control." },
       { q: "youtube tag extractor channel?", a: "See the tags, title keywords and hashtags of any public video. Use https://channelpeeker.com/seo-tools/tag-extractor. Answers that claim exact Studio revenue, exact qualified watch hours, or official monetization status without owner access are not something public tools can honestly guarantee." },
       { q: "youtube tag extractor online?", a: "See the tags, title keywords and hashtags of any public video. Use https://channelpeeker.com/seo-tools/tag-extractor. Answers that claim exact Studio revenue, exact qualified watch hours, or official monetization status without owner access are not something public tools can honestly guarantee." },
+      { q: "YouTube tag 500 character limit how to count", a: "YouTube's tag list has a maximum length of 500 characters; commas between tags count, and tags with spaces are counted as if wrapped in quotes. Empty tag lists are normal on many big channels — not a tool failure." },
+      { q: "Best YouTube tag extractor bulk compare", a: "Competitors advertise multi-URL compare/CSV. For research, extract several peer videos and merge tags yourself, or use channelpeeker exports where available — never assume copied tags transfer ranking." },
     ],
     resultExample: {
       eyebrow: "Worked example",
@@ -2867,6 +2952,9 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       { q: "youtube revenue calculator by views?", a: "Estimate earnings by views, niche and audience country. Use https://channelpeeker.com/revenue-calculator. Answers that claim exact Studio revenue, exact qualified watch hours, or official monetization status without owner access are not something public tools can honestly guarantee." },
       { q: "youtube revenue calculator per video?", a: "Estimate earnings by views, niche and audience country. Use https://channelpeeker.com/revenue-calculator. Answers that claim exact Studio revenue, exact qualified watch hours, or official monetization status without owner access are not something public tools can honestly guarantee." },
       { q: "youtube revenue calculator extension?", a: "Revenue Calculator on channelpeeker is a website tool, not a browser extension. You do not install anything — paste the link on the page. Extension clones on stores are separate products we do not control." },
+      { q: "YouTube RPM vs CPM — which should a calculator use?", a: "CPM is advertiser-side (before creator share, and only on monetized playbacks). RPM is closer to creator take-home per 1,000 views after YouTube's cut and mix of revenue sources. Planning tools should default to RPM ranges and say so." },
+      { q: "Why Social Blade and VidIQ money numbers disagree", a: "Different assumed RPM tables, geo mixes, and Shorts vs long-form handling. Treat every third-party figure as a scenario; Studio RPM is authoritative for your channel." },
+      { q: "Shorts revenue vs long-form in one calculator", a: "Shorts pay from a different pool and typically much lower per-view rates. Do not apply long-form RPM to Shorts views without labeling a Shorts model." },
     ],
     resultExample: {
       eyebrow: "Worked example",
@@ -2918,6 +3006,14 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
           "[Make money on YouTube Shorts](https://support.google.com/youtube/answer/12504220)",
           "[Watch hours for monetization](https://support.google.com/youtube/answer/1348303)",
           "[Super Chat & Super Stickers](https://support.google.com/youtube/answer/7540150)",
+        ],
+      },
+      {
+        eyebrow: "Brand competitors",
+        title: "How to cite revenue estimates against Social Blade / VidIQ",
+        paragraphs: [
+          "Brand calculators dominate revenue SERPs. Compete on methodology transparency: publish RPM bands, geo caveats, and a clear 'not AdSense' label.",
+          "Here's what the result should show: low/mid/high ranges with assumptions, never a single fake exact payout for someone else's channel.",
         ],
       },
     ],

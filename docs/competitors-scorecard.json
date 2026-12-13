@@ -1,0 +1,17 @@
+{
+  "as_of": "2026-12-13",
+  "method": "Google-biased web search samples + competitor page fetch. Re-run quarterly. Bing tracked separately for age.",
+  "pass_rule": "Match or beat content bar of #1-3 free tools on seed query; stay honest on Studio-private fields; depth score >90.",
+  "rows": [
+    {"priority": 1, "path": "/channel-age-checker", "seed": "youtube channel age checker", "engine_note": "Bing reportedly #1; Google sample led by socialagechecker", "leaders": ["socialagechecker.net", "tagsj.com", "fixmytube.com"], "cp_in_sample": false, "status": "protect_bing_close_google_gap", "content_gaps": ["verification status FAQ", "suspicious/new channel use-cases", "multi-platform age-app rivalry"]},
+    {"priority": 2, "path": "/monetization-checker", "seed": "youtube monetization checker", "leaders": ["monetizationkit.com", "ytdetective.com", "yt.tools"], "cp_in_sample": false, "status": "upgrade", "content_gaps": ["Nov 2023 flag removal", "Join/Store/ads evidence framing", "ads ≠ YPP proof", "fan funding 500 vs ads 1000", "Unable to Determine stance"]},
+    {"priority": 3, "path": "/comment-picker", "seed": "youtube comment picker giveaway", "leaders": ["vidiq.com", "commentdraw.com", "commentpicker.com"], "cp_in_sample": false, "status": "upgrade", "content_gaps": ["fake engagement policy (no like/sub for entry)", "crypto random explanation", "announce winner publicly", "free comment cap honesty"]},
+    {"priority": 4, "path": "/watch-time-calculator", "seed": "youtube watch time calculator 4000", "leaders": ["vidiq.com", "calclulo.com", "ytcrew.com"], "cp_in_sample": false, "status": "upgrade", "content_gaps": ["4000 vs 8000 Feb 2027", "rolling 12-month window", "Shorts hours do not count", "private/unlisted do not count"]},
+    {"priority": 5, "path": "/revenue-calculator", "seed": "youtube revenue calculator", "leaders": ["socialblade.com", "vidiq.com", "youtubecalc.com"], "cp_in_sample": false, "status": "upgrade", "content_gaps": ["RPM vs CPM table", "niche/geo ranges labeled", "Shorts vs long-form pool"]},
+    {"priority": 6, "path": "/channel-analyzer", "seed": "youtube channel analyzer free", "leaders": ["ytoolhub.com", "faceless.so", "ytcpm.online"], "cp_in_sample": true, "status": "defend_strengthen", "content_gaps": ["median vs average views", "engagement rate reading", "competitor audit workflow 3-5 channels"]},
+    {"priority": 7, "path": "/seo-tools/tag-extractor", "seed": "youtube tag extractor", "leaders": ["tubemind.io", "seo-studio.tools", "vidiq.com"], "cp_in_sample": false, "status": "upgrade", "content_gaps": ["500-char tag limit math", "empty tags normal", "bulk compare wedge"]},
+    {"priority": 8, "path": "/thumbnail-tools/thumbnail-downloader", "seed": "youtube thumbnail downloader", "leaders": ["viewrankai.com", "playlisttime.com", "clyper.io"], "cp_in_sample": false, "status": "upgrade", "content_gaps": ["maxres vs oar Shorts vertical", "missing sizes labeled", "copyright research-only note"]},
+    {"priority": 9, "path": "/region-restriction-checker", "seed": "youtube region restriction checker", "leaders": ["videoregioncheck.com", "polsy.org.uk"], "cp_in_sample": false, "status": "upgrade", "content_gaps": ["allowed vs blocked mode explain", "embeddable separate", "map/coverage messaging"]},
+    {"priority": 10, "path": "/channel-id-finder", "seed": "youtube channel id finder", "leaders": ["yt.tools", "modash.io", "channelpeeker.com"], "cp_in_sample": true, "status": "defend", "content_gaps": ["keep exact forHandle; no name search"]}
+  ]
+}
