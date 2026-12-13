@@ -79,16 +79,7 @@ export default function Page() {
       highlight="Watch Time Calculator"
       intro="Find out how many watch hours your videos have earned, and how far you are from the 4,000 hours YouTube asks for before it pays you from ads. Enter your views and average view duration. That's all it takes."
       updated="November 27, 2026"
-      quickAnswer={{
-        question: "How do I calculate YouTube watch time?",
-        answer: (
-          <p>
-            Watch time ≈ views × average view duration. This calculator does that math and shows how far you are from the 4,000 qualified
-            watch-hour Partner Program line. Exact Studio watch hours stay private to the channel owner; anything here is an estimate from
-            the numbers you enter.
-          </p>
-        ),
-      }}
+
       afterTool={
         <p>
           YouTube Studio shows your watch time, but it doesn&apos;t tell you what to do with it. Are 30,000 views enough? Would longer videos

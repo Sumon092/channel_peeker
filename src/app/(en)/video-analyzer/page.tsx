@@ -49,16 +49,7 @@ export default function Page() {
       heading="YouTube Video Analyzer"
       intro="Paste a link to any public YouTube video or Short and see its views, likes, comments, length, tag count and caption status on one card, next to the channel that posted it."
       updated="December 1, 2026"
-      quickAnswer={{
-        question: "How do I check the stats of any YouTube video?",
-        answer: (
-          <p>
-            Paste a watch, Shorts or youtu.be link into the Video Analyzer. It returns exact views, likes and comments, the publish time,
-            length, whether it is a Short, and the uploading channel&apos;s public stats beside it — all from the official YouTube Data
-            API, with the fetch time shown on the report.
-          </p>
-        ),
-      }}
+
       afterTool={
         <p>
           This is a YouTube video stats checker for videos you don&apos;t own. It reads the same public figures YouTube shows on the watch

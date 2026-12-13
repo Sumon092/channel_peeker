@@ -29,16 +29,7 @@ export default function Page() {
           shows you the date in seconds, along with total views and video count, so you can see the full picture.
         </p>
       }
-      quickAnswer={{
-        question: "How do I see when a YouTube channel was created?",
-        answer: (
-          <p>
-            Paste the channel&apos;s @handle, URL or any of its video links into the tool above. You get the exact creation date and time
-            from YouTube&apos;s official <code>publishedAt</code> field (UTC), plus the channel&apos;s age in years, months and days. On
-            YouTube itself, the same day appears as &quot;Joined&quot; in the channel&apos;s About panel, without the exact time.
-          </p>
-        ),
-      }}
+
       howTo={[
         <>
           <strong>Paste the channel.</strong> Use the @handle (like @mkbhd), the channel URL, the channel ID (it starts with UC), or a link

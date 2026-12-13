@@ -48,16 +48,7 @@ export default function Page() {
       heading="YouTube Video Upload Date Checker"
       intro="See the exact date and time any YouTube video was published, down to the second, in your time zone or any other. Paste a video, Shorts or live stream link to get started."
       updated="November 30, 2026"
-      quickAnswer={{
-        question: "How do I find the exact upload date of a YouTube video?",
-        answer: (
-          <p>
-            Paste any public video link into the tool above. It returns the exact publish date and time from YouTube&apos;s official API,
-            the video&apos;s age, and both your local time and UTC so citations stay unambiguous. YouTube&apos;s own UI often shows only the
-            day once you expand the description.
-          </p>
-        ),
-      }}
+
       afterTool={
         <p>
           YouTube tells you a video is &quot;2 years ago&quot;, or gives you a date with no time. And the date it shows is worked out in

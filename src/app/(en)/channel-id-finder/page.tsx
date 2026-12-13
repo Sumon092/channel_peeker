@@ -39,16 +39,7 @@ export default function Page() {
       heading="YouTube Channel ID Finder"
       intro="Paste a @handle, a channel link or any video from the channel, and get its channel ID: the 24-character code starting with UC that stays the same when the handle or name changes."
       updated="December 1, 2026"
-      quickAnswer={{
-        question: "How do I find a YouTube channel ID?",
-        answer: (
-          <p>
-            Paste an @handle, a channel link or any video from the channel. The Channel ID Finder returns the permanent 24-character ID
-            starting with UC. It does an exact lookup through the official API, never a name search, so it cannot hand you a lookalike
-            channel.
-          </p>
-        ),
-      }}
+
       afterTool={
         <p>
           YouTube shows you a channel&apos;s name and @handle, but not its ID. Many apps, plugins and API calls only accept the ID. This

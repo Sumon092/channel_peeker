@@ -3,6 +3,7 @@ import Link from "next/link";
 import { isValidElement, type ReactElement, type ReactNode } from "react";
 import type { Locale, ToolPageLabels } from "@/lib/i18n";
 import { hubName, toolName } from "@/lib/catalog";
+import { TOOL_QUICK_ANSWERS } from "@/lib/quick-answers";
 import { absoluteUrl, site } from "@/lib/site";
 import { getHub, getTool, type Tool } from "@/lib/tools";
 import { chromeFor, WIDGET_STRINGS } from "@/locales/widgets";
@@ -130,6 +131,13 @@ export function ToolPage({ tool, heading, highlight, intro, children, howTo, how
     text: nodeText(step).replace(/\s+/g, " ").trim(),
   })).filter((s) => s.text);
 
+  // English pages fall back to the shared registry; localized pages only show an explicit prop
+  // so we never leak English "Quick answer" chrome into translated layouts.
+  const registryQa = !i18n ? TOOL_QUICK_ANSWERS[tool.path] : undefined;
+  const resolvedQuickAnswer =
+    quickAnswer ??
+    (registryQa ? { question: registryQa.question, answer: <p>{registryQa.answer}</p> } : undefined);
+
   return (
     <div>
       <section className="hero-surface border-b border-border">
@@ -167,11 +175,11 @@ export function ToolPage({ tool, heading, highlight, intro, children, howTo, how
 
           {afterTool && <div className="prose-cp mx-auto mt-10 max-w-2xl text-lg">{afterTool}</div>}
 
-          {quickAnswer && (
+          {resolvedQuickAnswer && (
             <aside className="mx-auto mt-10 max-w-2xl rounded-2xl border border-border bg-surface-2/80 px-5 py-4 text-left sm:px-6">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent-strong">Quick answer</p>
-              <p className="mt-2 font-semibold text-text">{quickAnswer.question}</p>
-              <div className="prose-cp mt-2 text-base leading-relaxed text-muted">{quickAnswer.answer}</div>
+              <p className="mt-2 font-semibold text-text">{resolvedQuickAnswer.question}</p>
+              <div className="prose-cp mt-2 text-base leading-relaxed text-muted">{resolvedQuickAnswer.answer}</div>
             </aside>
           )}
         </div>
