@@ -73,3 +73,7 @@ curl -sI "https://channelpeeker.com/PATH" | head -1
 ## Scorecard
 
 See [competitors-scorecard.md](competitors-scorecard.md) for prioritized gaps and status.
+
+## Page-1 coverage (2026-12-13)
+
+All **45** live tool seeds in `/tmp/cp-all-tool-seeds.json` now have Google-biased page-1 competitor samples in `/tmp/cp-serp-page1-all.json` and full scorecard rows in `docs/competitors-scorecard.json`.

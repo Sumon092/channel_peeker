@@ -1,17 +1,742 @@
 {
   "as_of": "2026-12-13",
-  "method": "Google-biased web search samples + competitor page fetch. Re-run quarterly. Bing tracked separately for age.",
-  "pass_rule": "Match or beat content bar of #1-3 free tools on seed query; stay honest on Studio-private fields; depth score >90.",
+  "method": "Google-biased page-1 SERP samples (cursor WebSearch policy; no browser). Re-run quarterly.",
+  "pass_rule": "Match or beat content bar of #1-3 free tools on seed query; stay honest on Studio-private fields.",
+  "tool_count": 45,
+  "cp_in_sample_count": 4,
   "rows": [
-    {"priority": 1, "path": "/channel-age-checker", "seed": "youtube channel age checker", "engine_note": "Bing reportedly #1; Google sample led by socialagechecker", "leaders": ["socialagechecker.net", "tagsj.com", "fixmytube.com"], "cp_in_sample": false, "status": "protect_bing_close_google_gap", "content_gaps": ["verification status FAQ", "suspicious/new channel use-cases", "multi-platform age-app rivalry"]},
-    {"priority": 2, "path": "/monetization-checker", "seed": "youtube monetization checker", "leaders": ["monetizationkit.com", "ytdetective.com", "yt.tools"], "cp_in_sample": false, "status": "upgrade", "content_gaps": ["Nov 2023 flag removal", "Join/Store/ads evidence framing", "ads ≠ YPP proof", "fan funding 500 vs ads 1000", "Unable to Determine stance"]},
-    {"priority": 3, "path": "/comment-picker", "seed": "youtube comment picker giveaway", "leaders": ["vidiq.com", "commentdraw.com", "commentpicker.com"], "cp_in_sample": false, "status": "upgrade", "content_gaps": ["fake engagement policy (no like/sub for entry)", "crypto random explanation", "announce winner publicly", "free comment cap honesty"]},
-    {"priority": 4, "path": "/watch-time-calculator", "seed": "youtube watch time calculator 4000", "leaders": ["vidiq.com", "calclulo.com", "ytcrew.com"], "cp_in_sample": false, "status": "upgrade", "content_gaps": ["4000 vs 8000 Feb 2027", "rolling 12-month window", "Shorts hours do not count", "private/unlisted do not count"]},
-    {"priority": 5, "path": "/revenue-calculator", "seed": "youtube revenue calculator", "leaders": ["socialblade.com", "vidiq.com", "youtubecalc.com"], "cp_in_sample": false, "status": "upgrade", "content_gaps": ["RPM vs CPM table", "niche/geo ranges labeled", "Shorts vs long-form pool"]},
-    {"priority": 6, "path": "/channel-analyzer", "seed": "youtube channel analyzer free", "leaders": ["ytoolhub.com", "faceless.so", "ytcpm.online"], "cp_in_sample": true, "status": "defend_strengthen", "content_gaps": ["median vs average views", "engagement rate reading", "competitor audit workflow 3-5 channels"]},
-    {"priority": 7, "path": "/seo-tools/tag-extractor", "seed": "youtube tag extractor", "leaders": ["tubemind.io", "seo-studio.tools", "vidiq.com"], "cp_in_sample": false, "status": "upgrade", "content_gaps": ["500-char tag limit math", "empty tags normal", "bulk compare wedge"]},
-    {"priority": 8, "path": "/thumbnail-tools/thumbnail-downloader", "seed": "youtube thumbnail downloader", "leaders": ["viewrankai.com", "playlisttime.com", "clyper.io"], "cp_in_sample": false, "status": "upgrade", "content_gaps": ["maxres vs oar Shorts vertical", "missing sizes labeled", "copyright research-only note"]},
-    {"priority": 9, "path": "/region-restriction-checker", "seed": "youtube region restriction checker", "leaders": ["videoregioncheck.com", "polsy.org.uk"], "cp_in_sample": false, "status": "upgrade", "content_gaps": ["allowed vs blocked mode explain", "embeddable separate", "map/coverage messaging"]},
-    {"priority": 10, "path": "/channel-id-finder", "seed": "youtube channel id finder", "leaders": ["yt.tools", "modash.io", "channelpeeker.com"], "cp_in_sample": true, "status": "defend", "content_gaps": ["keep exact forHandle; no name search"]}
+    {
+      "priority": 1,
+      "path": "/channel-analyzer",
+      "name": "Channel Analyzer",
+      "hub": "analytics",
+      "seed": "youtube channel analyzer",
+      "leaders": [
+        "youtool.io",
+        "socialblade.com",
+        "vidiq.com",
+        "postigniter.com",
+        "ytanalyzer.com"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 2,
+      "path": "/channel-comparison",
+      "name": "Channel Comparison",
+      "hub": "analytics",
+      "seed": "youtube channel comparison",
+      "leaders": [
+        "socialblade.com",
+        "socialcounts.org",
+        "sanishtech.com",
+        "uptube.io",
+        "youtool.io"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 3,
+      "path": "/channel-id-finder",
+      "name": "Channel ID Finder",
+      "hub": "analytics",
+      "seed": "youtube channel id finder",
+      "leaders": [
+        "webtoolscenter.com",
+        "wpythub.com",
+        "videonest.co",
+        "nicheprowler.com",
+        "yt.tools"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 4,
+      "path": "/comment-finder",
+      "name": "Comment Finder",
+      "hub": "analytics",
+      "seed": "youtube comment finder",
+      "leaders": [
+        "ytcomment.kmcat.uk",
+        "hadzy.com",
+        "nicheprowler.com",
+        "github.com",
+        "auxmode.com"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 5,
+      "path": "/comment-picker",
+      "name": "Comment Picker",
+      "hub": "analytics",
+      "seed": "youtube comment picker giveaway",
+      "leaders": [
+        "vidiq.com",
+        "miniwebtool.com",
+        "commentshark.com",
+        "beyondcomments.io",
+        "commentpicker.com"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 6,
+      "path": "/monetization-checker",
+      "name": "Monetization Checker",
+      "hub": "analytics",
+      "seed": "youtube monetization checker",
+      "leaders": [
+        "ytlarge.com",
+        "mediacube.io",
+        "tubepilot.ai",
+        "youtubetoolkit.com",
+        "snaplytics.io"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 7,
+      "path": "/outlier-finder",
+      "name": "Outlier Finder",
+      "hub": "analytics",
+      "seed": "youtube outlier finder",
+      "leaders": [
+        "imaiger.com",
+        "outlierfinder.com",
+        "vidiq.com",
+        "tubelab.net",
+        "tubemind.io"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 8,
+      "path": "/region-restriction-checker",
+      "name": "Region Restriction Checker",
+      "hub": "analytics",
+      "seed": "youtube region restriction checker",
+      "leaders": [
+        "tools.watannetwork.com",
+        "polsy.org.uk",
+        "watannetwork.com",
+        "app.downsub.com",
+        "playlisttime.com"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 9,
+      "path": "/video-analyzer",
+      "name": "Video Analyzer",
+      "hub": "analytics",
+      "seed": "youtube video analyzer",
+      "leaders": [
+        "nolyn.ai",
+        "vidcola.com",
+        "youtubetoolhub.com",
+        "younalyse.com",
+        "videotowords.ai"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 10,
+      "path": "/video-upload-date-checker",
+      "name": "Video Upload Date Checker",
+      "hub": "analytics",
+      "seed": "youtube video upload date checker",
+      "leaders": [
+        "passivearray.com",
+        "uploaddate.com",
+        "livecounts.nl"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 11,
+      "path": "/watch-time-calculator",
+      "name": "Watch Time Calculator",
+      "hub": "analytics",
+      "seed": "youtube watch time calculator",
+      "leaders": [
+        "calculator.academy",
+        "youtubetoolkit.com",
+        "uptube.io",
+        "collabpals.com",
+        "miniwebtool.com"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 12,
+      "path": "/embed-code-generator",
+      "name": "Embed Code Generator",
+      "hub": "link-tools",
+      "seed": "youtube embed code generator",
+      "leaders": [
+        "freewebtools.com",
+        "embed.tube",
+        "iframely.com",
+        "microlink.io",
+        "snaplytics.io"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 13,
+      "path": "/playlist-id-finder",
+      "name": "Playlist ID Finder",
+      "hub": "link-tools",
+      "seed": "youtube playlist id finder",
+      "leaders": [
+        "youtube-playlist-tools.vercel.app",
+        "cutlark.com",
+        "sociablekit.com",
+        "codeofaninja.com",
+        "tools.designzig.com"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 14,
+      "path": "/shorts-link-converter",
+      "name": "Shorts Link Converter",
+      "hub": "link-tools",
+      "seed": "youtube shorts link converter",
+      "leaders": [
+        "toolszone.net",
+        "openshorts.app",
+        "reclip.io",
+        "opus.pro",
+        "publer.com"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 15,
+      "path": "/timestamp-link-generator",
+      "name": "Timestamp Link Generator",
+      "hub": "link-tools",
+      "seed": "youtube timestamp link generator",
+      "leaders": [
+        "collabpals.com",
+        "snaplytics.io",
+        "marqly.com",
+        "markstudios.com",
+        "textarray.com"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 16,
+      "path": "/url-cleaner",
+      "name": "YouTube URL Cleaner",
+      "hub": "link-tools",
+      "seed": "youtube url cleaner remove tracking",
+      "leaders": [
+        "sanishtech.com",
+        "privacytool.app",
+        "manastudio.in",
+        "linkcleaner.app",
+        "greasyfork.org"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 17,
+      "path": "/video-id-extractor",
+      "name": "Video ID Extractor",
+      "hub": "link-tools",
+      "seed": "youtube video id extractor",
+      "leaders": [
+        "tools.designzig.com",
+        "terrific.tools",
+        "commentpicker.com",
+        "video.yt",
+        "github.com"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 18,
+      "path": "/thumbnail-tools/banner-downloader",
+      "name": "Banner Downloader",
+      "hub": "thumbnail-tools",
+      "seed": "youtube banner downloader",
+      "leaders": [],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 19,
+      "path": "/thumbnail-tools/profile-picture-downloader",
+      "name": "Profile Picture Downloader",
+      "hub": "thumbnail-tools",
+      "seed": "youtube profile picture downloader",
+      "leaders": [
+        "youtool.io",
+        "timeskip.io",
+        "webdeskart.com",
+        "imageyoutube.com",
+        "ytwise.com"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 20,
+      "path": "/thumbnail-tools/thumbnail-a-b-preview",
+      "name": "Thumbnail A/B Preview",
+      "hub": "thumbnail-tools",
+      "seed": "youtube thumbnail a/b preview",
+      "leaders": [],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 21,
+      "path": "/thumbnail-tools/thumbnail-downloader",
+      "name": "Thumbnail Downloader",
+      "hub": "thumbnail-tools",
+      "seed": "youtube thumbnail downloader",
+      "leaders": [
+        "toolsuseful.com",
+        "youtube-thumbnail-grabber.com",
+        "vidiq.com",
+        "thumbnaillabs.com",
+        "youtubethumbnaildownloader.com"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 22,
+      "path": "/thumbnail-tools/thumbnail-size-checker",
+      "name": "Thumbnail Size Checker",
+      "hub": "thumbnail-tools",
+      "seed": "youtube thumbnail size checker",
+      "leaders": [
+        "thumbnaillabs.com",
+        "thumbnailpeak.com",
+        "youtool.io",
+        "screenapp.io",
+        "thumbcrafted.com"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 23,
+      "path": "/thumbnail-tools/thumbnail-tester",
+      "name": "Thumbnail Tester",
+      "hub": "thumbnail-tools",
+      "seed": "youtube thumbnail tester",
+      "leaders": [],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 24,
+      "path": "/seo-tools/channel-tag-extractor",
+      "name": "Channel Tag Extractor",
+      "hub": "seo-tools",
+      "seed": "youtube channel tag extractor",
+      "leaders": [
+        "tunepocket.com",
+        "geekflare.com",
+        "miniwebtool.com",
+        "tubepilot.ai",
+        "tagyeti.com"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 25,
+      "path": "/seo-tools/description-generator",
+      "name": "Description Generator",
+      "hub": "seo-tools",
+      "seed": "youtube description generator",
+      "leaders": [
+        "veed.io",
+        "ahrefs.com",
+        "vidiq.com",
+        "reel.money",
+        "hootsuite.com"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 26,
+      "path": "/seo-tools/hashtag-generator",
+      "name": "Hashtag Generator",
+      "hub": "seo-tools",
+      "seed": "youtube hashtag generator",
+      "leaders": [
+        "tuberanker.com",
+        "hashtagtools.io",
+        "rapidtags.io",
+        "vidiq.com",
+        "oneupapp.io"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 27,
+      "path": "/seo-tools/tag-extractor",
+      "name": "Tag Extractor",
+      "hub": "seo-tools",
+      "seed": "youtube tag extractor",
+      "leaders": [
+        "geekflare.com",
+        "toolsoverflow.com",
+        "tubepilot.ai",
+        "vidiq.com",
+        "tunepocket.com"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 28,
+      "path": "/seo-tools/tag-generator",
+      "name": "Tag Generator",
+      "hub": "seo-tools",
+      "seed": "youtube tag generator",
+      "leaders": [
+        "rapidtags.io",
+        "vidiq.com",
+        "tunepocket.com",
+        "timeskip.io",
+        "rewind.ai"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 29,
+      "path": "/seo-tools/title-checker",
+      "name": "Title Checker",
+      "hub": "seo-tools",
+      "seed": "youtube title checker",
+      "leaders": [
+        "capitalizemytitle.com",
+        "vidiq.com",
+        "creatorhooks.com",
+        "vidio.ai",
+        "pulsenaut.com"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 30,
+      "path": "/seo-tools/title-generator",
+      "name": "Title Generator",
+      "hub": "seo-tools",
+      "seed": "youtube title generator",
+      "leaders": [
+        "vidiq.com",
+        "veed.io",
+        "thesocialcat.com",
+        "hootsuite.com",
+        "tuberanker.com"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 31,
+      "path": "/seo-tools/video-seo-score",
+      "name": "Video SEO Score",
+      "hub": "seo-tools",
+      "seed": "youtube video seo score checker",
+      "leaders": [],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 32,
+      "path": "/revenue-calculator",
+      "name": "Revenue Calculator",
+      "hub": "revenue-calculator",
+      "seed": "youtube revenue calculator",
+      "leaders": [
+        "socialblade.com",
+        "vidiq.com",
+        "mediacube.io",
+        "creaticalc.com",
+        "tubepilot.ai"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 33,
+      "path": "/revenue-calculator/channel-earnings-estimator",
+      "name": "Channel Earnings Estimator",
+      "hub": "revenue-calculator",
+      "seed": "youtube channel earnings estimator",
+      "leaders": [
+        "socialblade.com",
+        "vidiq.com",
+        "creaticalc.com",
+        "ytestimator.com",
+        "mediacube.io"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 34,
+      "path": "/revenue-calculator/rpm-cpm-calculator",
+      "name": "RPM & CPM Calculator",
+      "hub": "revenue-calculator",
+      "seed": "youtube rpm cpm calculator",
+      "leaders": [
+        "nicherpm.com",
+        "collabpals.com",
+        "ytcalculators.com",
+        "ytmoneycalculator.com",
+        "creaticalc.com"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 35,
+      "path": "/revenue-calculator/shorts-revenue-calculator",
+      "name": "Shorts Revenue Calculator",
+      "hub": "revenue-calculator",
+      "seed": "youtube shorts revenue calculator",
+      "leaders": [
+        "ytmoneycalculator.com",
+        "zebracat.ai",
+        "collabpals.com",
+        "view2.be",
+        "miniwebtool.com"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 36,
+      "path": "/revenue-calculator/sponsorship-rate-calculator",
+      "name": "Sponsorship Rate Calculator",
+      "hub": "revenue-calculator",
+      "seed": "youtube sponsorship rate calculator",
+      "leaders": [
+        "sponsorradar.com",
+        "collabpals.com",
+        "ytcalculators.com",
+        "sponsorship.so",
+        "streamercalculator.com"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 37,
+      "path": "/transcript-tools/timestamp-generator",
+      "name": "Timestamp Generator",
+      "hub": "transcript-tools",
+      "seed": "youtube timestamp generator",
+      "leaders": [
+        "collabpals.com",
+        "snaplytics.io",
+        "vidiq.com",
+        "ende.app",
+        "exemplary.ai"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 38,
+      "path": "/transcript-tools/transcript-extractor",
+      "name": "Transcript Extractor",
+      "hub": "transcript-tools",
+      "seed": "youtube transcript extractor",
+      "leaders": [
+        "tubetranscript.com",
+        "youtubetotranscript.com",
+        "transcriptmagic.com",
+        "youtube-transcript.io",
+        "transcript.im"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 39,
+      "path": "/transcript-tools/transcript-summarizer",
+      "name": "Transcript Summarizer",
+      "hub": "transcript-tools",
+      "seed": "youtube transcript summarizer",
+      "leaders": [
+        "notegpt.io",
+        "recall.it",
+        "transkripe.com",
+        "youtubetranscript.ai",
+        "tubetranscript.com"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 40,
+      "path": "/keyword-tools/keyword-research",
+      "name": "Keyword Research",
+      "hub": "keyword-tools",
+      "seed": "youtube keyword research",
+      "leaders": [
+        "ryrob.com",
+        "vidiq.com",
+        "keywordtooldominator.com",
+        "collabpals.com",
+        "keywordtool.io"
+      ],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 41,
+      "path": "/keyword-tools/related-keywords",
+      "name": "Related Keywords",
+      "hub": "keyword-tools",
+      "seed": "youtube related keywords",
+      "leaders": [],
+      "cp_in_sample": false,
+      "status": "upgrade",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 42,
+      "path": "/channel-age-checker",
+      "name": "Channel Age Checker",
+      "hub": "analytics",
+      "seed": "youtube channel age checker",
+      "leaders": [
+        "terrific.tools",
+        "channelpeeker.com",
+        "sanishtech.com",
+        "monetizednow.com",
+        "tubetools.app"
+      ],
+      "cp_in_sample": true,
+      "status": "defend",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 43,
+      "path": "/revenue-calculator/live-stream-earnings-calculator",
+      "name": "Live Stream Earnings Calculator",
+      "hub": "revenue-calculator",
+      "seed": "youtube live stream earnings calculator",
+      "leaders": [
+        "livereacting.com",
+        "youtubetoolkit.com",
+        "tribecast.fm",
+        "turbocalculators.com",
+        "channelpeeker.com"
+      ],
+      "cp_in_sample": true,
+      "status": "defend",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 44,
+      "path": "/keyword-tools/keyword-difficulty",
+      "name": "Keyword Difficulty",
+      "hub": "keyword-tools",
+      "seed": "youtube keyword difficulty checker",
+      "leaders": [
+        "yt-seo-architect.vercel.app",
+        "channelpeeker.com",
+        "ryrob.com",
+        "vidcola.com",
+        "tagyeti.com"
+      ],
+      "cp_in_sample": true,
+      "status": "defend",
+      "content_gaps": "review page-1 leaders"
+    },
+    {
+      "priority": 45,
+      "path": "/keyword-tools/long-tail-finder",
+      "name": "Long-tail Finder",
+      "hub": "keyword-tools",
+      "seed": "youtube long tail keyword finder",
+      "leaders": [
+        "channelpeeker.com",
+        "keyword.io",
+        "youtubetoolset.com",
+        "ytimestamp.com",
+        "apify.com"
+      ],
+      "cp_in_sample": true,
+      "status": "defend",
+      "content_gaps": "review page-1 leaders"
+    }
   ]
 }
