@@ -398,7 +398,9 @@ export default function Page() {
               <li>
                 <strong>Other income.</strong> Sponsorships, Super Thanks, gifts, merchandise and YouTube Premium revenue are left out. For
                 brand deals, see the{" "}
-                <Link href="/revenue-calculator/sponsorship-rate-calculator">sponsorship rate calculator</Link>.
+                <Link href="/revenue-calculator/sponsorship-rate-calculator">sponsorship rate calculator</Link>. Shorts are paid from a
+                separate revenue pool; the <Link href="/revenue-calculator/shorts-revenue-calculator">YouTube Shorts revenue calculator</Link>{" "}
+                covers those.
               </li>
               <li>
                 <strong>Other currencies.</strong> Everything is in US dollars. Convert your figures first.
@@ -460,7 +462,16 @@ export default function Page() {
           a: "It is free with no signup. The sums run in your browser as you type. The calculator does not send your numbers to a server or look anything up on YouTube.",
         },
       ]}
-      related={["/revenue-calculator", "/revenue-calculator/rpm-cpm-calculator", "/watch-time-calculator", "/revenue-calculator/sponsorship-rate-calculator"]}
+      related={[
+        "/revenue-calculator",
+        "/revenue-calculator/rpm-cpm-calculator",
+        "/watch-time-calculator",
+        "/revenue-calculator/sponsorship-rate-calculator",
+        "/revenue-calculator/shorts-revenue-calculator",
+        "/revenue-calculator/channel-earnings-estimator",
+        "/monetization-checker",
+        "/channel-analyzer",
+      ]}
     >
       <LiveStreamEarningsCalculator />
     </ToolPage>

@@ -192,7 +192,8 @@ export default function Page() {
               <p>
                 Keep in mind these are averages. A channel that crawled along for four years and then blew up in one month looks the same as
                 one that grew steadily. To see which recent videos are driving views, open the{" "}
-                <Link href="/channel-analyzer">full channel analysis</Link>.
+                <Link href="/channel-analyzer">full channel analysis</Link>. To see how close the channel is to YouTube&apos;s Partner
+                Program thresholds, run the <Link href="/monetization-checker">YouTube monetization checker</Link>.
               </p>
             </>
           ),
@@ -253,7 +254,16 @@ export default function Page() {
           a: "That's not a real date. A few channels, including YouTube's own official channel, come back from YouTube with January 1, 1970 as their creation date, which is a placeholder rather than the day they were made. Any date before 2005, the year YouTube launched, can't be right, so the tool shows \"Creation date not public\" instead of a wrong age.",
         },
       ]}
-      related={["/channel-analyzer", "/video-upload-date-checker", "/monetization-checker", "/channel-id-finder", "/watch-time-calculator"]}
+      related={[
+        "/channel-analyzer",
+        "/video-upload-date-checker",
+        "/monetization-checker",
+        "/channel-id-finder",
+        "/watch-time-calculator",
+        "/channel-comparison",
+        "/outlier-finder",
+        "/revenue-calculator/channel-earnings-estimator",
+      ]}
     >
       <ChannelAgeChecker />
     </ToolPage>

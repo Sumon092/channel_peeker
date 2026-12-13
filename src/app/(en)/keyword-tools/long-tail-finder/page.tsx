@@ -246,7 +246,9 @@ export default function Page() {
                   </a>{" "}
                   say to be accurate and to &quot;put the most important words near the beginning&quot;. Use the phrase, or a natural
                   version of it, in the title and say what the video covers in the description. Our{" "}
-                  <Link href="/seo-tools/title-generator">Title Generator</Link> can help with wording.
+                  <Link href="/seo-tools/title-generator">Title Generator</Link> can help with wording, and the{" "}
+                  <Link href="/seo-tools/description-generator">YouTube description generator</Link> drafts a description around the
+                  phrase.
                 </li>
                 <li>
                   <strong>Don&apos;t paste the list into your tags.</strong> YouTube says{" "}
@@ -367,7 +369,16 @@ export default function Page() {
           a: "It is free and needs no account. To keep the tools fast for everyone, each visitor can do 30 tool runs an hour, shared across our tools. One run makes all 27 lookups. Your seed is sent to our server and to YouTube's suggestion service, and to no AI service.",
         },
       ]}
-      related={["/keyword-tools/keyword-research", "/keyword-tools/related-keywords", "/keyword-tools/keyword-difficulty", "/seo-tools/title-generator"]}
+      related={[
+        "/keyword-tools/keyword-research",
+        "/keyword-tools/related-keywords",
+        "/keyword-tools/keyword-difficulty",
+        "/seo-tools/title-generator",
+        "/seo-tools/description-generator",
+        "/seo-tools/tag-generator",
+        "/seo-tools/hashtag-generator",
+        "/seo-tools/video-seo-score",
+      ]}
     >
       <KeywordTool mode="longtail" placeholder="e.g. sourdough" emptyNote="No 4+ word phrases found. Try a broader or different seed." />
     </ToolPage>

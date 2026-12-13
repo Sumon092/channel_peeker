@@ -219,7 +219,8 @@ export default function Page() {
             <li>How many people search for the keyword. YouTube does not publish that, and the search API returns no such figure.</li>
             <li>
               The views, likes, length or upload date of the ranking videos. Open a row and paste its link into the{" "}
-              <Link href="/video-analyzer">Video Analyzer</Link> for those.
+              <Link href="/video-analyzer">Video Analyzer</Link> for those, or into the{" "}
+              <Link href="/seo-tools/tag-extractor">YouTube tag extractor</Link> to see the tags it uses.
             </li>
             <li>The ranking in one country or language, or the ranking you would see while signed in.</li>
             <li>Anything past the first 10 results, or how positions change over time.</li>
@@ -380,6 +381,9 @@ export default function Page() {
         "/keyword-tools/related-keywords",
         "/video-analyzer",
         "/channel-comparison",
+        "/seo-tools/tag-extractor",
+        "/seo-tools/title-generator",
+        "/outlier-finder",
       ]}
     >
       <KeywordDifficulty />
