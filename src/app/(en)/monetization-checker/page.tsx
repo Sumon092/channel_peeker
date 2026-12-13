@@ -46,6 +46,17 @@ export default function Page() {
           and be upfront about everything else. That&apos;s exactly what this checker does.
         </p>
       }
+      quickAnswer={{
+        question: "What are YouTube's monetization requirements right now?",
+        answer: (
+          <p>
+            Until 31 January 2027, ad revenue needs 1,000 subscribers plus 4,000 qualified watch hours in the last 365 days{" "}
+            <em>or</em> 10 million Shorts views in the last 90 days. From 1 February 2027, new applicants need 8,000 watch hours or 20
+            million Shorts views (still with 1,000 subscribers). YouTube does not publish whether a channel is already monetized; this
+            checker reports which public requirements a channel meets and what public signals suggest.
+          </p>
+        ),
+      }}
       howTo={[
         <>
           <strong>Paste the channel.</strong> Use the @handle, the channel URL, the channel ID, or a link to any of its videos, Shorts or

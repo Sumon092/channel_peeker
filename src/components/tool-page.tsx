@@ -1,6 +1,6 @@
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { isValidElement, type ReactElement, type ReactNode } from "react";
 import type { Locale, ToolPageLabels } from "@/lib/i18n";
 import { hubName, toolName } from "@/lib/catalog";
 import { absoluteUrl, site } from "@/lib/site";
@@ -11,6 +11,15 @@ import { I18nProvider } from "./i18n-provider";
 import { JsonLd } from "./json-ld";
 import { SectionHeading } from "./section-heading";
 import { ToolGrid } from "./tool-card";
+
+/** Flatten rich how-to steps into plain text for HowTo JSON-LD (AI/AEO). */
+function nodeText(node: ReactNode): string {
+  if (node == null || typeof node === "boolean") return "";
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(nodeText).join("");
+  if (isValidElement(node)) return nodeText((node as ReactElement<{ children?: ReactNode }>).props.children);
+  return "";
+}
 
 export interface Faq {
   q: string;
@@ -69,6 +78,11 @@ interface ToolPageProps {
   meaningId?: string;
   /** Prose shown just below the widget, before the how-to. */
   afterTool?: ReactNode;
+  /**
+   * Answer-first block AIs can quote. Place the primary question people ask and a
+   * 1–3 sentence factual answer (same pattern that earns citations on age/analyzer).
+   */
+  quickAnswer?: { question: string; answer: ReactNode };
   /** Prose section(s) between the how-to and "what the results mean". */
   resultSection?: ExtraSection | ExtraSection[];
   /** Extra prose section(s) between "what the results mean" and the FAQ. */
@@ -98,7 +112,7 @@ function Highlighted({ text, part }: { text: string; part: string }) {
  * Shared layout for every tool page (plan section 9.2): H1 and the tool above the fold,
  * then how-to, what the results mean, FAQ, related tools and schema.
  */
-export function ToolPage({ tool, heading, highlight, intro, children, howTo, howToTip, meaning, meaningHeading, meaningId, afterTool, resultSection, extraSection, faq, related, updated, dataBadge = "Official YouTube data", i18n }: ToolPageProps) {
+export function ToolPage({ tool, heading, highlight, intro, children, howTo, howToTip, meaning, meaningHeading, meaningId, afterTool, quickAnswer, resultSection, extraSection, faq, related, updated, dataBadge = "Official YouTube data", i18n }: ToolPageProps) {
   const hub = getHub(tool.hub);
   const L = i18n?.labels;
   const pagePath = i18n?.path ?? tool.path;
@@ -109,6 +123,12 @@ export function ToolPage({ tool, heading, highlight, intro, children, howTo, how
   crumbs.push({ name, path: pagePath });
 
   const relatedTools = related.map(getTool);
+  const howToSteps = howTo.map((step, i) => ({
+    "@type": "HowToStep" as const,
+    position: i + 1,
+    name: `${L?.stepWord ?? "Step"} ${i + 1}`,
+    text: nodeText(step).replace(/\s+/g, " ").trim(),
+  })).filter((s) => s.text);
 
   return (
     <div>
@@ -146,6 +166,14 @@ export function ToolPage({ tool, heading, highlight, intro, children, howTo, how
           </ul>
 
           {afterTool && <div className="prose-cp mx-auto mt-10 max-w-2xl text-lg">{afterTool}</div>}
+
+          {quickAnswer && (
+            <aside className="mx-auto mt-10 max-w-2xl rounded-2xl border border-border bg-surface-2/80 px-5 py-4 text-left sm:px-6">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent-strong">Quick answer</p>
+              <p className="mt-2 font-semibold text-text">{quickAnswer.question}</p>
+              <div className="prose-cp mt-2 text-base leading-relaxed text-muted">{quickAnswer.answer}</div>
+            </aside>
+          )}
         </div>
       </section>
 
@@ -239,6 +267,17 @@ export function ToolPage({ tool, heading, highlight, intro, children, howTo, how
             offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
             publisher: { "@type": "Organization", name: site.name, url: site.url },
           },
+          ...(howToSteps.length
+            ? [
+                {
+                  "@context": "https://schema.org",
+                  "@type": "HowTo",
+                  name: L?.howToHeading(name) ?? `How to use the ${tool.name}`,
+                  description: intro,
+                  step: howToSteps,
+                },
+              ]
+            : []),
           {
             "@context": "https://schema.org",
             "@type": "FAQPage",

@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
   // One root layout per language (for a correct server-rendered <html lang>) means the 404 for
   // unmatched URLs can't come from a single layout; app/global-not-found.tsx renders it instead.
   experimental: { globalNotFound: true },
+  // Some LLM crawlers look for /.well-known/llms.txt; keep one generator at /llms.txt.
+  async rewrites() {
+    return [{ source: "/.well-known/llms.txt", destination: "/llms.txt" }];
+  },
   async headers() {
     return [
       {

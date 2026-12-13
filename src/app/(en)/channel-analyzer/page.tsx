@@ -62,6 +62,16 @@ export default function Page() {
           really get. Every number is public data from YouTube&apos;s official API, and each report says when it was fetched.
         </p>
       }
+      quickAnswer={{
+        question: "How do I analyze any YouTube channel for free?",
+        answer: (
+          <p>
+            Paste an @handle, channel link or any video from the channel into the Channel Analyzer. You get subscribers, total views,
+            video count, uploads in the last 90 days, a views-per-upload chart for the newest 50 public uploads, and the five most viewed
+            of those — all from the official YouTube Data API, with the fetch time on the report.
+          </p>
+        ),
+      }}
       howTo={[
         <>
           <strong>Paste the channel.</strong> An @handle, a channel link, a channel ID that starts with UC, or a link to any video or
@@ -436,7 +446,7 @@ export default function Page() {
           a: "It's free and needs no account or extension. To keep it fast for everyone, each visitor can run 30 lookups an hour across our tools.",
         },
       ]}
-      related={["/outlier-finder", "/channel-comparison", "/monetization-checker"]}
+      related={["/outlier-finder", "/channel-comparison", "/monetization-checker", "/channel-age-checker", "/video-analyzer"]}
     >
       <ChannelAnalyzer />
     </ToolPage>

@@ -36,6 +36,15 @@ export default function Page() {
       highlight="Thumbnail Downloader"
       intro="Paste a YouTube video or Shorts link and get its thumbnail in every size YouTube has for it, up to HD 1280×720. Save each image as a file, copy its direct link, or check up to 20 videos at once."
       updated="December 1, 2026"
+      quickAnswer={{
+        question: "How do I download a YouTube thumbnail in full size?",
+        answer: (
+          <p>
+            Paste a video link into the Thumbnail Downloader. It lists every public size YouTube hosts for that video, including maxres
+            (often 1280×720) when available, from the video&apos;s official thumbnail URLs — no signup, no browser extension.
+          </p>
+        ),
+      }}
       afterTool={
         <p>
           YouTube keeps several copies of each thumbnail at fixed sizes. This tool asks YouTube&apos;s image server which of them exist for the
