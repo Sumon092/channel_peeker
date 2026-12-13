@@ -56,10 +56,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "What a Channel Analyzer report includes",
       paragraphs: [
-        "Paste @mkbhd or any public channel. Report: subscribers, lifetime views, video count, country when set, recent uploads, views-per-upload on newest public uploads, and top of that set — official API + fetch time.",
+        "Paste @mkbhd or any public channel. Report: subscribers, lifetime views, video count, country when set, recent uploads, views-per-upload on newest public uploads, and top of that set \\u2014 official API + fetch time.",
         "Built for sponsorship briefs, competitor audits, and collab checks. Ratios are labeled; subs above 1K follow YouTube rounding.",
-        "Jump to Age, Monetization, or Outlier tools for deeper slices — Analyzer is the overview, not Studio.",
-        "Here's what the result shows for Channel Analyzer (channel analyzer): Press the run control on channelpeeker.com/channel-analyzer — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this stats, top videos and a shareable report for any channel flow.",
+        "Jump to Age, Monetization, or Outlier tools for deeper slices \\u2014 Analyzer is the overview, not Studio.",
+        "After the overview, open Outlier Finder on the same channel to see which of the newest uploads actually moved \\u2014 Analyzer alone can hide that detail inside lifetime totals.",
+        "Press the on-page sample when Channel Analyzer offers one (often @mkbhd) to load a live worked example without hunting for a URL.",
       ],
       bullets: [
         "channels.list stats",
@@ -149,10 +150,10 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Video Analyzer — public engagement snapshot",
       paragraphs: [
-        "Paste a @veritasium long-form URL or any watch?v= link. The card pulls videos.snippet (title, channel, publishedAt) plus statistics.viewCount, likeCount, and commentCount when not disabled — then situates the upload beside channel-level context from channels.list.",
-        "Engagement math is explicit: like rate ≈ likes ÷ views × 100 when likes are visible; comment rate uses the same pattern. If statistics.likeCount is absent, the UI shows Hidden — it does not invent dislikes or private Studio CTR.",
+        "Paste a @veritasium long-form URL or any watch?v= link. The card pulls videos.snippet (title, channel, publishedAt) plus statistics.viewCount, likeCount, and commentCount when not disabled \u2014 then situates the upload beside channel-level context from channels.list.",
+        "Engagement math is explicit: like rate \u2248 likes \u00f7 views \u00d7 100 when likes are visible; comment rate uses the same pattern. If statistics.likeCount is absent, the UI shows Hidden \u2014 it does not invent dislikes or private Studio CTR.",
         "Here's what the result is for: spotting outliers, briefing sponsors on a single upload, or verifying whether a viral Short still shares the same 11-character id as a classic /watch page.",
-        "Here's what the result shows for Video Analyzer (video analyzer): Press the run control on channelpeeker.com/video-analyzer — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this views, likes, comments and context for any video, next to its channel flow.",
+        "If likes are hidden or comments are off, quote those labels explicitly; a silent zero in a spreadsheet is how bad competitive reports get made.",
       ],
       bullets: [
         "videos.list statistics + snippet",
@@ -243,10 +244,10 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Side-by-side channel comparison",
       paragraphs: [
-        "Enter two to four @handles or UC… ids — for example @mkbhd vs @LinusTechTips. Each column resolves through channels.list, then rows compare subscribers (≈ above 1K), total viewCount, videoCount, country when set, and publishedAt age.",
-        "Leaders per row use the highest public number; ties are labeled. This is a snapshot comparison, not a time-series growth chart — Studio analytics still owns subscriber gain graphs.",
-        "Press the sample row mentally: a smaller channel can win views-per-video on recent uploads while losing on lifetime subscribers — read both scale and efficiency rows.",
-        "Here's what the result shows for Channel Comparison (channel comparison): Press the run control on channelpeeker.com/channel-comparison — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this compare 2 to 4 channels side by side flow.",
+        "Enter two to four @handles or UC\u2026 ids \u2014 for example @mkbhd vs @LinusTechTips. Each column resolves through channels.list, then rows compare subscribers (\u2248 above 1K), total viewCount, videoCount, country when set, and publishedAt age.",
+        "Leaders per row use the highest public number; ties are labeled. This is a snapshot comparison, not a time-series growth chart \u2014 Studio analytics still owns subscriber gain graphs.",
+        "Press the sample row mentally: a smaller channel can win views-per-video on recent uploads while losing on lifetime subscribers \u2014 read both scale and efficiency rows.",
+        "Sort the story by the question you care about (size vs recent cadence). Lifetime views without recent upload context mislead hiring and sponsorship calls.",
       ],
       bullets: [
         "2–4 channels per run",
@@ -330,10 +331,10 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Resolve UC… channel IDs from messy URLs",
       paragraphs: [
-        "Paste a @handle, /channel/UC…, /c/legacy name, or even a watch?v= link — the resolver walks YouTube's public graph to return the canonical channel id (UC + 22 chars) you need for Data API forHandle/forUsername/search fallbacks.",
-        "Developers use this before calling channels.list with id= — Marketing teams use it to dedupe spreadsheets that mix handles and legacy /user/ links.",
-        "Worked example: @veritasium resolves to a stable UC… id even if the visible custom URL changes; copy the id into your CRM or API client.",
-        "Here's what the result shows for Channel ID Finder (channel id finder): Press the run control on channelpeeker.com/channel-id-finder — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this turn a @handle, channel url or video link into a channel id flow.",
+        "Paste a @handle, /channel/UC\u2026, /c/legacy name, or even a watch?v= link \u2014 the resolver walks YouTube's public graph to return the canonical channel id (UC + 22 chars) you need for Data API forHandle/forUsername/search fallbacks.",
+        "Developers use this before calling channels.list with id= \u2014 Marketing teams use it to dedupe spreadsheets that mix handles and legacy /user/ links.",
+        "Worked example: @veritasium resolves to a stable UC\u2026 id even if the visible custom URL changes; copy the id into your CRM or API client.",
+        "Store the UC ID in your CRM beside the @handle. Handles change; the ID is what APIs and embeds should keep.",
       ],
       bullets: [
         "UC… channel id output",
@@ -416,10 +417,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Public signals vs YPP eligibility",
       paragraphs: [
-        "This checker compares a channel's public subscribers, total views, video count, and age against widely published YouTube Partner Program thresholds — it does not read AdSense or the monetization switch inside Studio.",
+        "This checker compares a channel's public subscribers, total views, video count, and age against widely published YouTube Partner Program thresholds \\u2014 it does not read AdSense or the monetization switch inside Studio.",
         "You'll see requirement rows (for example 1,000 subscribers and public watch-hour narratives) marked met/not met/unknown with honest notes: qualified watch hours and Shorts feed eligibility are owner-private.",
-        "Example: a channel with 50K subs and multi-year age can still show unknown watch hours — never tell a creator they are 'fully monetized' from this page alone.",
-        "Here's what the result shows for Monetization Checker (monetization checker): Press the run control on channelpeeker.com/monetization-checker — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this see which partner program requirements a channel meets, honestly flow.",
+        "Example: a channel with 50K subs and multi-year age can still show unknown watch hours \\u2014 never tell a creator they are 'fully monetized' from this page alone.",
+        "Re-read YouTube's YPP help when thresholds change. Dated callouts on this page are guides \\u2014 support.google.com wins on conflicts.",
+        "Here's what the result emphasizes for Monetization Checker: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for Monetization Checker beats a random screenshot.",
       ],
       bullets: [
         "Threshold checklist",
@@ -502,10 +504,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Spot breakout uploads among recent posts",
       paragraphs: [
-        "Supply a channel — e.g. a tech reviewer handle — and the tool loads the newest ~50 public uploads, then ranks the top ten by viewCount. That isolates uploads that over-perform the channel's recent baseline.",
+        "Supply a channel \\u2014 e.g. a tech reviewer handle \\u2014 and the tool loads the newest ~50 public uploads, then ranks the top ten by viewCount. That isolates uploads that over-perform the channel's recent baseline.",
         "A video at 2M views sitting among 200K neighbors is an outlier worth studying: title pattern, thumbnail, topic, or off-platform traffic. It's not a guarantee of future performance.",
-        "Here's what the result table shows: rank, title, publishedAt, views, and ratio vs median of the sampled window — all from videos.list + playlistItems/search traversal.",
-        "Here's what the result shows for Outlier Finder (outlier finder): Press the run control on channelpeeker.com/outlier-finder — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this the 10 most viewed of a channel's 50 newest uploads flow.",
+        "Here's what the result table shows: rank, title, publishedAt, views, and ratio vs median of the sampled window \\u2014 all from videos.list + playlistItems/search traversal.",
+        "Outliers are relative to the recent batch. A modest view count can still be an outlier on a small channel; judge against that channel's newest fifty, not MrBeast.",
+        "Press the on-page sample when Outlier Finder offers one (often @mkbhd) to load a live worked example without hunting for a URL.",
       ],
       bullets: [
         "Top 10 of ~50 newest",
@@ -570,22 +573,23 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       { q: "youtube account age verification?", a: "Measures channel publishedAt (when the channel was created), not your Google account birth date or age-restricted viewing settings." },
       { q: "how to check your age on youtube?", a: "Measures channel publishedAt (when the channel was created), not your Google account birth date or age-restricted viewing settings." },
       { q: "does youtube know your age?", a: "Measures channel publishedAt (when the channel was created), not your Google account birth date or age-restricted viewing settings." },
-      { q: "Channel age checker tip 11", a: "Pair creation date with public video count — old channels with few videos may be dormant or purged catalogs." },
-      { q: "Channel age checker tip 12", a: "Pair creation date with public video count — old channels with few videos may be dormant or purged catalogs." },
-      { q: "Channel age checker tip 13", a: "Pair creation date with public video count — old channels with few videos may be dormant or purged catalogs." },
-      { q: "Channel age checker tip 14", a: "Pair creation date with public video count — old channels with few videos may be dormant or purged catalogs." },
-      { q: "Channel age checker tip 15", a: "Pair creation date with public video count — old channels with few videos may be dormant or purged catalogs." },
-      { q: "Channel age checker tip 16", a: "Pair creation date with public video count — old channels with few videos may be dormant or purged catalogs." },
-      { q: "Channel age checker tip 17", a: "Pair creation date with public video count — old channels with few videos may be dormant or purged catalogs." },
+      { q: "YouTube channel age checker vs Joined date", a: "Joined on About is the calendar day. This tool also returns the UTC clock time from channels.snippet.publishedAt so citations are unambiguous." },
+      { q: "YouTube account age checker", a: "People search account age; we measure the YouTube channel resource, not the Google login age. Paste @handle, channel URL, or any video from the channel." },
+      { q: "SEO Studio YouTube channel age checker vs channelpeeker", a: "Both can read public creation data. Prefer a shareable result with explicit UTC time and labeled derived stats; re-check before contracts." },
+      { q: "Does deleting videos reset channel age?", a: "No. publishedAt stays the channel creation moment. Deleting videos changes video count and can hide early uploads, not the join date." },
+      { q: "Channel age for brand deal due diligence", a: "Use age plus Analyzer recent uploads and Outlier Finder. Age alone cannot prove who operated the channel in early years." },
+      { q: "Hidden subscriber count and age checks", a: "Age and publishedAt still work when subscribers are hidden. The card shows Hidden by creator instead of inventing a number." },
+      { q: "Custom URL change and channel age", a: "Changing @handle or custom URL does not change UC ID or publishedAt. Resolve with Channel ID Finder if links keep breaking." },
     ],
     resultExample: {
       eyebrow: "Worked example",
       title: "How channel age differs from first-upload age",
       paragraphs: [
-        "YouTube stores channel creation as channels.snippet.publishedAt (UTC). On About, the same day appears as Joined — usually without the exact time. This tool shows date and clock time for unambiguous citations.",
+        "YouTube stores channel creation as channels.snippet.publishedAt (UTC). On About, the same day appears as Joined \\u2014 usually without the exact time. This tool shows date and clock time for unambiguous citations.",
         "Creation date is not first-upload date. Channels can sit empty for years; creators delete early videos. Pair age with public video count and total views before calling a channel new or established.",
-        "A @mkbhd check shows years/months/days, Created on … UTC, subscribers or Hidden by creator, lifetime views, public video count, derived subs/month and views/video, country when set, and UC… ID with copy/share links.",
-        "Here's what the result shows for Channel Age Checker (channel age checker): Press the run control on channelpeeker.com/channel-age-checker — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this see exactly when a channel was created and how old it is flow.",
+        "A @mkbhd check shows years/months/days, Created on \\u2026 UTC, subscribers or Hidden by creator, lifetime views, public video count, derived subs/month and views/video, country when set, and UC\\u2026 ID with copy/share links.",
+        "When you cite age for a sponsor deck, include the UTC timestamp and the fetch framing from the card \\u2014 not a vague 'about 18 years old' paraphrase.",
+        "Here's what the result includes for age: UTC publishedAt, Y/M/D age, and derived context \u2014 same pattern as the @mkbhd worked example on the page.",
       ],
       bullets: [
         "Age Y/M/D + total days",
@@ -679,10 +683,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Exact publish timestamp for any video id",
       paragraphs: [
-        "videos.snippet.publishedAt returns the UTC instant YouTube records for go-live — including premieres once public. The checker converts that into local-friendly age (years/months/days) and shows the raw ISO timestamp for changelog citations.",
-        "Unlike the channel-age tool (channels.snippet.publishedAt), this is per-video — use it to settle 'reupload vs original' debates when viewCount alone is ambiguous.",
-        "Test with any public id from @mkbhd's feed: you'll see Published on … UTC plus elapsed age; premiere delays mean publishedAt can be later than the announcement clip.",
-        "Here's what the result shows for Video Upload Date Checker (video upload date checker): Press the run control on channelpeeker.com/video-upload-date-checker — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this the exact date and time any video was published, and its age flow.",
+        "videos.snippet.publishedAt returns the UTC instant YouTube records for go-live \\u2014 including premieres once public. The checker converts that into local-friendly age (years/months/days) and shows the raw ISO timestamp for changelog citations.",
+        "Unlike the channel-age tool (channels.snippet.publishedAt), this is per-video \\u2014 use it to settle 'reupload vs original' debates when viewCount alone is ambiguous.",
+        "Test with any public id from @mkbhd's feed: you'll see Published on \\u2026 UTC plus elapsed age; premiere delays mean publishedAt can be later than the announcement clip.",
+        "For disputes and journalism, paste both the local and UTC lines from the card into your notes so nobody re-converts the zone wrong later.",
+        "Press the on-page sample when Video Upload Date Checker offers one (often @mkbhd) to load a live worked example without hunting for a URL.",
       ],
       bullets: [
         "publishedAt UTC",
@@ -765,10 +770,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Search commentThreads at scale",
       paragraphs: [
-        "Enter a video id and a phrase — the tool pages commentThreads.list (top-level comments) and highlights matches, with CSV export for moderation or research workflows.",
-        "YouTube returns textOriginal, authorDisplayName, likeCount, and publishedAt per thread — not private user emails or held-for-review queues reserved for channel owners.",
+        "Enter a video id and a phrase \\u2014 the tool pages commentThreads.list (top-level comments) and highlights matches, with CSV export for moderation or research workflows.",
+        "YouTube returns textOriginal, authorDisplayName, likeCount, and publishedAt per thread \\u2014 not private user emails or held-for-review queues reserved for channel owners.",
         "Example query on a large @mkbhd upload: searching a sponsor brand surfaces every on-screen mention you can quote in a compliance recap.",
-        "Here's what the result shows for Comment Finder (comment finder): Press the run control on channelpeeker.com/comment-finder — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this search any video's comments for a word, name or phrase, and export to csv flow.",
+        "CSV exports are research artifacts \\u2014 treat personal names and channel links as sensitive even though the comments were public.",
+        "Press the on-page sample when Comment Finder offers one (often @mkbhd) to load a live worked example without hunting for a URL.",
       ],
       bullets: [
         "Phrase / name search",
@@ -852,9 +858,10 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       title: "Fair random winners for giveaways",
       paragraphs: [
         "Paste a public video id, set how many winners you need, and the picker pulls eligible commentThreads entries then randomizes with a documented seed-friendly approach suitable for on-stream reveals.",
-        "Filters typically exclude duplicate authors or very short spam lines when configured — still always show the drawing method in your giveaway rules for FTC transparency.",
-        "Worked example: a 1-winner draw from a product launch video — each qualifying comment row shows author, text snippet, and permalink pattern you can open to verify live.",
-        "Here's what the result shows for Comment Picker (comment picker): Press the run control on channelpeeker.com/comment-picker — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this pick fair, random giveaway winners from a video's comments flow.",
+        "Filters typically exclude duplicate authors or very short spam lines when configured \\u2014 still always show the drawing method in your giveaway rules for FTC transparency.",
+        "Worked example: a 1-winner draw from a product launch video \\u2014 each qualifying comment row shows author, text snippet, and permalink pattern you can open to verify live.",
+        "Publish the seed with the winner list. Fairness is a social contract with your audience, not just an algorithm claim.",
+        "Worked example: Press the sample video when shown, or paste a public launch video, then publish the seed with winners.",
       ],
       bullets: [
         "Configurable winner count",
@@ -937,10 +944,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Bridge views to monetization hour math",
       paragraphs: [
-        "Type view counts and an average view duration (from Studio retention or your own estimate). The calculator multiplies to approximate watch hours: (views × avg duration seconds) ÷ 3600.",
-        "It contrasts your total with the published 4,000 watch-hour narrative for YPP discussions — but qualified public watch hours and Shorts alternative metrics remain Studio-private.",
-        "Example: 100,000 views at 4:30 average ≈ 450 watch hours — still far from 4,000; the gap row shows how many more views at that retention you'd need.",
-        "Here's what the result shows for Watch Time Calculator (watch time calculator): Press the run control on channelpeeker.com/watch-time-calculator — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this views × average view duration, and your distance to 4,000 watch hours flow.",
+        "Type view counts and an average view duration (from Studio retention or your own estimate). The calculator multiplies to approximate watch hours: (views \\u00d7 avg duration seconds) \\u00f7 3600.",
+        "It contrasts your total with the published 4,000 watch-hour narrative for YPP discussions \\u2014 but qualified public watch hours and Shorts alternative metrics remain Studio-private.",
+        "Example: 100,000 views at 4:30 average \\u2248 450 watch hours \\u2014 still far from 4,000; the gap row shows how many more views at that retention you'd need.",
+        "If you own the channel, replace guessed AVD with Studio average view duration before you plan a monetization timeline.",
+        "Here's what the result emphasizes for Watch Time Calculator: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for Watch Time Calculator beats a random screenshot.",
       ],
       bullets: [
         "views × AVD formula",
@@ -1024,9 +1032,10 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       title: "contentDetails.regionRestriction decoded",
       paragraphs: [
         "videos.contentDetails.regionRestriction lists allowed[] or blocked[] ISO country codes when a rights holder sets geographic rules. The tool maps codes to readable country names and notes embeddable status separately.",
-        "A video available in the US but blocked in DE explains why a German fan sees 'not available' — embed players may still fail even with a valid id if status.embeddable is false.",
+        "A video available in the US but blocked in DE explains why a German fan sees 'not available' \\u2014 embed players may still fail even with a valid id if status.embeddable is false.",
         "Paste a news clip or music video URL: the table highlights blocked regions vs allowed whitelist mode (smaller list means only those countries can watch).",
-        "Here's what the result shows for Region Restriction Checker (region restriction checker): Press the run control on channelpeeker.com/region-restriction-checker — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this which countries a video is blocked or allowed in, with embedding status flow.",
+        "Run the check again on launch morning. Rights lists change; yesterday's 'worldwide' is not a contract.",
+        "Here's what the result emphasizes for Region Restriction Checker: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for Region Restriction Checker beats a random screenshot.",
       ],
       bullets: [
         "allowed vs blocked mode",
@@ -1109,10 +1118,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Build ?t= and youtu.be time links",
       paragraphs: [
-        "Provide video URL plus hours:minutes:seconds — output includes watch?v=ID&t=513s style (or h/m/s components) and a youtu.be short link with matching start offset for social posts.",
+        "Provide video URL plus hours:minutes:seconds \\u2014 output includes watch?v=ID&t=513s style (or h/m/s components) and a youtu.be short link with matching start offset for social posts.",
         "YouTube accepts t= in seconds or as 1h2m3s fragments; the generator normalizes so chapter shares and tutorial deep-links open the same frame in app and desktop.",
         "Pair with chapters from the Timestamp Generator: paste 12:34 for the troubleshooting segment in @veritasium-style explainers.",
-        "Here's what the result shows for Timestamp Link Generator (timestamp link generator): Press the run control on channelpeeker.com/timestamp-link-generator — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this create a youtube link that starts at an exact time flow.",
+        "Put the timed link next to a one-line quote in your show notes so readers know why that second matters.",
+        "Press the on-page sample when Timestamp Link Generator offers one (often @mkbhd) to load a live worked example without hunting for a URL.",
       ],
       bullets: [
         "t= seconds normalized",
@@ -1195,10 +1205,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Normalize any YouTube URL to 11 characters",
       paragraphs: [
-        "Strips playlists, start times, feature params, and Shorts paths to the core id — dQw4w9WgXcQ style — needed for videos.list, oEmbed, and webhooks.",
+        "Strips playlists, start times, feature params, and Shorts paths to the core id \\u2014 dQw4w9WgXcQ style \\u2014 needed for videos.list, oEmbed, and webhooks.",
         "Handles youtu.be/ID, watch?v=, /shorts/ID, /live/ID, and embedded /embed/ID forms without manual regex typing.",
         "Here's what the result shows: extracted id, detected format, and warnings when the URL points at a playlist or channel-only page without a video.",
-        "Here's what the result shows for Video ID Extractor (video id extractor): Press the run control on channelpeeker.com/video-id-extractor — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this pull the 11-character video id out of any youtube link flow.",
+        "Feed the ID into Analyzer, Tag Extractor, or Thumbnail Downloader next \\u2014 the extractor is a gateway, not the whole workflow.",
+        "Press the on-page sample when Video ID Extractor offers one (often @mkbhd) to load a live worked example without hunting for a URL.",
       ],
       bullets: [
         "11-char id",
@@ -1281,10 +1292,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Pull list= playlist ids from URLs",
       paragraphs: [
-        "YouTube playlist URLs carry list=PL… (or similar prefixes). The finder isolates that token for playlists.list and playlistItems.list calls without grabbing the incidental v= video id.",
-        "Mix/Radio lists (RD…, RLL…, etc.) behave differently — output labels playlist type so automations do not treat radio seeds as static libraries.",
+        "YouTube playlist URLs carry list=PL\\u2026 (or similar prefixes). The finder isolates that token for playlists.list and playlistItems.list calls without grabbing the incidental v= video id.",
+        "Mix/Radio lists (RD\\u2026, RLL\\u2026, etc.) behave differently \\u2014 output labels playlist type so automations do not treat radio seeds as static libraries.",
         "Use with Channel Analyzer when you need to audit a public series: paste the playlist URL, copy PL id into your script, iterate playlistItems.",
-        "Here's what the result shows for Playlist ID Finder (playlist id finder): Press the run control on channelpeeker.com/playlist-id-finder — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this extract the playlist id from any youtube playlist link flow.",
+        "When automating, assert the ID prefix (PL vs UU vs video) before calling playlistItems \\u2014 mixing types wastes quota on hard failures.",
+        "Here's what the result emphasizes for Playlist ID Finder: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for Playlist ID Finder beats a random screenshot.",
       ],
       bullets: [
         "list= token",
@@ -1363,9 +1375,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       title: "Remove si= and tracking clutter",
       paragraphs: [
         "Share links append si= attribution, sometimes feature=, pp=, or igshid-style params. The cleaner rebuilds canonical watch, Shorts, or youtu.be URLs with only id (and intentional t= if you keep it).",
-        "Critical for embed docs, email newsletters, and A/B testing — tracking params do not change the video but break naive string equality in CMS fields.",
-        "Example: a mess of watch?v=…&si=AbC…&feature=share becomes watch?v=… only; Shorts links can normalize to /watch for tools that reject /shorts/.",
-        "Here's what the result shows for YouTube URL Cleaner (url cleaner): Press the run control on channelpeeker.com/url-cleaner — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this strip si= and other tracking parameters from youtube links flow.",
+        "Critical for embed docs, email newsletters, and A/B testing \\u2014 tracking params do not change the video but break naive string equality in CMS fields.",
+        "Example: a mess of watch?v=\\u2026&si=AbC\\u2026&feature=share becomes watch?v=\\u2026 only; Shorts links can normalize to /watch for tools that reject /shorts/.",
+        "Clean before you print QR codes. A si= parameter in stone is embarrassing and unnecessary.",
+        "Worked example: strip si= from an @mkbhd video share link and keep v= plus optional t=.",
+        "Press the on-page sample when YouTube URL Cleaner offers one (often @mkbhd) to load a live worked example without hunting for a URL.",
       ],
       bullets: [
         "Strips si=",
@@ -1448,10 +1462,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Flip /shorts/ and /watch URLs",
       paragraphs: [
-        "Shorts use the same underlying video id but a different path. Convert shorts.youtube.com/…/SHORTID to youtube.com/watch?v=SHORTID for APIs, embed code, or desktop tools that lack Shorts routing.",
+        "Shorts use the same underlying video id but a different path. Convert shorts.youtube.com/\\u2026/SHORTID to youtube.com/watch?v=SHORTID for APIs, embed code, or desktop tools that lack Shorts routing.",
         "Reverse conversion builds /shorts/ID for mobile campaigns while preserving optional t= when meaningful (Shorts support limited deep time).",
         "Marketing teams use this when a creator sends a Shorts share but your MMM sheet expects classic watch URLs.",
-        "Here's what the result shows for Shorts Link Converter (shorts link converter): Press the run control on channelpeeker.com/shorts-link-converter — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this turn a shorts link into a normal watch url, and back flow.",
+        "Use watch URLs for most desktop CMS embeds; keep /shorts/ when you are deliberately matching mobile share UX.",
+        "Here's what the result emphasizes for Shorts Link Converter: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for Shorts Link Converter beats a random screenshot.",
       ],
       bullets: [
         "Bidirectional",
@@ -1535,9 +1550,10 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       title: "Responsive iframe snippets",
       paragraphs: [
         "Given a public video id, generates privacy-enhanced friendly iframe HTML with optional start seconds, lazy-friendly wrapper, and aspect-ratio box per Google embed guidelines.",
-        "Honors status.embeddable — when false, output warns instead of pretending the iframe will work on third-party sites.",
+        "Honors status.embeddable \\u2014 when false, output warns instead of pretending the iframe will work on third-party sites.",
         "Use after Region Restriction Checker when embedding global news clips: geo blocks still apply inside iframes.",
-        "Here's what the result shows for Embed Code Generator (embed code generator): Press the run control on channelpeeker.com/embed-code-generator — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this responsive iframe embed code for any video, with start time and privacy mode flow.",
+        "Test the iframe in a logged-out window and on a phone. Autoplay and cookies behave differently than in your logged-in CMS preview.",
+        "Here's what the result emphasizes for Embed Code Generator: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for Embed Code Generator beats a random screenshot.",
       ],
       bullets: [
         "iframe + start",
@@ -1621,9 +1637,10 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       title: "All public thumbnail URLs per video",
       paragraphs: [
         "videos.snippet.thumbnails exposes default, medium, high, standard, and maxres (when YouTube generated it). The downloader lists each URL and resolution so competitive researchers can compare crispness without screenshotting the player.",
-        "maxres may 404 on older uploads — the tool labels which rungs exist. For @mkbhd-scale channels, maxres is usually present on recent long-form.",
-        "Press download on the tier you need; hotlink URLs are ephemeral CDN links — re-fetch before a deck deadline.",
-        "Here's what the result shows for Thumbnail Downloader (thumbnail downloader): Press the run control on channelpeeker.com/thumbnail-tools/thumbnail-downloader — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this download every thumbnail size, including new 1080p to 4k versions flow.",
+        "maxres may 404 on older uploads \\u2014 the tool labels which rungs exist. For @mkbhd-scale channels, maxres is usually present on recent long-form.",
+        "Press download on the tier you need; hotlink URLs are ephemeral CDN links \\u2014 re-fetch before a deck deadline.",
+        "Thumbnail Downloader tip for citations: Download or preview is for research and creative iteration \\u2014 do not re-upload another channel's artwork as your own thumbnail.",
+        "Press the on-page sample when Thumbnail Downloader offers one (often @mkbhd) to load a live worked example without hunting for a URL.",
       ],
       bullets: [
         "default → maxres ladder",
@@ -1707,9 +1724,10 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       title: "Preview crops in feed contexts",
       paragraphs: [
         "Upload a candidate image (no YouTube publish required) and see simulated desktop home, search sidebar, and mobile grid crops using the same aspect ratios YouTube documents.",
-        "Text safe-zones highlight where titles overlay on mobile — critical before launching a bright corner logo that disappears in the 16:9 crop.",
+        "Text safe-zones highlight where titles overlay on mobile \\u2014 critical before launching a bright corner logo that disappears in the 16:9 crop.",
         "Pair results with Title Checker so the combined hook reads at 320px width.",
-        "Here's what the result shows for Thumbnail Tester (thumbnail tester): Press the run control on channelpeeker.com/thumbnail-tools/thumbnail-tester — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this preview your thumbnail in feed, search, sidebar and mobile mockups flow.",
+        "Thumbnail Tester tip for citations: Download or preview is for research and creative iteration \\u2014 do not re-upload another channel's artwork as your own thumbnail.",
+        "Here's what the result emphasizes for Thumbnail Tester: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for Thumbnail Tester beats a random screenshot.",
       ],
       bullets: [
         "Feed/search/sidebar mocks",
@@ -1794,8 +1812,9 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       paragraphs: [
         "Drop a PNG/JPEG to read width, height, aspect ratio, and file weight against YouTube's 16:9 recommendation and 2MB-class limits documented in thumbnail help.",
         "Flags upscaled tiny images that will look soft in maxres slots, and ultra-wide banners mistaken for thumbnails.",
-        "Use after Banner Downloader when repurposing channel art — crop to 16:9 instead of shrinking a 2560×144 banner whole.",
-        "Here's what the result shows for Thumbnail Size Checker (thumbnail size checker): Press the run control on channelpeeker.com/thumbnail-tools/thumbnail-size-checker — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this check dimensions, aspect ratio and file size before uploading flow.",
+        "Use after Banner Downloader when repurposing channel art \\u2014 crop to 16:9 instead of shrinking a 2560\\u00d7144 banner whole.",
+        "Thumbnail Size Checker tip for citations: Download or preview is for research and creative iteration \\u2014 do not re-upload another channel's artwork as your own thumbnail.",
+        "Here's what the result emphasizes for Thumbnail Size Checker: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for Thumbnail Size Checker beats a random screenshot.",
       ],
       bullets: [
         "Width/height readout",
@@ -1873,10 +1892,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Two-up thumbnail comparison",
       paragraphs: [
-        "Load version A and B locally, then view both across the same feed/search/sidebar mocks as Thumbnail Tester — side by side for team votes before Studio Test & Compare.",
-        "Difference callouts focus on readable text, color contrast, and face crop — not subjective 'vibes' alone.",
+        "Load version A and B locally, then view both across the same feed/search/sidebar mocks as Thumbnail Tester \\u2014 side by side for team votes before Studio Test & Compare.",
+        "Difference callouts focus on readable text, color contrast, and face crop \\u2014 not subjective 'vibes' alone.",
         "Ideal for @veritasium-style iterative science thumbnails where small text tweaks change CTR.",
-        "Here's what the result shows for Thumbnail A/B Preview (thumbnail a b preview): Press the run control on channelpeeker.com/thumbnail-tools/thumbnail-a-b-preview — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this compare two thumbnail versions side by side at every size flow.",
+        "Thumbnail A/B Preview tip for citations: Download or preview is for research and creative iteration \\u2014 do not re-upload another channel's artwork as your own thumbnail.",
+        "Press the on-page sample when Thumbnail A/B Preview offers one (often @mkbhd) to load a live worked example without hunting for a URL.",
       ],
       bullets: [
         "A vs B sync scroll",
@@ -1959,10 +1979,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Channel avatars at API resolutions",
       paragraphs: [
-        "channels.snippet.thumbnails on the channel resource yields default/medium/high URLs for the profile picture — typically up to 800px when uploaded as high-res.",
-        "Paste @handle: get direct CDN links for press kits, moderation dashboards, or design mocks — not for impersonation.",
+        "channels.snippet.thumbnails on the channel resource yields default/medium/high URLs for the profile picture \\u2014 typically up to 800px when uploaded as high-res.",
+        "Paste @handle: get direct CDN links for press kits, moderation dashboards, or design mocks \\u2014 not for impersonation.",
         "Avatar changes propagate to API after processing; re-run if a rebrand just happened.",
-        "Here's what the result shows for Profile Picture Downloader (profile picture downloader): Press the run control on channelpeeker.com/thumbnail-tools/profile-picture-downloader — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this any channel's avatar at 176, 400 or 800 pixels flow.",
+        "Profile Picture Downloader tip for citations: Download or preview is for research and creative iteration \\u2014 do not re-upload another channel's artwork as your own thumbnail.",
+        "Here's what the result emphasizes for Profile Picture Downloader: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for Profile Picture Downloader beats a random screenshot.",
       ],
       bullets: [
         "@handle or UC…",
@@ -2046,9 +2067,10 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       title: "Channel banner art sizes",
       paragraphs: [
         "brandingSettings.image on channels (when publicly exposed) includes bannerExternalUrl and crops hints. The tool surfaces TV, desktop, and mobile safe crops documented in channel art help.",
-        "Safe area matters: text pasted at far edges gets clipped on phones — compare against Google's template guides before redesign.",
-        "Worked example: download a creator banner, inspect 2560×1440 source, note how logos survive only in the center crop.",
-        "Here's what the result shows for Banner Downloader (banner downloader): Press the run control on channelpeeker.com/thumbnail-tools/banner-downloader — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this any channel's banner in full size plus tv, desktop, tablet and mobile crops flow.",
+        "Safe area matters: text pasted at far edges gets clipped on phones \\u2014 compare against Google's template guides before redesign.",
+        "Worked example: download a creator banner, inspect 2560\\u00d71440 source, note how logos survive only in the center crop.",
+        "Banner Downloader tip for citations: Download or preview is for research and creative iteration \\u2014 do not re-upload another channel's artwork as your own thumbnail.",
+        "Press the on-page sample when Banner Downloader offers one (often @mkbhd) to load a live worked example without hunting for a URL.",
       ],
       bullets: [
         "bannerExternalUrl",
@@ -2132,9 +2154,10 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       title: "Read public tags and visible metadata",
       paragraphs: [
         "videos.list with tags in snippet returns creator-supplied tags when not stripped. Title, description first lines, and #hashtags in description are shown for competitive SEO teardowns.",
-        "Tags are hidden on watch UI but still leak via API on many uploads — treat ethically; do not mass-scrape for spam republishing.",
-        "Example: compare two tutorial videos on the same topic — tag overlap explains why both rank for overlapping suggest queries.",
-        "Here's what the result shows for Tag Extractor (tag extractor): Press the run control on channelpeeker.com/seo-tools/tag-extractor — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this see the tags, title keywords and hashtags of any public video flow.",
+        "Tags are hidden on watch UI but still leak via API on many uploads \\u2014 treat ethically; do not mass-scrape for spam republishing.",
+        "Example: compare two tutorial videos on the same topic \\u2014 tag overlap explains why both rank for overlapping suggest queries.",
+        "Tag Extractor tip for citations: Treat generated text and tags as drafts. Validate retention and CTR in Studio; no generator can promise ranking.",
+        "Here's what the result emphasizes for Tag Extractor: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for Tag Extractor beats a random screenshot.",
       ],
       bullets: [
         "tags[] from API",
@@ -2217,10 +2240,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Channel-level keywords when exposed",
       paragraphs: [
-        "Some channels still set brandingSettings.channel.keywords — invisible on About but returned by channels.list for audits. Combined with default tab description for positioning research.",
+        "Some channels still set brandingSettings.channel.keywords \\u2014 invisible on About but returned by channels.list for audits. Combined with default tab description for positioning research.",
         "Useful when rebranding: see what legacy keywords a competitor still feeds YouTube's systems vs their public tagline.",
-        "No guarantee every channel exposes keywords — empty means unset or restricted, not a bug.",
-        "Here's what the result shows for Channel Tag Extractor (channel tag extractor): Press the run control on channelpeeker.com/seo-tools/channel-tag-extractor — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this see the hidden channel keywords any channel has set flow.",
+        "No guarantee every channel exposes keywords \\u2014 empty means unset or restricted, not a bug.",
+        "Channel Tag Extractor tip for citations: Treat generated text and tags as drafts. Validate retention and CTR in Studio; no generator can promise ranking.",
+        "Here's what the result emphasizes for Channel Tag Extractor: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for Channel Tag Extractor beats a random screenshot.",
       ],
       bullets: [
         "channel.keywords",
@@ -2303,10 +2327,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Draft tags under 500 characters",
       paragraphs: [
-        "Enter topic, seed phrase, and optional competitor video — generator proposes comma-separated tags with running character budget toward YouTube's 500-character cap documented in tags help.",
+        "Enter topic, seed phrase, and optional competitor video \\u2014 generator proposes comma-separated tags with running character budget toward YouTube's 500-character cap documented in tags help.",
         "Suggests plural/singular variants and removes duplicates; you still manually curate to avoid misleading metadata spam policies.",
         "Pair with Tag Extractor to diff your draft against a ranking video's public tag set.",
-        "Here's what the result shows for Tag Generator (tag generator): Press the run control on channelpeeker.com/seo-tools/tag-generator — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this generate a tag list under the 500-character limit flow.",
+        "Tag Generator tip for citations: Treat generated text and tags as drafts. Validate retention and CTR in Studio; no generator can promise ranking.",
+        "Here's what the result emphasizes for Tag Generator: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for Tag Generator beats a random screenshot.",
       ],
       bullets: [
         "500-char meter",
@@ -2389,10 +2414,10 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "AI title drafts with length guardrails",
       paragraphs: [
-        "Feed topic, angle, and optional keywords — outputs multiple title options with character counts and mobile truncation preview (~60 visible chars depending on glyphs).",
+        "Feed topic, angle, and optional keywords \u2014 outputs multiple title options with character counts and mobile truncation preview (~60 visible chars depending on glyphs).",
         "Inspired by high-CTR patterns (curiosity, specificity, numbers) without copying @mkbhd or @veritasium phrasing verbatim.",
         "Run winners through Title Checker before scheduling uploads.",
-        "Here's what the result shows for Title Generator (title generator): Press the run control on channelpeeker.com/seo-tools/title-generator — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this ai title ideas with length and truncation checks flow.",
+        "Title Generator tip for citations: Treat generated text and tags as drafts. Validate retention and CTR in Studio; no generator can promise ranking.",
       ],
       bullets: [
         "Multiple variants",
@@ -2475,10 +2500,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Desktop and mobile truncation preview",
       paragraphs: [
-        "Type a title — see approximate character limits where YouTube ellipsizes in search results and home feed on desktop vs mobile widths documented in creator tips.",
+        "Type a title \\u2014 see approximate character limits where YouTube ellipsizes in search results and home feed on desktop vs mobile widths documented in creator tips.",
         "Highlights word boundaries so you don't cut mid-keyword; pairs with Title Generator exports.",
-        "Works offline on typed text — no video id required.",
-        "Here's what the result shows for Title Checker (title checker): Press the run control on channelpeeker.com/seo-tools/title-checker — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this character count and truncation preview for desktop and mobile flow.",
+        "Works offline on typed text \\u2014 no video id required.",
+        "Title Checker tip for citations: Treat generated text and tags as drafts. Validate retention and CTR in Studio; no generator can promise ranking.",
+        "Here's what the result emphasizes for Title Checker: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for Title Checker beats a random screenshot.",
       ],
       bullets: [
         "Char count",
@@ -2561,10 +2587,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Structured descriptions with chapters block",
       paragraphs: [
-        "Supply topic, links, and optional timestamp lines — generator outputs SEO-friendly description with hook paragraph, bullet resources, and 0:00 style chapters matching YouTube chapter format.",
-        "First ~150 characters matter for search snippets — template puts keywords early without stuffing.",
+        "Supply topic, links, and optional timestamp lines \\u2014 generator outputs SEO-friendly description with hook paragraph, bullet resources, and 0:00 style chapters matching YouTube chapter format.",
+        "First ~150 characters matter for search snippets \\u2014 template puts keywords early without stuffing.",
         "Cross-link site/policy lines you provide; does not auto-invent affiliate disclosures.",
-        "Here's what the result shows for Description Generator (description generator): Press the run control on channelpeeker.com/seo-tools/description-generator — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this descriptions with a strong hook, timestamps and links flow.",
+        "Description Generator tip for citations: Treat generated text and tags as drafts. Validate retention and CTR in Studio; no generator can promise ranking.",
+        "Here's what the result emphasizes for Description Generator: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for Description Generator beats a random screenshot.",
       ],
       bullets: [
         "Hook + body + links",
@@ -2647,10 +2674,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Hashtags aligned with YouTube rules",
       paragraphs: [
-        "Suggests limited, relevant #tags for description/title placement per YouTube hashtag help — avoids >60 in title violation and spammy unrelated tags.",
+        "Suggests limited, relevant #tags for description/title placement per YouTube hashtag help \\u2014 avoids >60 in title violation and spammy unrelated tags.",
         "Mixes broad (#gaming) and specific (#bossfight) based on topic seeds you enter.",
         "Show above-title display rules: first three hashtags in description may surface prominently.",
-        "Here's what the result shows for Hashtag Generator (hashtag generator): Press the run control on channelpeeker.com/seo-tools/hashtag-generator — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this relevant hashtags for your video topic flow.",
+        "Hashtag Generator tip for citations: Treat generated text and tags as drafts. Validate retention and CTR in Studio; no generator can promise ranking.",
+        "Here's what the result emphasizes for Hashtag Generator: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for Hashtag Generator beats a random screenshot.",
       ],
       bullets: [
         "≤3 prominent rule",
@@ -2733,10 +2761,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Checklist score for public metadata",
       paragraphs: [
-        "Pulls a video's title length, tag presence, description length, hashtag usage, and thumbnail availability via API — scores against a weighted checklist (not a Google ranking guarantee).",
+        "Pulls a video's title length, tag presence, description length, hashtag usage, and thumbnail availability via API \\u2014 scores against a weighted checklist (not a Google ranking guarantee).",
         "Shows pass/warn/fail per row with fix links to other seo-tools (Title Checker, Tag Generator, etc.).",
-        "Use on your own upload or public competitors — never claim the integer score is YouTube's internal rank.",
-        "Here's what the result shows for Video SEO Score (video seo score): Press the run control on channelpeeker.com/seo-tools/video-seo-score — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this a scored checklist of fixes for any video's metadata flow.",
+        "Use on your own upload or public competitors \\u2014 never claim the integer score is YouTube's internal rank.",
+        "Video SEO Score tip for citations: Treat generated text and tags as drafts. Validate retention and CTR in Studio; no generator can promise ranking.",
+        "Here's what the result emphasizes for Video SEO Score: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for Video SEO Score beats a random screenshot.",
       ],
       bullets: [
         "Weighted checklist",
@@ -2819,10 +2848,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "View-based earnings ranges",
       paragraphs: [
-        "Enter monthly views, niche preset, and audience country mix — outputs low/mid/high dollar ranges using methodology assumptions documented on /methodology, not leaked AdSense tables.",
-        "RPM inputs are labeled estimates; converting ₹ or € is mental math on your side — no India-specific tax logic.",
-        "Scenario: 500K US tech views might show triple a band for 500K entertainment in LATAM — geography sliders matter.",
-        "Here's what the result shows for Revenue Calculator (revenue calculator): Press the run control on channelpeeker.com/revenue-calculator — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this estimate earnings by views, niche and audience country flow.",
+        "Enter monthly views, niche preset, and audience country mix \\u2014 outputs low/mid/high dollar ranges using methodology assumptions documented on /methodology, not leaked AdSense tables.",
+        "RPM inputs are labeled estimates; converting \\u20b9 or \\u20ac is mental math on your side \\u2014 no India-specific tax logic.",
+        "Scenario: 500K US tech views might show triple a band for 500K entertainment in LATAM \\u2014 geography sliders matter.",
+        "Revenue Calculator tip for citations: Publish ranges with assumptions (RPM band, geo mix). Exact payouts live in YouTube Studio AdSense reports only.",
+        "Here's what the result emphasizes for Revenue Calculator: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for Revenue Calculator beats a random screenshot.",
       ],
       bullets: [
         "Niche presets",
@@ -2905,10 +2935,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Shorts pool rough model",
       paragraphs: [
-        "Shorts monetization uses a shared revenue pool and music licensing splits per YouTube Shorts money article — calculator applies conservative RPM bands distinct from long-form.",
+        "Shorts monetization uses a shared revenue pool and music licensing splits per YouTube Shorts money article \\u2014 calculator applies conservative RPM bands distinct from long-form.",
         "Enter Shorts views in a window; do not paste long-form watch page views here without relabeling.",
         "Outputs stress uncertainty: pool size varies by quarter and region mix.",
-        "Here's what the result shows for Shorts Revenue Calculator (shorts revenue calculator): Press the run control on channelpeeker.com/revenue-calculator/shorts-revenue-calculator — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this estimate shorts earnings from the shared revenue pool flow.",
+        "Shorts Revenue Calculator tip for citations: Publish ranges with assumptions (RPM band, geo mix). Exact payouts live in YouTube Studio AdSense reports only.",
+        "Here's what the result emphasizes for Shorts Revenue Calculator: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for Shorts Revenue Calculator beats a random screenshot.",
       ],
       bullets: [
         "Shorts RPM bands",
@@ -2992,9 +3023,10 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       title: "Channel-level band from public views",
       paragraphs: [
         "Combine Channel Analyzer style monthly view estimates (user-entered or from public stats) with niche/country sliders to project channel earnings bands.",
-        "Never reverse-engineer exact AdSense from viewCount alone — hidden demographics and ad layout change RPM drastically.",
+        "Never reverse-engineer exact AdSense from viewCount alone \\u2014 hidden demographics and ad layout change RPM drastically.",
         "Good for sponsor negotiation guardrails: 'ad revenue likely order-of-magnitude X' while brand deals are separate.",
-        "Here's what the result shows for Channel Earnings Estimator (channel earnings estimator): Press the run control on channelpeeker.com/revenue-calculator/channel-earnings-estimator — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this earnings ranges for a channel from its recent views flow.",
+        "Channel Earnings Estimator tip for citations: Publish ranges with assumptions (RPM band, geo mix). Exact payouts live in YouTube Studio AdSense reports only.",
+        "Press the on-page sample when Channel Earnings Estimator offers one (often @mkbhd) to load a live worked example without hunting for a URL.",
       ],
       bullets: [
         "Monthly views in",
@@ -3077,10 +3109,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Price integrations from average views",
       paragraphs: [
-        "Enter average views per video, niche, and deliverable type (dedicated vs integration) — outputs suggested sponsor fee ranges using CPM-like heuristics separate from AdSense RPM.",
-        "Brand deals correlate with audience fit, production quality, and renewal history — calculator can't see your media kit engagement demographics.",
+        "Enter average views per video, niche, and deliverable type (dedicated vs integration) \\u2014 outputs suggested sponsor fee ranges using CPM-like heuristics separate from AdSense RPM.",
+        "Brand deals correlate with audience fit, production quality, and renewal history \\u2014 calculator can't see your media kit engagement demographics.",
         "Use after Video Analyzer averages on recent uploads for grounded view inputs.",
-        "Here's what the result shows for Sponsorship Rate Calculator (sponsorship rate calculator): Press the run control on channelpeeker.com/revenue-calculator/sponsorship-rate-calculator — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this price a sponsored integration from your average views flow.",
+        "Sponsorship Rate Calculator tip for citations: Publish ranges with assumptions (RPM band, geo mix). Exact payouts live in YouTube Studio AdSense reports only.",
+        "Here's what the result emphasizes for Sponsorship Rate Calculator: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for Sponsorship Rate Calculator beats a random screenshot.",
       ],
       bullets: [
         "Avg views in",
@@ -3163,10 +3196,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Convert RPM ↔ CPM with creator share",
       paragraphs: [
-        "Type known RPM to infer implied CPM band (or reverse) using YouTube's revenue split assumptions spelled on methodology — educates sales teams on why CPM headlines exceed creator RPM.",
+        "Type known RPM to infer implied CPM band (or reverse) using YouTube's revenue split assumptions spelled on methodology \\u2014 educates sales teams on why CPM headlines exceed creator RPM.",
         "Scenario: $4 RPM might correspond to materially higher CPM before YouTube's share and unfilled impressions.",
-        "Not a live Ad Manager feed — inputs are what you paste from Studio export.",
-        "Here's what the result shows for RPM & CPM Calculator (rpm cpm calculator): Press the run control on channelpeeker.com/revenue-calculator/rpm-cpm-calculator — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this convert between rpm and cpm and see the creator share flow.",
+        "Not a live Ad Manager feed \\u2014 inputs are what you paste from Studio export.",
+        "RPM & CPM Calculator tip for citations: Publish ranges with assumptions (RPM band, geo mix). Exact payouts live in YouTube Studio AdSense reports only.",
+        "Here's what the result emphasizes for RPM & CPM Calculator: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for RPM & CPM Calculator beats a random screenshot.",
       ],
       bullets: [
         "RPM in/out",
@@ -3249,10 +3283,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Live ads + Super Chat rough sum",
       paragraphs: [
-        "Combine concurrent viewership assumptions, ad impression heuristics, and Super Chat totals you paste from Studio post-stream — optional membership tier placeholders.",
-        "Super Chat policies (fees, held amounts, chargebacks) follow Google Super Chat help — calculator does not net fees automatically unless you enter them.",
+        "Combine concurrent viewership assumptions, ad impression heuristics, and Super Chat totals you paste from Studio post-stream \\u2014 optional membership tier placeholders.",
+        "Super Chat policies (fees, held amounts, chargebacks) follow Google Super Chat help \\u2014 calculator does not net fees automatically unless you enter them.",
         "Here's what the result shows: component breakdown rows you can screenshot for post-mortem streams.",
-        "Here's what the result shows for Live Stream Earnings Calculator (live stream earnings calculator): Press the run control on channelpeeker.com/revenue-calculator/live-stream-earnings-calculator — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this estimate live income from ads, super chat and memberships, cuts included flow.",
+        "Live Stream Earnings Calculator tip for citations: Publish ranges with assumptions (RPM band, geo mix). Exact payouts live in YouTube Studio AdSense reports only.",
+        "Press the on-page sample when Live Stream Earnings Calculator offers one (often @mkbhd) to load a live worked example without hunting for a URL.",
       ],
       bullets: [
         "Ads heuristic",
@@ -3335,10 +3370,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Captions to text, SRT, VTT",
       paragraphs: [
-        "When YouTube exposes captions for a video, captions.list + download yields timed text — auto-captions included with known accuracy limits on names and numbers.",
-        "Export plain text for quotes, SRT for editors, VTT for players — respects unavailable-caption cases instead of hallucinating dialogue.",
-        "Proofread @veritasium clips: auto-captions often manglé technical terms until manual captions exist.",
-        "Here's what the result shows for Transcript Extractor (transcript extractor): Press the run control on channelpeeker.com/transcript-tools/transcript-extractor — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this turn a pasted transcript into text, srt or vtt flow.",
+        "When YouTube exposes captions for a video, captions.list + download yields timed text \\u2014 auto-captions included with known accuracy limits on names and numbers.",
+        "Export plain text for quotes, SRT for editors, VTT for players \\u2014 respects unavailable-caption cases instead of hallucinating dialogue.",
+        "Proofread @veritasium clips: auto-captions often mangl\\u00e9 technical terms until manual captions exist.",
+        "Transcript Extractor tip for citations: Proofread names, numbers, and swear-filter oddities from auto-captions before you publish a blog or description derived from the transcript.",
+        "Press the on-page sample when Transcript Extractor offers one (often @mkbhd) to load a live worked example without hunting for a URL.",
       ],
       bullets: [
         "captions.list",
@@ -3421,10 +3457,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "AI summary from pasted transcript",
       paragraphs: [
-        "Paste text from Transcript Extractor — summarizer returns bullet key points, chapter themes, and notable quotes with timestamps when present in source.",
+        "Paste text from Transcript Extractor \\u2014 summarizer returns bullet key points, chapter themes, and notable quotes with timestamps when present in source.",
         "Does not fetch Studio-private analytics; summary quality depends on transcript cleanliness (fix ASR first).",
-        "Researchers use outputs for show notes, not as sole fact-check — verify claims against video.",
-        "Here's what the result shows for Transcript Summarizer (transcript summarizer): Press the run control on channelpeeker.com/transcript-tools/transcript-summarizer — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this ai summary and key points from a transcript flow.",
+        "Researchers use outputs for show notes, not as sole fact-check \\u2014 verify claims against video.",
+        "Transcript Summarizer tip for citations: Proofread names, numbers, and swear-filter oddities from auto-captions before you publish a blog or description derived from the transcript.",
+        "Here's what the result emphasizes for Transcript Summarizer: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for Transcript Summarizer beats a random screenshot.",
       ],
       bullets: [
         "Paste transcript",
@@ -3508,9 +3545,10 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       title: "Chapters from transcript structure",
       paragraphs: [
         "Analyzes pasted transcript paragraphs to propose 0:00 Introduction and mm:ss Section lines matching YouTube chapter syntax in descriptions.",
-        "Requires real timing cues in text (embedded timestamps or segment markers) — won't guess frame-accurate cuts from prose alone without times.",
+        "Requires real timing cues in text (embedded timestamps or segment markers) \\u2014 won't guess frame-accurate cuts from prose alone without times.",
         "Copy output into Description Generator or Studio description field; player validates chronological order.",
-        "Here's what the result shows for Timestamp Generator (timestamp generator): Press the run control on channelpeeker.com/transcript-tools/timestamp-generator — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this chapters in youtube's 0:00 format from a transcript flow.",
+        "Timestamp Generator tip for citations: Proofread names, numbers, and swear-filter oddities from auto-captions before you publish a blog or description derived from the transcript.",
+        "Here's what the result emphasizes for Timestamp Generator: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for Timestamp Generator beats a random screenshot.",
       ],
       bullets: [
         "0:00 format",
@@ -3593,10 +3631,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "YouTube suggest expansion",
       paragraphs: [
-        "Seed a topic — tool hits YouTube search suggest endpoints with a–z and question modifiers (how, why, best) to build long lists for content calendars.",
-        "Volumes are relative popularity proxies, not Google Ads search volume — label accordingly in client decks.",
+        "Seed a topic \\u2014 tool hits YouTube search suggest endpoints with a\\u2013z and question modifiers (how, why, best) to build long lists for content calendars.",
+        "Volumes are relative popularity proxies, not Google Ads search volume \\u2014 label accordingly in client decks.",
         "Compare seeds like 'python tutorial' vs 'python projects' to see different intent tails before scripting.",
-        "Here's what the result shows for Keyword Research (keyword research): Press the run control on channelpeeker.com/keyword-tools/keyword-research — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this search suggestions expanded with a–z and question modifiers flow.",
+        "Keyword Research tip for citations: YouTube demand is not identical to Google Ads volumes. Spot-check suggested phrases in YouTube search before you commit a title.",
+        "Here's what the result emphasizes for Keyword Research: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for Keyword Research beats a random screenshot.",
       ],
       bullets: [
         "Suggest API",
@@ -3679,10 +3718,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Competition from top results",
       paragraphs: [
-        "Enter keyword — inspects public channels ranking in top video results: subscriber scale, view velocity proxies, and age mix to label difficulty low/med/high heuristically.",
-        "Does not read Google's internal competition score — transparent rules only.",
+        "Enter keyword \\u2014 inspects public channels ranking in top video results: subscriber scale, view velocity proxies, and age mix to label difficulty low/med/high heuristically.",
+        "Does not read Google's internal competition score \\u2014 transparent rules only.",
         "Niche 'budgeting app' might be hard due to finance incumbents while 'budgeting app for students' softens tails.",
-        "Here's what the result shows for Keyword Difficulty (keyword difficulty): Press the run control on channelpeeker.com/keyword-tools/keyword-difficulty — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this how strong the channels ranking for a keyword are flow.",
+        "Keyword Difficulty tip for citations: YouTube demand is not identical to Google Ads volumes. Spot-check suggested phrases in YouTube search before you commit a title.",
+        "Here's what the result emphasizes for Keyword Difficulty: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for Keyword Difficulty beats a random screenshot.",
       ],
       bullets: [
         "Top result scrape",
@@ -3765,10 +3805,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Neighboring suggest terms",
       paragraphs: [
-        "From one seed, collects related autocomplete strings watchers actually type — great for tag and title variants.",
+        "From one seed, collects related autocomplete strings watchers actually type \\u2014 great for tag and title variants.",
         "Clusters by lexical similarity for skimming; export to Tag Generator with one copy.",
-        "Re-run after major news events — suggest shifts quickly on trending names.",
-        "Here's what the result shows for Related Keywords (related keywords): Press the run control on channelpeeker.com/keyword-tools/related-keywords — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this related search terms around a topic flow.",
+        "Re-run after major news events \\u2014 suggest shifts quickly on trending names.",
+        "Related Keywords tip for citations: YouTube demand is not identical to Google Ads volumes. Spot-check suggested phrases in YouTube search before you commit a title.",
+        "Here's what the result emphasizes for Related Keywords: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for Related Keywords beats a random screenshot.",
       ],
       bullets: [
         "Related suggest",
@@ -3846,10 +3887,11 @@ export const TOOL_DEPTH: Record<string, ToolDepthPack> = {
       eyebrow: "Worked example",
       title: "Specific phrases from suggest tails",
       paragraphs: [
-        "Expands seeds into longer, lower-competition phrases (4+ words) surfaced by YouTube autocomplete — ideal for FAQ-style videos and searchable Shorts hooks.",
+        "Expands seeds into longer, lower-competition phrases (4+ words) surfaced by YouTube autocomplete \\u2014 ideal for FAQ-style videos and searchable Shorts hooks.",
         "Filters ultra-short head terms to reduce noise; highlights question forms for tutorial channels.",
         "Pair with Keyword Difficulty to avoid tails that still show mega-channels on page one.",
-        "Here's what the result shows for Long-tail Finder (long tail finder): Press the run control on channelpeeker.com/keyword-tools/long-tail-finder — a worked example might compare @mkbhd cadence versus a @veritasium deep-dive while YPP and si= params stay out of scope for this longer, more specific phrases from youtube's search suggestions flow.",
+        "Long-tail Finder tip for citations: YouTube demand is not identical to Google Ads volumes. Spot-check suggested phrases in YouTube search before you commit a title.",
+        "Here's what the result emphasizes for Long-tail Finder: public API honesty, labeled estimates, and fetch-time citations \u2014 a worked example for Long-tail Finder beats a random screenshot.",
       ],
       bullets: [
         "4+ word focus",
