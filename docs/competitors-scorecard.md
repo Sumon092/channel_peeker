@@ -56,6 +56,7 @@ Method: page-1 SERP via WebSearch/ddgs (no browser). Thin seeds refilled 2026-12
 
 - Exclude Google/YouTube official help from leader counts.
 - `channelpeeker_in_sample` reflects sample presence only (live Hostinger may differ until deploy).
+- Deploy + after-deploy calendar (dates from **2026-12-13**): see [GEO-DEPLOY-GUIDE.md](GEO-DEPLOY-GUIDE.md).
 
 ## Query-fit upgrades (2026-12-13)
 

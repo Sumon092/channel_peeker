@@ -110,7 +110,15 @@ The very first `./deploy.sh` replaces the old fork-mode `npm start` process with
 
 The old `.next` and `node_modules` in the checkout are unused after the first run and can be deleted.
 
-## 5. Post-deploy smoke checks
+## 5. GEO release runbook (2026-12-13)
+
+For the AI-citations / depth / query-fit ship (branch `geo-ai-citations`), use the dated checklist:
+
+→ **[docs/GEO-DEPLOY-GUIDE.md](docs/GEO-DEPLOY-GUIDE.md)** — pre-deploy gates, Hostinger `./deploy.sh` steps, IndexNow, Search Console, and **after-deploy calendar** (2026-12-13 → 2026-01-13).
+
+This section's smoke checks still apply to every release; the GEO guide adds SERP re-sample dates on top.
+
+## 5b. Post-deploy smoke checks
 
 ```bash
 BASE=https://channelpeeker.com

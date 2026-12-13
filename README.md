@@ -29,8 +29,9 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deploy (production)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Production is **Hostinger + pm2**, not Vercel. Use:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [DEPLOYMENT.md](DEPLOYMENT.md) — env, `./deploy.sh`, smoke checks
+- [docs/GEO-DEPLOY-GUIDE.md](docs/GEO-DEPLOY-GUIDE.md) — GEO release deploy + **after-deploy calendar (dated from 2026-12-13)**
