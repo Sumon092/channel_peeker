@@ -5,9 +5,11 @@ import type { Locale, ToolPageLabels } from "@/lib/i18n";
 import { hubName, toolName } from "@/lib/catalog";
 import { TOOL_QUICK_ANSWERS } from "@/lib/quick-answers";
 import { absoluteUrl, site } from "@/lib/site";
+import { getToolDepth } from "@/lib/tool-depth";
 import { getHub, getTool, type Tool } from "@/lib/tools";
 import { chromeFor, WIDGET_STRINGS } from "@/locales/widgets";
 import { Breadcrumbs, type Crumb } from "./breadcrumbs";
+import { DepthPackSections } from "./depth-sections";
 import { I18nProvider } from "./i18n-provider";
 import { JsonLd } from "./json-ld";
 import { SectionHeading } from "./section-heading";
@@ -138,6 +140,21 @@ export function ToolPage({ tool, heading, highlight, intro, children, howTo, how
     quickAnswer ??
     (registryQa ? { question: registryQa.question, answer: <p>{registryQa.answer}</p> } : undefined);
 
+  // English-only depth packs (GEO). Localized pages keep explicit props only.
+  const depthPack = !i18n ? getToolDepth(tool.path) : undefined;
+  const faqSeen = new Set(faq.map((f) => f.q.trim().toLowerCase()));
+  const mergedFaq: Faq[] = [
+    ...faq,
+    ...((depthPack?.faqs ?? [])
+      .filter((f) => {
+        const key = f.q.trim().toLowerCase();
+        if (faqSeen.has(key)) return false;
+        faqSeen.add(key);
+        return true;
+      })
+      .map((f) => ({ q: f.q, a: f.a, link: f.link }))),
+  ];
+
   return (
     <div>
       <section className="hero-surface border-b border-border">
@@ -223,10 +240,27 @@ export function ToolPage({ tool, heading, highlight, intro, children, howTo, how
         </section>
       ))}
 
+      {depthPack ? <DepthPackSections pack={depthPack} /> : null}
+
+      {depthPack && depthPack.docs.length > 0 ? (
+        <section className="mx-auto max-w-3xl scroll-mt-20 px-4 pb-12 sm:px-6">
+          <SectionHeading eyebrow="Sources" title="Official docs" />
+          <ul className="prose-cp mt-6 list-disc pl-5">
+            {depthPack.docs.map((d) => (
+              <li key={d.href}>
+                <a href={d.href} target="_blank" rel="noopener noreferrer" className="font-medium text-accent-strong underline">
+                  {d.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       <section className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
         <SectionHeading eyebrow={L?.faqEyebrow ?? "FAQ"} title={L?.faqHeading ?? "Frequently asked questions"} align="center" />
         <div className="mt-10 divide-y divide-border rounded-2xl border border-border bg-surface">
-          {faq.map((item) => (
+          {mergedFaq.map((item) => (
             <details key={item.q} className="group">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 font-medium [&::-webkit-details-marker]:hidden">
                 {item.q}
@@ -289,7 +323,7 @@ export function ToolPage({ tool, heading, highlight, intro, children, howTo, how
           {
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: faq.map((f) => ({
+            mainEntity: mergedFaq.map((f) => ({
               "@type": "Question",
               name: f.q,
               acceptedAnswer: { "@type": "Answer", text: f.a },
