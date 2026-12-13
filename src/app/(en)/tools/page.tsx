@@ -1,6 +1,10 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
+import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
+import { SectionHeading } from "@/components/section-heading";
+import { FaqAnswer } from "@/components/tool-page";
+import { GENERAL_FAQ_ANCHOR, GENERAL_FAQS } from "@/lib/general-faq";
 import { ToolGrid } from "@/components/tool-card";
 import { pageMetadata } from "@/lib/seo";
 import { hubs, toolsInHub } from "@/lib/tools";
@@ -45,6 +49,33 @@ export default function ToolsPage() {
           </section>
         ))}
       </div>
+      <section id={GENERAL_FAQ_ANCHOR} className="mx-auto max-w-3xl scroll-mt-24 px-4 pb-20 sm:px-6">
+        <SectionHeading eyebrow="FAQ" title="Questions about every tool" align="center" />
+        <div className="mt-10 divide-y divide-border rounded-2xl border border-border bg-surface">
+          {GENERAL_FAQS.map((item) => (
+            <details key={item.q} className="group">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 font-medium [&::-webkit-details-marker]:hidden">
+                {item.q}
+                <ChevronDown className="h-5 w-5 shrink-0 text-muted transition group-open:rotate-180" aria-hidden="true" />
+              </summary>
+              <p className="-mt-1 px-6 pb-5 leading-relaxed text-muted">
+                <FaqAnswer {...item} />
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: GENERAL_FAQS.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }}
+      />
     </>
   );
 }

@@ -5,6 +5,7 @@ import type { Locale, ToolPageLabels } from "@/lib/i18n";
 import { hubName, toolName } from "@/lib/catalog";
 import { TOOL_QUICK_ANSWERS } from "@/lib/quick-answers";
 import { absoluteUrl, site } from "@/lib/site";
+import { GENERAL_FAQ_ANCHOR } from "@/lib/general-faq";
 import { getToolDepth } from "@/lib/tool-depth";
 import { getToolQueryFit } from "@/lib/tool-query-fit";
 import { getHub, getTool, type Tool } from "@/lib/tools";
@@ -32,7 +33,7 @@ export interface Faq {
   link?: { text: string; href: string };
 }
 
-function FaqAnswer({ a, link }: Faq) {
+export function FaqAnswer({ a, link }: Faq) {
   const i = link ? a.indexOf(link.text) : -1;
   if (!link || i < 0) return <>{a}</>;
   return (
@@ -276,6 +277,15 @@ export function ToolPage({ tool, heading, highlight, intro, children, howTo, how
             </details>
           ))}
         </div>
+        {!i18n && (
+          <p className="mt-6 text-center text-sm text-muted">
+            Questions about every tool, such as cost, sign-in, privacy, usage limits and accuracy, are answered in the{" "}
+            <Link href={`/tools#${GENERAL_FAQ_ANCHOR}`} className="font-medium text-accent-strong underline">
+              general FAQ
+            </Link>
+            .
+          </p>
+        )}
         <p className="mt-8 text-center text-xs text-muted">
           {L ? L.lastUpdated(updated) : `Last updated ${updated} · Reviewed by the channelpeeker team`} ·{" "}
           <Link href="/methodology" className="underline">
