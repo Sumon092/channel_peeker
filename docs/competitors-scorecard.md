@@ -1,56 +1,58 @@
-# Competitors scorecard (all live tools)
+# Competitors scorecard (Google page-1)
 
-As of **2026-12-13**. Source: `docs/competitors-scorecard.json` + `/tmp/cp-serp-page1-all.json`.
+Generated: 2026-12-13T11:15:33.792601+00:00
+Tools: 45 | avg leaders: 4.93 | channelpeeker in sample: 4
+Method: page-1 SERP via WebSearch/ddgs (no browser). Thin seeds refilled 2026-12-13.
 
-| Tool | Seed | N leaders | Top 3 | CP in sample? |
-|---|---|---:|---|---|
-| `/channel-analyzer` | youtube channel analyzer | 5 | youtool.io, socialblade.com, vidiq.com | no |
-| `/channel-comparison` | youtube channel comparison | 5 | socialblade.com, socialcounts.org, sanishtech.com | no |
-| `/channel-id-finder` | youtube channel id finder | 5 | webtoolscenter.com, wpythub.com, videonest.co | no |
-| `/comment-finder` | youtube comment finder | 5 | ytcomment.kmcat.uk, hadzy.com, nicheprowler.com | no |
-| `/comment-picker` | youtube comment picker giveaway | 5 | vidiq.com, miniwebtool.com, commentshark.com | no |
-| `/monetization-checker` | youtube monetization checker | 5 | ytlarge.com, mediacube.io, tubepilot.ai | no |
-| `/outlier-finder` | youtube outlier finder | 5 | imaiger.com, outlierfinder.com, vidiq.com | no |
-| `/region-restriction-checker` | youtube region restriction checker | 5 | tools.watannetwork.com, polsy.org.uk, watannetwork.com | no |
-| `/video-analyzer` | youtube video analyzer | 5 | nolyn.ai, vidcola.com, youtubetoolhub.com | no |
-| `/video-upload-date-checker` | youtube video upload date checker | 3 | passivearray.com, uploaddate.com, livecounts.nl | no |
-| `/watch-time-calculator` | youtube watch time calculator | 5 | calculator.academy, youtubetoolkit.com, uptube.io | no |
-| `/embed-code-generator` | youtube embed code generator | 5 | freewebtools.com, embed.tube, iframely.com | no |
-| `/playlist-id-finder` | youtube playlist id finder | 5 | youtube-playlist-tools.vercel.app, cutlark.com, sociablekit.com | no |
-| `/shorts-link-converter` | youtube shorts link converter | 5 | toolszone.net, openshorts.app, reclip.io | no |
-| `/timestamp-link-generator` | youtube timestamp link generator | 5 | collabpals.com, snaplytics.io, marqly.com | no |
-| `/url-cleaner` | youtube url cleaner remove tracking | 5 | sanishtech.com, privacytool.app, manastudio.in | no |
-| `/video-id-extractor` | youtube video id extractor | 5 | tools.designzig.com, terrific.tools, commentpicker.com | no |
-| `/thumbnail-tools/banner-downloader` | youtube banner downloader | 0 | — | no |
-| `/thumbnail-tools/profile-picture-downloader` | youtube profile picture downloader | 5 | youtool.io, timeskip.io, webdeskart.com | no |
-| `/thumbnail-tools/thumbnail-a-b-preview` | youtube thumbnail a/b preview | 0 | — | no |
-| `/thumbnail-tools/thumbnail-downloader` | youtube thumbnail downloader | 5 | toolsuseful.com, youtube-thumbnail-grabber.com, vidiq.com | no |
-| `/thumbnail-tools/thumbnail-size-checker` | youtube thumbnail size checker | 5 | thumbnaillabs.com, thumbnailpeak.com, youtool.io | no |
-| `/thumbnail-tools/thumbnail-tester` | youtube thumbnail tester | 0 | — | no |
-| `/seo-tools/channel-tag-extractor` | youtube channel tag extractor | 5 | tunepocket.com, geekflare.com, miniwebtool.com | no |
-| `/seo-tools/description-generator` | youtube description generator | 5 | veed.io, ahrefs.com, vidiq.com | no |
-| `/seo-tools/hashtag-generator` | youtube hashtag generator | 5 | tuberanker.com, hashtagtools.io, rapidtags.io | no |
-| `/seo-tools/tag-extractor` | youtube tag extractor | 5 | geekflare.com, toolsoverflow.com, tubepilot.ai | no |
-| `/seo-tools/tag-generator` | youtube tag generator | 5 | rapidtags.io, vidiq.com, tunepocket.com | no |
-| `/seo-tools/title-checker` | youtube title checker | 5 | capitalizemytitle.com, vidiq.com, creatorhooks.com | no |
-| `/seo-tools/title-generator` | youtube title generator | 5 | vidiq.com, veed.io, thesocialcat.com | no |
-| `/seo-tools/video-seo-score` | youtube video seo score checker | 0 | — | no |
-| `/revenue-calculator` | youtube revenue calculator | 5 | socialblade.com, vidiq.com, mediacube.io | no |
-| `/revenue-calculator/channel-earnings-estimator` | youtube channel earnings estimator | 5 | socialblade.com, vidiq.com, creaticalc.com | no |
-| `/revenue-calculator/rpm-cpm-calculator` | youtube rpm cpm calculator | 5 | nicherpm.com, collabpals.com, ytcalculators.com | no |
-| `/revenue-calculator/shorts-revenue-calculator` | youtube shorts revenue calculator | 5 | ytmoneycalculator.com, zebracat.ai, collabpals.com | no |
-| `/revenue-calculator/sponsorship-rate-calculator` | youtube sponsorship rate calculator | 5 | sponsorradar.com, collabpals.com, ytcalculators.com | no |
-| `/transcript-tools/timestamp-generator` | youtube timestamp generator | 5 | collabpals.com, snaplytics.io, vidiq.com | no |
-| `/transcript-tools/transcript-extractor` | youtube transcript extractor | 5 | tubetranscript.com, youtubetotranscript.com, transcriptmagic.com | no |
-| `/transcript-tools/transcript-summarizer` | youtube transcript summarizer | 5 | notegpt.io, recall.it, transkripe.com | no |
-| `/keyword-tools/keyword-research` | youtube keyword research | 5 | ryrob.com, vidiq.com, keywordtooldominator.com | no |
-| `/keyword-tools/related-keywords` | youtube related keywords | 0 | — | no |
-| `/channel-age-checker` | youtube channel age checker | 5 | terrific.tools, channelpeeker.com, sanishtech.com | yes |
-| `/revenue-calculator/live-stream-earnings-calculator` | youtube live stream earnings calculator | 5 | livereacting.com, youtubetoolkit.com, tribecast.fm | yes |
-| `/keyword-tools/keyword-difficulty` | youtube keyword difficulty checker | 5 | yt-seo-architect.vercel.app, channelpeeker.com, ryrob.com | yes |
-| `/keyword-tools/long-tail-finder` | youtube long tail keyword finder | 5 | channelpeeker.com, keyword.io, youtubetoolset.com | yes |
+| Tool | Leaders | CP in sample | Top domains |
+|---|---:|:---:|---|
+| `/channel-analyzer` | 5 | no | youtool.io, socialblade.com, vidiq.com, postigniter.com, ytanalyzer.com |
+| `/video-analyzer` | 5 | no | nolyn.ai, vidcola.com, youtubetoolhub.com, younalyse.com, videotowords.ai |
+| `/channel-comparison` | 5 | no | socialblade.com, socialcounts.org, sanishtech.com, uptube.io, youtool.io |
+| `/channel-id-finder` | 5 | no | webtoolscenter.com, wpythub.com, videonest.co, nicheprowler.com, yt.tools |
+| `/monetization-checker` | 5 | no | ytlarge.com, mediacube.io, tubepilot.ai, youtubetoolkit.com, snaplytics.io |
+| `/outlier-finder` | 5 | no | imaiger.com, outlierfinder.com, vidiq.com, tubelab.net, tubemind.io |
+| `/channel-age-checker` | 5 | yes | terrific.tools, channelpeeker.com, sanishtech.com, monetizednow.com, tubetools.app |
+| `/video-upload-date-checker` | 3 | no | passivearray.com, uploaddate.com, livecounts.nl |
+| `/comment-finder` | 5 | no | ytcomment.kmcat.uk, hadzy.com, nicheprowler.com, github.com, auxmode.com |
+| `/comment-picker` | 5 | no | vidiq.com, miniwebtool.com, commentshark.com, beyondcomments.io, commentpicker.com |
+| `/watch-time-calculator` | 5 | no | calculator.academy, youtubetoolkit.com, uptube.io, collabpals.com, miniwebtool.com |
+| `/region-restriction-checker` | 5 | no | tools.watannetwork.com, polsy.org.uk, watannetwork.com, app.downsub.com, playlisttime.com |
+| `/timestamp-link-generator` | 5 | no | collabpals.com, snaplytics.io, marqly.com, markstudios.com, textarray.com |
+| `/video-id-extractor` | 5 | no | tools.designzig.com, terrific.tools, commentpicker.com, video.yt, github.com |
+| `/playlist-id-finder` | 5 | no | youtube-playlist-tools.vercel.app, cutlark.com, sociablekit.com, codeofaninja.com, tools.designzig.com |
+| `/url-cleaner` | 5 | no | sanishtech.com, privacytool.app, manastudio.in, linkcleaner.app, greasyfork.org |
+| `/shorts-link-converter` | 5 | no | toolszone.net, openshorts.app, reclip.io, opus.pro, publer.com |
+| `/embed-code-generator` | 5 | no | freewebtools.com, embed.tube, iframely.com, microlink.io, snaplytics.io |
+| `/thumbnail-tools/thumbnail-downloader` | 5 | no | toolsuseful.com, youtube-thumbnail-grabber.com, vidiq.com, thumbnaillabs.com, youtubethumbnaildownloader.com |
+| `/thumbnail-tools/thumbnail-tester` | 5 | no | youtubethumbnailtester.com, thumbs.ai, thumbblox.com, mockaps.com, elevate.uno |
+| `/thumbnail-tools/thumbnail-size-checker` | 5 | no | thumbnaillabs.com, thumbnailpeak.com, youtool.io, screenapp.io, thumbcrafted.com |
+| `/thumbnail-tools/thumbnail-a-b-preview` | 4 | no | youtubethumbnailtester.com, revid.ai, thumbs.ai, korpi.ai |
+| `/thumbnail-tools/profile-picture-downloader` | 5 | no | youtool.io, timeskip.io, webdeskart.com, imageyoutube.com, ytwise.com |
+| `/thumbnail-tools/banner-downloader` | 5 | no | banner.yt, yttools.co, piknova.com, youtubecreatorkit.com, scrapingrabbit.com |
+| `/seo-tools/tag-extractor` | 5 | no | geekflare.com, toolsoverflow.com, tubepilot.ai, vidiq.com, tunepocket.com |
+| `/seo-tools/channel-tag-extractor` | 5 | no | tunepocket.com, geekflare.com, miniwebtool.com, tubepilot.ai, tagyeti.com |
+| `/seo-tools/tag-generator` | 5 | no | rapidtags.io, vidiq.com, tunepocket.com, timeskip.io, rewind.ai |
+| `/seo-tools/title-generator` | 5 | no | vidiq.com, veed.io, thesocialcat.com, hootsuite.com, tuberanker.com |
+| `/seo-tools/title-checker` | 5 | no | capitalizemytitle.com, vidiq.com, creatorhooks.com, vidio.ai, pulsenaut.com |
+| `/seo-tools/description-generator` | 5 | no | veed.io, ahrefs.com, vidiq.com, reel.money, hootsuite.com |
+| `/seo-tools/hashtag-generator` | 5 | no | tuberanker.com, hashtagtools.io, rapidtags.io, vidiq.com, oneupapp.io |
+| `/seo-tools/video-seo-score` | 5 | no | youseo.app, auto-ranked.com, tubemind.io, vidsiq.com, vidiq.com |
+| `/revenue-calculator` | 5 | no | socialblade.com, vidiq.com, mediacube.io, creaticalc.com, tubepilot.ai |
+| `/revenue-calculator/shorts-revenue-calculator` | 5 | no | ytmoneycalculator.com, zebracat.ai, collabpals.com, view2.be, miniwebtool.com |
+| `/revenue-calculator/channel-earnings-estimator` | 5 | no | socialblade.com, vidiq.com, creaticalc.com, ytestimator.com, mediacube.io |
+| `/revenue-calculator/sponsorship-rate-calculator` | 5 | no | sponsorradar.com, collabpals.com, ytcalculators.com, sponsorship.so, streamercalculator.com |
+| `/revenue-calculator/rpm-cpm-calculator` | 5 | no | nicherpm.com, collabpals.com, ytcalculators.com, ytmoneycalculator.com, creaticalc.com |
+| `/revenue-calculator/live-stream-earnings-calculator` | 5 | yes | livereacting.com, youtubetoolkit.com, tribecast.fm, turbocalculators.com, channelpeeker.com |
+| `/transcript-tools/transcript-extractor` | 5 | no | tubetranscript.com, youtubetotranscript.com, transcriptmagic.com, youtube-transcript.io, transcript.im |
+| `/transcript-tools/transcript-summarizer` | 5 | no | notegpt.io, recall.it, transkripe.com, youtubetranscript.ai, tubetranscript.com |
+| `/transcript-tools/timestamp-generator` | 5 | no | collabpals.com, snaplytics.io, vidiq.com, ende.app, exemplary.ai |
+| `/keyword-tools/keyword-research` | 5 | no | ryrob.com, vidiq.com, keywordtooldominator.com, collabpals.com, keywordtool.io |
+| `/keyword-tools/keyword-difficulty` | 5 | yes | yt-seo-architect.vercel.app, channelpeeker.com, ryrob.com, vidcola.com, tagyeti.com |
+| `/keyword-tools/related-keywords` | 5 | no | vidiq.com, tubebuddy.com, keywordtool.io, yt.tools, minatube.com |
+| `/keyword-tools/long-tail-finder` | 5 | yes | channelpeeker.com, keyword.io, youtubetoolset.com, ytimestamp.com, apify.com |
 
 ## Notes
-- Priority in JSON: tools **not** in Google sample first, then grouped by hub.
-- Status: `upgrade` when channelpeeker absent from sample; `defend` when present.
-- Content gaps placeholder: review page-1 leaders for depth-pack work.
+
+- Exclude Google/YouTube official help from leader counts.
+- `channelpeeker_in_sample` reflects sample presence only (live Hostinger may differ until deploy).

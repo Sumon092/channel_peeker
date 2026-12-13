@@ -1,742 +1,1479 @@
 {
-  "as_of": "2026-12-13",
-  "method": "Google-biased page-1 SERP samples (cursor WebSearch policy; no browser). Re-run quarterly.",
-  "pass_rule": "Match or beat content bar of #1-3 free tools on seed query; stay honest on Studio-private fields.",
+  "generated_at": "2026-12-13T11:15:33.792601+00:00",
+  "source": "/tmp/cp-serp-page1-all.json",
   "tool_count": 45,
-  "cp_in_sample_count": 4,
-  "rows": [
+  "avg_leaders": 4.93,
+  "cp_in_sample_true": 4,
+  "tools": [
     {
-      "priority": 1,
       "path": "/channel-analyzer",
-      "name": "Channel Analyzer",
-      "hub": "analytics",
       "seed": "youtube channel analyzer",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
       "leaders": [
-        "youtool.io",
-        "socialblade.com",
-        "vidiq.com",
-        "postigniter.com",
-        "ytanalyzer.com"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
+        {
+          "domain": "youtool.io",
+          "url": "https://www.youtool.io/tools/channel-analyzer",
+          "title": "YouTube Channel Analyzer - Free Channel Analysis - youtool.io"
+        },
+        {
+          "domain": "socialblade.com",
+          "url": "https://socialblade.com/youtube",
+          "title": "YouTube, Instagram, Twitch, TikTok, and more Statistics ..."
+        },
+        {
+          "domain": "vidiq.com",
+          "url": "https://vidiq.com/youtube-stats/",
+          "title": "YouTube Stats & Earnings Checker - Channel Analytics | vidIQ"
+        },
+        {
+          "domain": "postigniter.com",
+          "url": "https://postigniter.com/tools/youtube/channel-analyzer",
+          "title": "Free YouTube Channel Analyzer - Get Detailed Channel Stats"
+        },
+        {
+          "domain": "ytanalyzer.com",
+          "url": "https://ytanalyzer.com/",
+          "title": "YouTube Channel Analyzer"
+        }
+      ]
     },
     {
-      "priority": 2,
-      "path": "/channel-comparison",
-      "name": "Channel Comparison",
-      "hub": "analytics",
-      "seed": "youtube channel comparison",
-      "leaders": [
-        "socialblade.com",
-        "socialcounts.org",
-        "sanishtech.com",
-        "uptube.io",
-        "youtool.io"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 3,
-      "path": "/channel-id-finder",
-      "name": "Channel ID Finder",
-      "hub": "analytics",
-      "seed": "youtube channel id finder",
-      "leaders": [
-        "webtoolscenter.com",
-        "wpythub.com",
-        "videonest.co",
-        "nicheprowler.com",
-        "yt.tools"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 4,
-      "path": "/comment-finder",
-      "name": "Comment Finder",
-      "hub": "analytics",
-      "seed": "youtube comment finder",
-      "leaders": [
-        "ytcomment.kmcat.uk",
-        "hadzy.com",
-        "nicheprowler.com",
-        "github.com",
-        "auxmode.com"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 5,
-      "path": "/comment-picker",
-      "name": "Comment Picker",
-      "hub": "analytics",
-      "seed": "youtube comment picker giveaway",
-      "leaders": [
-        "vidiq.com",
-        "miniwebtool.com",
-        "commentshark.com",
-        "beyondcomments.io",
-        "commentpicker.com"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 6,
-      "path": "/monetization-checker",
-      "name": "Monetization Checker",
-      "hub": "analytics",
-      "seed": "youtube monetization checker",
-      "leaders": [
-        "ytlarge.com",
-        "mediacube.io",
-        "tubepilot.ai",
-        "youtubetoolkit.com",
-        "snaplytics.io"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 7,
-      "path": "/outlier-finder",
-      "name": "Outlier Finder",
-      "hub": "analytics",
-      "seed": "youtube outlier finder",
-      "leaders": [
-        "imaiger.com",
-        "outlierfinder.com",
-        "vidiq.com",
-        "tubelab.net",
-        "tubemind.io"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 8,
-      "path": "/region-restriction-checker",
-      "name": "Region Restriction Checker",
-      "hub": "analytics",
-      "seed": "youtube region restriction checker",
-      "leaders": [
-        "tools.watannetwork.com",
-        "polsy.org.uk",
-        "watannetwork.com",
-        "app.downsub.com",
-        "playlisttime.com"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 9,
       "path": "/video-analyzer",
-      "name": "Video Analyzer",
-      "hub": "analytics",
       "seed": "youtube video analyzer",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
       "leaders": [
-        "nolyn.ai",
-        "vidcola.com",
-        "youtubetoolhub.com",
-        "younalyse.com",
-        "videotowords.ai"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
+        {
+          "domain": "nolyn.ai",
+          "url": "https://nolyn.ai/",
+          "title": "Video Analyzer"
+        },
+        {
+          "domain": "vidcola.com",
+          "url": "https://vidcola.com/",
+          "title": "Video Analyzer"
+        },
+        {
+          "domain": "youtubetoolhub.com",
+          "url": "https://youtubetoolhub.com/",
+          "title": "Video Analyzer"
+        },
+        {
+          "domain": "younalyse.com",
+          "url": "https://younalyse.com/",
+          "title": "Video Analyzer"
+        },
+        {
+          "domain": "videotowords.ai",
+          "url": "https://videotowords.ai/",
+          "title": "Video Analyzer"
+        }
+      ]
     },
     {
-      "priority": 10,
-      "path": "/video-upload-date-checker",
-      "name": "Video Upload Date Checker",
-      "hub": "analytics",
-      "seed": "youtube video upload date checker",
+      "path": "/channel-comparison",
+      "seed": "youtube channel comparison",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
       "leaders": [
-        "passivearray.com",
-        "uploaddate.com",
-        "livecounts.nl"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
+        {
+          "domain": "socialblade.com",
+          "url": "https://socialblade.com/youtube/compare",
+          "title": "Compare YouTube Statistics - Social Blade"
+        },
+        {
+          "domain": "socialcounts.org",
+          "url": "https://socialcounts.org/compare",
+          "title": "Compare YouTube Channels & Videos | SocialCounts.org"
+        },
+        {
+          "domain": "sanishtech.com",
+          "url": "https://sanishtech.com/tools/youtube-channel-comparison/",
+          "title": "Compare YouTube Channels Side by Side: Free Comparison Tool"
+        },
+        {
+          "domain": "uptube.io",
+          "url": "https://www.uptube.io/tools/youtube-channel-comparison-tool",
+          "title": "YouTube Channel Comparison Tool - Compare Any 2 Channels - UpTube"
+        },
+        {
+          "domain": "youtool.io",
+          "url": "https://www.youtool.io/tools/channel-comparer",
+          "title": "YouTube Channel Compare Tool - Side-by-Side Stats"
+        }
+      ]
     },
     {
-      "priority": 11,
-      "path": "/watch-time-calculator",
-      "name": "Watch Time Calculator",
-      "hub": "analytics",
-      "seed": "youtube watch time calculator",
+      "path": "/channel-id-finder",
+      "seed": "youtube channel id finder",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
       "leaders": [
-        "calculator.academy",
-        "youtubetoolkit.com",
-        "uptube.io",
-        "collabpals.com",
-        "miniwebtool.com"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
+        {
+          "domain": "webtoolscenter.com",
+          "url": "https://www.webtoolscenter.com/tools/youtube/youtube-channel-id-finder",
+          "title": "YouTube Channel ID Finder | Find Any Channel ID Instantly ..."
+        },
+        {
+          "domain": "wpythub.com",
+          "url": "https://wpythub.com/how-to-find-youtube-channel-id/",
+          "title": "Find Any YouTube Channel ID: Free Finder Tool (2026)"
+        },
+        {
+          "domain": "videonest.co",
+          "url": "https://videonest.co/YouTubeID",
+          "title": "YouTube Channel ID Finder \u2014 VideoNest"
+        },
+        {
+          "domain": "nicheprowler.com",
+          "url": "https://www.nicheprowler.com/tools/youtube/youtube-channel-id-finder",
+          "title": "YouTube Channel ID Finder - NicheProwler"
+        },
+        {
+          "domain": "yt.tools",
+          "url": "https://yt.tools/",
+          "title": "Channel ID Finder"
+        }
+      ]
     },
     {
-      "priority": 12,
-      "path": "/embed-code-generator",
-      "name": "Embed Code Generator",
-      "hub": "link-tools",
-      "seed": "youtube embed code generator",
+      "path": "/monetization-checker",
+      "seed": "youtube monetization checker",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
       "leaders": [
-        "freewebtools.com",
-        "embed.tube",
-        "iframely.com",
-        "microlink.io",
-        "snaplytics.io"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
+        {
+          "domain": "ytlarge.com",
+          "url": "https://ytlarge.com/monetization-checker",
+          "title": "YouTube Channel Monetization Checker | YTLarge"
+        },
+        {
+          "domain": "mediacube.io",
+          "url": "https://mediacube.io/en/app/youtube-monetization-checker",
+          "title": "YouTube Monetization Checker: See If Any Channel Earns Money ..."
+        },
+        {
+          "domain": "tubepilot.ai",
+          "url": "https://tubepilot.ai/tools/youtube-monetization-checker/",
+          "title": "YouTube Monetization Checker - TubePilot"
+        },
+        {
+          "domain": "youtubetoolkit.com",
+          "url": "https://youtubetoolkit.com/monetization-checker",
+          "title": "YouTube Monetization Checker | YouTube Toolkit"
+        },
+        {
+          "domain": "snaplytics.io",
+          "url": "https://snaplytics.io/tools/youtube-monetization-checker/",
+          "title": "YouTube Monetization Checker - snaplytics.io"
+        }
+      ]
     },
     {
-      "priority": 13,
-      "path": "/playlist-id-finder",
-      "name": "Playlist ID Finder",
-      "hub": "link-tools",
-      "seed": "youtube playlist id finder",
+      "path": "/outlier-finder",
+      "seed": "youtube outlier finder",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
       "leaders": [
-        "youtube-playlist-tools.vercel.app",
-        "cutlark.com",
-        "sociablekit.com",
-        "codeofaninja.com",
-        "tools.designzig.com"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
+        {
+          "domain": "imaiger.com",
+          "url": "https://imaiger.com/tool/youtube-outlier-finder",
+          "title": "Youtube Outlier Finder - imaiger.com"
+        },
+        {
+          "domain": "outlierfinder.com",
+          "url": "https://outlierfinder.com/",
+          "title": "Outlier Finder - Find YouTube Outlier Videos"
+        },
+        {
+          "domain": "vidiq.com",
+          "url": "https://vidiq.com/features/outliers/",
+          "title": "Outliers: Find Viral YouTube Videos in Your Niche | vidIQ"
+        },
+        {
+          "domain": "tubelab.net",
+          "url": "https://tubelab.net/youtube-outliers-finder",
+          "title": "YouTube Outliers Finder - Viral Videos Library by TubeLab"
+        },
+        {
+          "domain": "tubemind.io",
+          "url": "https://tubemind.io/",
+          "title": "TubeMind: YouTube Outlier Finder and Niche Research Tool"
+        }
+      ]
     },
     {
-      "priority": 14,
-      "path": "/shorts-link-converter",
-      "name": "Shorts Link Converter",
-      "hub": "link-tools",
-      "seed": "youtube shorts link converter",
-      "leaders": [
-        "toolszone.net",
-        "openshorts.app",
-        "reclip.io",
-        "opus.pro",
-        "publer.com"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 15,
-      "path": "/timestamp-link-generator",
-      "name": "Timestamp Link Generator",
-      "hub": "link-tools",
-      "seed": "youtube timestamp link generator",
-      "leaders": [
-        "collabpals.com",
-        "snaplytics.io",
-        "marqly.com",
-        "markstudios.com",
-        "textarray.com"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 16,
-      "path": "/url-cleaner",
-      "name": "YouTube URL Cleaner",
-      "hub": "link-tools",
-      "seed": "youtube url cleaner remove tracking",
-      "leaders": [
-        "sanishtech.com",
-        "privacytool.app",
-        "manastudio.in",
-        "linkcleaner.app",
-        "greasyfork.org"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 17,
-      "path": "/video-id-extractor",
-      "name": "Video ID Extractor",
-      "hub": "link-tools",
-      "seed": "youtube video id extractor",
-      "leaders": [
-        "tools.designzig.com",
-        "terrific.tools",
-        "commentpicker.com",
-        "video.yt",
-        "github.com"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 18,
-      "path": "/thumbnail-tools/banner-downloader",
-      "name": "Banner Downloader",
-      "hub": "thumbnail-tools",
-      "seed": "youtube banner downloader",
-      "leaders": [],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 19,
-      "path": "/thumbnail-tools/profile-picture-downloader",
-      "name": "Profile Picture Downloader",
-      "hub": "thumbnail-tools",
-      "seed": "youtube profile picture downloader",
-      "leaders": [
-        "youtool.io",
-        "timeskip.io",
-        "webdeskart.com",
-        "imageyoutube.com",
-        "ytwise.com"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 20,
-      "path": "/thumbnail-tools/thumbnail-a-b-preview",
-      "name": "Thumbnail A/B Preview",
-      "hub": "thumbnail-tools",
-      "seed": "youtube thumbnail a/b preview",
-      "leaders": [],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 21,
-      "path": "/thumbnail-tools/thumbnail-downloader",
-      "name": "Thumbnail Downloader",
-      "hub": "thumbnail-tools",
-      "seed": "youtube thumbnail downloader",
-      "leaders": [
-        "toolsuseful.com",
-        "youtube-thumbnail-grabber.com",
-        "vidiq.com",
-        "thumbnaillabs.com",
-        "youtubethumbnaildownloader.com"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 22,
-      "path": "/thumbnail-tools/thumbnail-size-checker",
-      "name": "Thumbnail Size Checker",
-      "hub": "thumbnail-tools",
-      "seed": "youtube thumbnail size checker",
-      "leaders": [
-        "thumbnaillabs.com",
-        "thumbnailpeak.com",
-        "youtool.io",
-        "screenapp.io",
-        "thumbcrafted.com"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 23,
-      "path": "/thumbnail-tools/thumbnail-tester",
-      "name": "Thumbnail Tester",
-      "hub": "thumbnail-tools",
-      "seed": "youtube thumbnail tester",
-      "leaders": [],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 24,
-      "path": "/seo-tools/channel-tag-extractor",
-      "name": "Channel Tag Extractor",
-      "hub": "seo-tools",
-      "seed": "youtube channel tag extractor",
-      "leaders": [
-        "tunepocket.com",
-        "geekflare.com",
-        "miniwebtool.com",
-        "tubepilot.ai",
-        "tagyeti.com"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 25,
-      "path": "/seo-tools/description-generator",
-      "name": "Description Generator",
-      "hub": "seo-tools",
-      "seed": "youtube description generator",
-      "leaders": [
-        "veed.io",
-        "ahrefs.com",
-        "vidiq.com",
-        "reel.money",
-        "hootsuite.com"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 26,
-      "path": "/seo-tools/hashtag-generator",
-      "name": "Hashtag Generator",
-      "hub": "seo-tools",
-      "seed": "youtube hashtag generator",
-      "leaders": [
-        "tuberanker.com",
-        "hashtagtools.io",
-        "rapidtags.io",
-        "vidiq.com",
-        "oneupapp.io"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 27,
-      "path": "/seo-tools/tag-extractor",
-      "name": "Tag Extractor",
-      "hub": "seo-tools",
-      "seed": "youtube tag extractor",
-      "leaders": [
-        "geekflare.com",
-        "toolsoverflow.com",
-        "tubepilot.ai",
-        "vidiq.com",
-        "tunepocket.com"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 28,
-      "path": "/seo-tools/tag-generator",
-      "name": "Tag Generator",
-      "hub": "seo-tools",
-      "seed": "youtube tag generator",
-      "leaders": [
-        "rapidtags.io",
-        "vidiq.com",
-        "tunepocket.com",
-        "timeskip.io",
-        "rewind.ai"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 29,
-      "path": "/seo-tools/title-checker",
-      "name": "Title Checker",
-      "hub": "seo-tools",
-      "seed": "youtube title checker",
-      "leaders": [
-        "capitalizemytitle.com",
-        "vidiq.com",
-        "creatorhooks.com",
-        "vidio.ai",
-        "pulsenaut.com"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 30,
-      "path": "/seo-tools/title-generator",
-      "name": "Title Generator",
-      "hub": "seo-tools",
-      "seed": "youtube title generator",
-      "leaders": [
-        "vidiq.com",
-        "veed.io",
-        "thesocialcat.com",
-        "hootsuite.com",
-        "tuberanker.com"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 31,
-      "path": "/seo-tools/video-seo-score",
-      "name": "Video SEO Score",
-      "hub": "seo-tools",
-      "seed": "youtube video seo score checker",
-      "leaders": [],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 32,
-      "path": "/revenue-calculator",
-      "name": "Revenue Calculator",
-      "hub": "revenue-calculator",
-      "seed": "youtube revenue calculator",
-      "leaders": [
-        "socialblade.com",
-        "vidiq.com",
-        "mediacube.io",
-        "creaticalc.com",
-        "tubepilot.ai"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 33,
-      "path": "/revenue-calculator/channel-earnings-estimator",
-      "name": "Channel Earnings Estimator",
-      "hub": "revenue-calculator",
-      "seed": "youtube channel earnings estimator",
-      "leaders": [
-        "socialblade.com",
-        "vidiq.com",
-        "creaticalc.com",
-        "ytestimator.com",
-        "mediacube.io"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 34,
-      "path": "/revenue-calculator/rpm-cpm-calculator",
-      "name": "RPM & CPM Calculator",
-      "hub": "revenue-calculator",
-      "seed": "youtube rpm cpm calculator",
-      "leaders": [
-        "nicherpm.com",
-        "collabpals.com",
-        "ytcalculators.com",
-        "ytmoneycalculator.com",
-        "creaticalc.com"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 35,
-      "path": "/revenue-calculator/shorts-revenue-calculator",
-      "name": "Shorts Revenue Calculator",
-      "hub": "revenue-calculator",
-      "seed": "youtube shorts revenue calculator",
-      "leaders": [
-        "ytmoneycalculator.com",
-        "zebracat.ai",
-        "collabpals.com",
-        "view2.be",
-        "miniwebtool.com"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 36,
-      "path": "/revenue-calculator/sponsorship-rate-calculator",
-      "name": "Sponsorship Rate Calculator",
-      "hub": "revenue-calculator",
-      "seed": "youtube sponsorship rate calculator",
-      "leaders": [
-        "sponsorradar.com",
-        "collabpals.com",
-        "ytcalculators.com",
-        "sponsorship.so",
-        "streamercalculator.com"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 37,
-      "path": "/transcript-tools/timestamp-generator",
-      "name": "Timestamp Generator",
-      "hub": "transcript-tools",
-      "seed": "youtube timestamp generator",
-      "leaders": [
-        "collabpals.com",
-        "snaplytics.io",
-        "vidiq.com",
-        "ende.app",
-        "exemplary.ai"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 38,
-      "path": "/transcript-tools/transcript-extractor",
-      "name": "Transcript Extractor",
-      "hub": "transcript-tools",
-      "seed": "youtube transcript extractor",
-      "leaders": [
-        "tubetranscript.com",
-        "youtubetotranscript.com",
-        "transcriptmagic.com",
-        "youtube-transcript.io",
-        "transcript.im"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 39,
-      "path": "/transcript-tools/transcript-summarizer",
-      "name": "Transcript Summarizer",
-      "hub": "transcript-tools",
-      "seed": "youtube transcript summarizer",
-      "leaders": [
-        "notegpt.io",
-        "recall.it",
-        "transkripe.com",
-        "youtubetranscript.ai",
-        "tubetranscript.com"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 40,
-      "path": "/keyword-tools/keyword-research",
-      "name": "Keyword Research",
-      "hub": "keyword-tools",
-      "seed": "youtube keyword research",
-      "leaders": [
-        "ryrob.com",
-        "vidiq.com",
-        "keywordtooldominator.com",
-        "collabpals.com",
-        "keywordtool.io"
-      ],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 41,
-      "path": "/keyword-tools/related-keywords",
-      "name": "Related Keywords",
-      "hub": "keyword-tools",
-      "seed": "youtube related keywords",
-      "leaders": [],
-      "cp_in_sample": false,
-      "status": "upgrade",
-      "content_gaps": "review page-1 leaders"
-    },
-    {
-      "priority": 42,
       "path": "/channel-age-checker",
-      "name": "Channel Age Checker",
-      "hub": "analytics",
       "seed": "youtube channel age checker",
+      "leader_count": 5,
+      "channelpeeker_in_sample": true,
       "leaders": [
-        "terrific.tools",
-        "channelpeeker.com",
-        "sanishtech.com",
-        "monetizednow.com",
-        "tubetools.app"
-      ],
-      "cp_in_sample": true,
-      "status": "defend",
-      "content_gaps": "review page-1 leaders"
+        {
+          "domain": "terrific.tools",
+          "url": "https://terrific.tools/youtube/channel-age-checker",
+          "title": "YouTube Channel Age Checker: Find Channel Creation Date [2026 ...YouTube Channel Age & Creation Date CheckerYouTube Channel Age Checker \u2014 Find Creation Date - SanishTechYouTube Channel Age Checker \u2014 Exact Creation Date | MonetizedNowYouTube Channel Age Checker \u2014 How Old Is a Channel?YouTube Channel Age CheckerHow Old Is Any YouTube Channel? Exact Creation Date ..."
+        },
+        {
+          "domain": "channelpeeker.com",
+          "url": "https://channelpeeker.com/channel-age-checker",
+          "title": "YouTube Channel Age & Creation Date Checker"
+        },
+        {
+          "domain": "sanishtech.com",
+          "url": "https://sanishtech.com/tools/youtube-channel-age-checker/",
+          "title": "YouTube Channel Age Checker \u2014 Find Creation Date - SanishTech"
+        },
+        {
+          "domain": "monetizednow.com",
+          "url": "https://monetizednow.com/youtube-channel-age-checker",
+          "title": "YouTube Channel Age Checker \u2014 Exact Creation Date | MonetizedNow"
+        },
+        {
+          "domain": "tubetools.app",
+          "url": "https://www.tubetools.app/youtube-channel-age-checker/",
+          "title": "YouTube Channel Age Checker \u2014 How Old Is a Channel?"
+        }
+      ]
     },
     {
-      "priority": 43,
+      "path": "/video-upload-date-checker",
+      "seed": "youtube video upload date checker",
+      "leader_count": 3,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "passivearray.com",
+          "url": "https://passivearray.com/",
+          "title": "Upload Date Checker"
+        },
+        {
+          "domain": "uploaddate.com",
+          "url": "https://uploaddate.com/",
+          "title": "Upload Date"
+        },
+        {
+          "domain": "livecounts.nl",
+          "url": "https://livecounts.nl/",
+          "title": "Live Counts"
+        }
+      ]
+    },
+    {
+      "path": "/comment-finder",
+      "seed": "youtube comment finder",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "ytcomment.kmcat.uk",
+          "url": "https://ytcomment.kmcat.uk/",
+          "title": "YCF - Youtube Comment Finder"
+        },
+        {
+          "domain": "hadzy.com",
+          "url": "https://hadzy.com/",
+          "title": "Hadzy - Search YouTube Comments | Free Comment Analysis Tool"
+        },
+        {
+          "domain": "nicheprowler.com",
+          "url": "https://www.nicheprowler.com/tools/youtube/youtube-comment-finder",
+          "title": "YouTube Comment Finder - NicheProwler"
+        },
+        {
+          "domain": "github.com",
+          "url": "https://github.com/qunash/comment-finder-for-youtube",
+          "title": "Comment Finder for YouTube - GitHub"
+        },
+        {
+          "domain": "auxmode.com",
+          "url": "https://auxmode.com/suiteoffreetools/youtube-comment-finder/",
+          "title": "YouTube Comment Finder \u2013 Search Comments by Keyword (Free)"
+        }
+      ]
+    },
+    {
+      "path": "/comment-picker",
+      "seed": "youtube comment picker giveaway",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "vidiq.com",
+          "url": "https://vidiq.com/youtube-comment-picker/",
+          "title": "Free YouTube Comment Picker: Random Giveaway Winner | vidIQ"
+        },
+        {
+          "domain": "miniwebtool.com",
+          "url": "https://miniwebtool.com/youtube-comment-picker/",
+          "title": "Free YouTube Comment Picker - Random Winner for Giveaways"
+        },
+        {
+          "domain": "commentshark.com",
+          "url": "https://www.commentshark.com/youtube-random-comment-picker",
+          "title": "YouTube Comment Picker \u2014 Random Winner for Giveaways"
+        },
+        {
+          "domain": "beyondcomments.io",
+          "url": "https://beyondcomments.io/tools/youtube-comment-picker",
+          "title": "Free YouTube Random Comment Picker for Giveaways | BeyondComments"
+        },
+        {
+          "domain": "commentpicker.com",
+          "url": "https://commentpicker.com/youtube.php",
+          "title": "YouTube Random Comment Picker: Free Giveaway ToolYouTube Giveaway and Comment Picker Wheel | SpinTheListYouTube comment picker for giveaways, free | Perkadoo"
+        }
+      ]
+    },
+    {
+      "path": "/watch-time-calculator",
+      "seed": "youtube watch time calculator",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "calculator.academy",
+          "url": "https://calculator.academy/views-to-watch-hours-calculator/",
+          "title": "Views to Watch Hours Calculator (YouTube Watch Time)"
+        },
+        {
+          "domain": "youtubetoolkit.com",
+          "url": "https://youtubetoolkit.com/tools/watch-time-calculator",
+          "title": "YouTube Watch Time Calculator \u2014 Hit 4,000 Hours for ..."
+        },
+        {
+          "domain": "uptube.io",
+          "url": "https://www.uptube.io/tools/youtube-watch-time-calculator",
+          "title": "YouTube Watch Time Calculator - 4000 Hours Tracker - UpTube"
+        },
+        {
+          "domain": "collabpals.com",
+          "url": "https://www.collabpals.com/tools/youtube-watch-time-calculator",
+          "title": "YouTube Watch Time Calculator (Free, 2026) | CollabPals"
+        },
+        {
+          "domain": "miniwebtool.com",
+          "url": "https://miniwebtool.com/youtube-watch-time-calculator/",
+          "title": "Free YouTube Watch Time Calculator - Playlist DurationYoutube Watch Time Calculator - TubePilotVideo Watch Time Calculator | YouTube Monetisation Tracker"
+        }
+      ]
+    },
+    {
+      "path": "/region-restriction-checker",
+      "seed": "youtube region restriction checker",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "tools.watannetwork.com",
+          "url": "https://tools.watannetwork.com/blocked",
+          "title": "YouTube Region Restrictions Checker \u2014 Check Country ..."
+        },
+        {
+          "domain": "polsy.org.uk",
+          "url": "https://www.polsy.org.uk/stuff/ytrestrict.cgi",
+          "title": "YouTube region restriction checker - polsy.org.uk"
+        },
+        {
+          "domain": "watannetwork.com",
+          "url": "https://watannetwork.com/tools/blocked/",
+          "title": "WatanNetwork YouTube region restriction checker | Check ..."
+        },
+        {
+          "domain": "app.downsub.com",
+          "url": "https://app.downsub.com/region-checker",
+          "title": "YouTube Region Restriction Checker: Blocked Countries"
+        },
+        {
+          "domain": "playlisttime.com",
+          "url": "https://playlisttime.com/youtube-region-restriction-checker/",
+          "title": "YouTube Region Restriction Checker: Blocked Countries"
+        }
+      ]
+    },
+    {
+      "path": "/timestamp-link-generator",
+      "seed": "youtube timestamp link generator",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "collabpals.com",
+          "url": "https://www.collabpals.com/tools/youtube-timestamp-link-generator",
+          "title": "Free YouTube Timestamp Link Generator 2026 | CollabPals"
+        },
+        {
+          "domain": "snaplytics.io",
+          "url": "https://snaplytics.io/tools/youtube-timestamp-generator/",
+          "title": "YouTube Timestamp Generator \u2014 chapters and timestamp links"
+        },
+        {
+          "domain": "marqly.com",
+          "url": "https://www.marqly.com/tools/youtube-timestamp-link",
+          "title": "YouTube Timestamp Link Generator \u2014 Link to an Exact Time"
+        },
+        {
+          "domain": "markstudios.com",
+          "url": "https://www.markstudios.com/tools/youtube-timestamp-link-generator",
+          "title": "YouTube Timestamp Link Generator: Start at Any Time"
+        },
+        {
+          "domain": "textarray.com",
+          "url": "https://textarray.com/youtube-timestamp-link",
+          "title": "YouTube Timestamp Link Generator \u2014 Free Online Tool | TextArray"
+        }
+      ]
+    },
+    {
+      "path": "/video-id-extractor",
+      "seed": "youtube video id extractor",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "tools.designzig.com",
+          "url": "https://tools.designzig.com/youtube-id-extractor/",
+          "title": "YouTube ID Extractor | DesignZig Tools"
+        },
+        {
+          "domain": "terrific.tools",
+          "url": "https://terrific.tools/youtube/video-id-finder",
+          "title": "YouTube Video ID Finder - Extract Video IDs | terrific.toolsYouTube Video ID Finder: Get YouTube ID of video or ShortsYouTube Video ID Extractor \u2014 Batch URL ParserGitHub - remarkablemark/youtube-video-id: Extract the ...GitHub - super-nived/youtube_video_id_extractor: A utility to ...YouTube Video ID Extractor Online | Oflox\u00ae"
+        },
+        {
+          "domain": "commentpicker.com",
+          "url": "https://commentpicker.com/youtube-video-id.php",
+          "title": "YouTube Video ID Finder: Get YouTube ID of video or Shorts"
+        },
+        {
+          "domain": "video.yt",
+          "url": "https://video.yt/tools/youtube-video-id-extractor",
+          "title": "YouTube Video ID Extractor \u2014 Batch URL Parser"
+        },
+        {
+          "domain": "github.com",
+          "url": "https://github.com/remarkablemark/youtube-video-id",
+          "title": "GitHub - remarkablemark/youtube-video-id: Extract the ..."
+        }
+      ]
+    },
+    {
+      "path": "/playlist-id-finder",
+      "seed": "youtube playlist id finder",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "youtube-playlist-tools.vercel.app",
+          "url": "https://youtube-playlist-tools.vercel.app/youtube-playlist-id/",
+          "title": "YouTube Playlist ID Finder - Copy the list= Value"
+        },
+        {
+          "domain": "cutlark.com",
+          "url": "https://cutlark.com/tools/youtube-playlist-id-finder",
+          "title": "YouTube Playlist ID Finder \u2014 Extract list= IDs | Cutlark"
+        },
+        {
+          "domain": "sociablekit.com",
+          "url": "https://www.sociablekit.com/find-youtube-playlist-id/",
+          "title": "How To Find YouTube Playlist ID? Step-by-Step Guide!Find YouTube Playlist ID \u2013 Extract playlist ID from URLYouTube ID Extractor | DesignZig ToolsYouTube Playlist ID FinderYouTube Playlist ID Finder \u2014 Extract Playlist ID From URL"
+        },
+        {
+          "domain": "codeofaninja.com",
+          "url": "https://www.codeofaninja.com/tools/find-youtube-playlist-id/",
+          "title": "Find YouTube Playlist ID \u2013 Extract playlist ID from URL"
+        },
+        {
+          "domain": "tools.designzig.com",
+          "url": "https://tools.designzig.com/youtube-id-extractor/",
+          "title": "YouTube ID Extractor | DesignZig Tools"
+        }
+      ]
+    },
+    {
+      "path": "/url-cleaner",
+      "seed": "youtube url cleaner remove tracking",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "sanishtech.com",
+          "url": "https://sanishtech.com/tools/youtube-url-cleaner/",
+          "title": "YouTube Link Cleaner - Clean and Sanitize URLs | SanishTech"
+        },
+        {
+          "domain": "privacytool.app",
+          "url": "https://privacytool.app/en/tools/url-cleaner/youtube/",
+          "title": "YouTube Link Cleaner \u2014 Remove si and Share Tracking"
+        },
+        {
+          "domain": "manastudio.in",
+          "url": "https://www.manastudio.in/youtube-tools/url-cleaner",
+          "title": "YouTube URL Cleaner \u2014 Remove Tracking Parameters from Links"
+        },
+        {
+          "domain": "linkcleaner.app",
+          "url": "https://linkcleaner.app/",
+          "title": "Link Cleaner"
+        },
+        {
+          "domain": "greasyfork.org",
+          "url": "https://greasyfork.org/en/scripts/590915-youtube-remove-tracking-parameters",
+          "title": "YouTube - Remove Tracking Parameters - Greasy Fork"
+        }
+      ]
+    },
+    {
+      "path": "/shorts-link-converter",
+      "seed": "youtube shorts link converter",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "toolszone.net",
+          "url": "https://www.toolszone.net/en/tools/youtube-shorts-link-converter",
+          "title": "YouTube Shorts Link Converter | Swap Video URL Formats"
+        },
+        {
+          "domain": "openshorts.app",
+          "url": "https://www.openshorts.app/youtube-to-shorts-converter",
+          "title": "YouTube to Shorts Converter: Paste the Link | OpenShorts"
+        },
+        {
+          "domain": "reclip.io",
+          "url": "https://www.reclip.io/tools/youtube-shorts-to-mp4",
+          "title": "YouTube Shorts to MP4 \u2014 Free Online Converter | Reclip"
+        },
+        {
+          "domain": "opus.pro",
+          "url": "https://www.opus.pro/tools/create-shorts-from-youtube-video",
+          "title": "Create Shorts From YouTube Video - Free AI Tool - OpusClip"
+        },
+        {
+          "domain": "publer.com",
+          "url": "https://publer.com/tools/youtube-short-downloader",
+          "title": "Download YouTube Shorts in HD | Free Tool by Publer"
+        }
+      ]
+    },
+    {
+      "path": "/embed-code-generator",
+      "seed": "youtube embed code generator",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "freewebtools.com",
+          "url": "https://www.freewebtools.com/youtube-embed-generator/",
+          "title": "YouTube Embed Generator - FreeWebTools"
+        },
+        {
+          "domain": "embed.tube",
+          "url": "https://embed.tube/embed-code-generator/youtube/",
+          "title": "YouTube Embed Code Generator - embed.tube"
+        },
+        {
+          "domain": "iframely.com",
+          "url": "https://iframely.com/domains/youtube",
+          "title": "Iframely YouTube Embed Code Generator: Get responsive embed codes"
+        },
+        {
+          "domain": "microlink.io",
+          "url": "https://microlink.io/tools/embed-url/youtube",
+          "title": "YouTube Embed Code Generator: Embed Any YouTube Video"
+        },
+        {
+          "domain": "snaplytics.io",
+          "url": "https://snaplytics.io/tools/youtube-embed-code-generator/",
+          "title": "YouTube Embed Code Generator - snaplytics.io"
+        }
+      ]
+    },
+    {
+      "path": "/thumbnail-tools/thumbnail-downloader",
+      "seed": "youtube thumbnail downloader",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "toolsuseful.com",
+          "url": "https://toolsuseful.com/youtube-thumbnail",
+          "title": "YouTube Thumbnail Downloader \u2013 Get HD/SD Thumbnails (Max, HQ, MQ)"
+        },
+        {
+          "domain": "youtube-thumbnail-grabber.com",
+          "url": "https://youtube-thumbnail-grabber.com/",
+          "title": "Youtube thumbnail Image View and Download"
+        },
+        {
+          "domain": "vidiq.com",
+          "url": "https://vidiq.com/youtube-thumbnail-downloader/",
+          "title": "Free YouTube Thumbnail Downloader: HD, 1 Click | vidIQ"
+        },
+        {
+          "domain": "thumbnaillabs.com",
+          "url": "https://thumbnaillabs.com/tools/youtube-thumbnail-grabber",
+          "title": "YouTube Thumbnail Grabber & HD Downloader"
+        },
+        {
+          "domain": "youtubethumbnaildownloader.com",
+          "url": "https://www.youtubethumbnaildownloader.com/",
+          "title": "YouTube Thumbnail Downloader Save YT Video Thumbnails"
+        }
+      ]
+    },
+    {
+      "path": "/thumbnail-tools/thumbnail-tester",
+      "seed": "youtube thumbnail tester",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "youtubethumbnailtester.com",
+          "url": "https://youtubethumbnailtester.com/",
+          "title": "YouTube Thumbnail Tester"
+        },
+        {
+          "domain": "thumbs.ai",
+          "url": "https://www.thumbs.ai/thumbnail-tester",
+          "title": "Free Thumbnail Tester"
+        },
+        {
+          "domain": "thumbblox.com",
+          "url": "https://thumbblox.com/youtube-thumbnail-tester",
+          "title": "ThumbBlox Thumbnail Tester"
+        },
+        {
+          "domain": "mockaps.com",
+          "url": "https://mockaps.com/apps/youtube-thumbnail-mockup-generator/",
+          "title": "Mockaps Thumbnail Mockup"
+        },
+        {
+          "domain": "elevate.uno",
+          "url": "https://elevate.uno/youtube-thumbnail-preview",
+          "title": "Elevate Thumbnail Preview"
+        }
+      ]
+    },
+    {
+      "path": "/thumbnail-tools/thumbnail-size-checker",
+      "seed": "youtube thumbnail size checker",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "thumbnaillabs.com",
+          "url": "https://thumbnaillabs.com/tools/youtube-thumbnail-size-checker",
+          "title": "YouTube Thumbnail Size Checker & Previewer \u2014 Thumbnail Labs"
+        },
+        {
+          "domain": "thumbnailpeak.com",
+          "url": "https://thumbnailpeak.com/youtube-thumbnail-size-checker",
+          "title": "YouTube Thumbnail Size Checker \u2014 Free, No Upload | ThumbnailPeak"
+        },
+        {
+          "domain": "youtool.io",
+          "url": "https://www.youtool.io/tools/thumbnail-tester",
+          "title": "YouTube Thumbnail Tester - Preview Before Publishing"
+        },
+        {
+          "domain": "screenapp.io",
+          "url": "https://screenapp.io/features/youtube-thumbnail-size-checker",
+          "title": "YouTube Thumbnail Size Checker - Check Size and Ratio Free"
+        },
+        {
+          "domain": "thumbcrafted.com",
+          "url": "https://thumbcrafted.com/youtube-thumbnail-size-checker",
+          "title": "YouTube Thumbnail Size Checker (1280x720) - thumbcrafted.com"
+        }
+      ]
+    },
+    {
+      "path": "/thumbnail-tools/thumbnail-a-b-preview",
+      "seed": "youtube thumbnail a/b preview",
+      "leader_count": 4,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "youtubethumbnailtester.com",
+          "url": "https://youtubethumbnailtester.com/",
+          "title": "Thumbnail Tester A/B"
+        },
+        {
+          "domain": "revid.ai",
+          "url": "https://www.revid.ai/tools/youtube-thumbnail-tester",
+          "title": "Revid Thumbnail Tester"
+        },
+        {
+          "domain": "thumbs.ai",
+          "url": "https://www.thumbs.ai/thumbnail-tester",
+          "title": "Thumbs.ai Tester"
+        },
+        {
+          "domain": "korpi.ai",
+          "url": "https://korpi.ai/tools/youtube-thumbnail-tester",
+          "title": "Korpi Thumbnail Tester"
+        }
+      ]
+    },
+    {
+      "path": "/thumbnail-tools/profile-picture-downloader",
+      "seed": "youtube profile picture downloader",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "youtool.io",
+          "url": "https://www.youtool.io/tools/profile-picture-downloader",
+          "title": "YouTube Profile Picture Downloader - Save Avatars"
+        },
+        {
+          "domain": "timeskip.io",
+          "url": "https://timeskip.io/tools/youtube-pfp-downloader",
+          "title": "YouTube PFP Downloader: Download Profile Picture & DP"
+        },
+        {
+          "domain": "webdeskart.com",
+          "url": "https://www.webdeskart.com/tools/youtube-channel-pfp",
+          "title": "YouTube Profile Picture Downloader \u2014 Download Channel PFP in ..."
+        },
+        {
+          "domain": "imageyoutube.com",
+          "url": "https://imageyoutube.com/",
+          "title": "Download All Images on YouTube"
+        },
+        {
+          "domain": "ytwise.com",
+          "url": "https://www.ytwise.com/image-downloader",
+          "title": "YouTube Profile Picture & Banner Downloader | ytwise"
+        }
+      ]
+    },
+    {
+      "path": "/thumbnail-tools/banner-downloader",
+      "seed": "youtube banner downloader",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "banner.yt",
+          "url": "https://banner.yt/",
+          "title": "banner.yt Banner Downloader"
+        },
+        {
+          "domain": "yttools.co",
+          "url": "https://yttools.co/channel-banner-downloader",
+          "title": "YTTools Banner Downloader"
+        },
+        {
+          "domain": "piknova.com",
+          "url": "https://www.piknova.com/tools/youtube-banner-downloader",
+          "title": "Piknova Banner Downloader"
+        },
+        {
+          "domain": "youtubecreatorkit.com",
+          "url": "https://youtubecreatorkit.com/youtube-banner-downloader/",
+          "title": "YouTube Creator Kit Banner DL"
+        },
+        {
+          "domain": "scrapingrabbit.com",
+          "url": "https://scrapingrabbit.com/free-tools/youtube-banner-downloader",
+          "title": "ScrapingRabbit Banner DL"
+        }
+      ]
+    },
+    {
+      "path": "/seo-tools/tag-extractor",
+      "seed": "youtube tag extractor",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "geekflare.com",
+          "url": "https://geekflare.com/tools/youtube-tag-extractor/",
+          "title": "YouTube Tag Extractor - Get Video Keywords & Tags Free"
+        },
+        {
+          "domain": "toolsoverflow.com",
+          "url": "https://www.toolsoverflow.com/youtube/youtube-tag-extractor",
+          "title": "YouTube Tag Extractor - Extract Shorts & Video Tags"
+        },
+        {
+          "domain": "tubepilot.ai",
+          "url": "https://tubepilot.ai/tools/youtube-tag-extractor/",
+          "title": "Youtube Tag Extractor - TubePilot"
+        },
+        {
+          "domain": "vidiq.com",
+          "url": "https://vidiq.com/youtube-tag-extractor/",
+          "title": "Free YouTube Tag Extractor - See Any Video's Tags | vidIQ"
+        },
+        {
+          "domain": "tunepocket.com",
+          "url": "https://www.tunepocket.com/youtube-tags-inspector/",
+          "title": "[FREE] YouTube Tags Extractor / Inspector - TunePocket"
+        }
+      ]
+    },
+    {
+      "path": "/seo-tools/channel-tag-extractor",
+      "seed": "youtube channel tag extractor",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "tunepocket.com",
+          "url": "https://www.tunepocket.com/youtube-channel-keywords-copy/",
+          "title": "YouTube Channel Keywords Copy / Extractor - TunePocket"
+        },
+        {
+          "domain": "geekflare.com",
+          "url": "https://geekflare.com/tools/youtube-tag-extractor/",
+          "title": "YouTube Tag Extractor - Get Video Keywords & Tags Free"
+        },
+        {
+          "domain": "miniwebtool.com",
+          "url": "https://miniwebtool.com/youtube-tag-extractor/",
+          "title": "Free YouTube Tag Extractor - Video Tags & Keywords - MiniWebtool"
+        },
+        {
+          "domain": "tubepilot.ai",
+          "url": "https://tubepilot.ai/tools/youtube-tag-extractor/",
+          "title": "Youtube Tag Extractor - TubePilot"
+        },
+        {
+          "domain": "tagyeti.com",
+          "url": "https://www.tagyeti.com/youtube-channel-keywords-extractor",
+          "title": "YouTube Channel Keywords Extractor \u2014 Check Any Channel | TagYeti"
+        }
+      ]
+    },
+    {
+      "path": "/seo-tools/tag-generator",
+      "seed": "youtube tag generator",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "rapidtags.io",
+          "url": "https://rapidtags.io/generator",
+          "title": "Tag Generator: Generate, Review, and Optimize YouTube Tags ..."
+        },
+        {
+          "domain": "vidiq.com",
+          "url": "https://vidiq.com/video-tags-generator/",
+          "title": "Free YouTube Tag Generator: Find Ranking Tags | vidIQ"
+        },
+        {
+          "domain": "tunepocket.com",
+          "url": "https://www.tunepocket.com/youtube-tags-generator/",
+          "title": "[FREE] YouTube Tags Generator - TunePocket"
+        },
+        {
+          "domain": "timeskip.io",
+          "url": "https://timeskip.io/tools/youtube-tags-generator",
+          "title": "YouTube Tag Generator: Free Tags for Videos & Shorts"
+        },
+        {
+          "domain": "rewind.ai",
+          "url": "https://rewind.ai/youtube/tags/",
+          "title": "YouTube tag generator free: 20 to 40 tags | Rewind.ai"
+        }
+      ]
+    },
+    {
+      "path": "/seo-tools/title-generator",
+      "seed": "youtube title generator",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "vidiq.com",
+          "url": "https://vidiq.com/ai-title-generator/",
+          "title": "YouTube Title Generator (Free AI Tool) | vidIQ"
+        },
+        {
+          "domain": "veed.io",
+          "url": "https://www.veed.io/tools/script-generator/youtube-title-generator",
+          "title": "YouTube Title Generator - Grow Your Channel - VEED.IO"
+        },
+        {
+          "domain": "thesocialcat.com",
+          "url": "https://thesocialcat.com/tools/youtube-title-generator",
+          "title": "Free YouTube Title Generator - Create Engaging Video Titles"
+        },
+        {
+          "domain": "hootsuite.com",
+          "url": "https://www.hootsuite.com/social-media-tools/ai-youtube-title-generator-free",
+          "title": "AI YouTube Title Generator [Free] - Hootsuite"
+        },
+        {
+          "domain": "tuberanker.com",
+          "url": "https://tuberanker.com/youtube-title-generator",
+          "title": "YouTube Title Generator Tool - TubeRanker"
+        }
+      ]
+    },
+    {
+      "path": "/seo-tools/title-checker",
+      "seed": "youtube title checker",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "capitalizemytitle.com",
+          "url": "https://capitalizemytitle.com/youtube-title-checker/",
+          "title": "YouTube Title Checker & Video Title Length Checker"
+        },
+        {
+          "domain": "vidiq.com",
+          "url": "https://vidiq.com/youtube-title-analyzer/",
+          "title": "Free YouTube Title Analyzer - Score Your Title | vidIQ"
+        },
+        {
+          "domain": "creatorhooks.com",
+          "url": "https://creatorhooks.com/youtube-title-analyzer",
+          "title": "YouTube Title Analyzer - Free Title Grader for Creators ..."
+        },
+        {
+          "domain": "vidio.ai",
+          "url": "https://www.vidio.ai/tools/youtube-title-analyzer",
+          "title": "YouTube Title Analyzer: Check Your Title Score | VIDIO"
+        },
+        {
+          "domain": "pulsenaut.com",
+          "url": "https://pulsenaut.com/tools/title-score",
+          "title": "YouTube Title Analyzer & SEO Title Score Checker (Free ..."
+        }
+      ]
+    },
+    {
+      "path": "/seo-tools/description-generator",
+      "seed": "youtube description generator",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "veed.io",
+          "url": "https://www.veed.io/tools/script-generator/youtube-description-generator",
+          "title": "YouTube Description Generator - Boost Views - VEED.IO"
+        },
+        {
+          "domain": "ahrefs.com",
+          "url": "https://ahrefs.com/writing-tools/youtube-video-description-generator",
+          "title": "Free AI YouTube Video Description Generator - Ahrefs"
+        },
+        {
+          "domain": "vidiq.com",
+          "url": "https://vidiq.com/ai-description-generator/",
+          "title": "YouTube Description Generator (Free AI Tool) | vidIQ"
+        },
+        {
+          "domain": "reel.money",
+          "url": "https://reel.money/youtube-description-generator",
+          "title": "YouTube Description Generator - reel.money"
+        },
+        {
+          "domain": "hootsuite.com",
+          "url": "https://www.hootsuite.com/social-media-tools/youtube-video-description-generator",
+          "title": "YouTube Video Description Generator [FREE] - Hootsuite"
+        }
+      ]
+    },
+    {
+      "path": "/seo-tools/hashtag-generator",
+      "seed": "youtube hashtag generator",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "tuberanker.com",
+          "url": "https://tuberanker.com/youtube-hashtag-generator",
+          "title": "YouTube Hashtag Generator Tool - TubeRanker"
+        },
+        {
+          "domain": "hashtagtools.io",
+          "url": "https://hashtagtools.io/youtube-hashtag-generator",
+          "title": "Free YouTube Hashtag Generator - AI Tags for Shorts & Video ..."
+        },
+        {
+          "domain": "rapidtags.io",
+          "url": "https://rapidtags.io/generator",
+          "title": "Tag Generator: Generate, Review, and Optimize YouTube Tags ..."
+        },
+        {
+          "domain": "vidiq.com",
+          "url": "https://vidiq.com/youtube-hashtag-generator/",
+          "title": "Free YouTube Hashtag Generator for Videos & Shorts | vidIQ"
+        },
+        {
+          "domain": "oneupapp.io",
+          "url": "https://www.oneupapp.io/youtube-hashtag-generator",
+          "title": "YouTube Hashtag Generator (free tool, no signup required ..."
+        }
+      ]
+    },
+    {
+      "path": "/seo-tools/video-seo-score",
+      "seed": "youtube video seo score checker",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "youseo.app",
+          "url": "https://youseo.app/youtube-video-seo-checker",
+          "title": "YouSEO Checker"
+        },
+        {
+          "domain": "auto-ranked.com",
+          "url": "https://www.auto-ranked.com/tools/youtube-seo-checker",
+          "title": "Auto-Ranked SEO Checker"
+        },
+        {
+          "domain": "tubemind.io",
+          "url": "https://tubemind.io/tools/youtube-seo-tool",
+          "title": "TubeMind SEO Tool"
+        },
+        {
+          "domain": "vidsiq.com",
+          "url": "https://vidsiq.com/tools/seo-score-checker",
+          "title": "VidsIQ SEO Score"
+        },
+        {
+          "domain": "vidiq.com",
+          "url": "https://vidiq.com/youtube-seo-tool/",
+          "title": "vidIQ SEO Tool"
+        }
+      ]
+    },
+    {
+      "path": "/revenue-calculator",
+      "seed": "youtube revenue calculator",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "socialblade.com",
+          "url": "https://socialblade.com/youtube/calculator",
+          "title": "Estimated YouTube Money Calculator by Social Blade"
+        },
+        {
+          "domain": "vidiq.com",
+          "url": "https://vidiq.com/youtube-money-calculator/",
+          "title": "YouTube Money Calculator - Estimate Your Earnings | vidIQ"
+        },
+        {
+          "domain": "mediacube.io",
+          "url": "https://mediacube.io/en/app/youtube-money-calculator",
+          "title": "YouTube Money Calculator: Estimate Your YouTube Earnings ..."
+        },
+        {
+          "domain": "creaticalc.com",
+          "url": "https://creaticalc.com/youtube-money-calculator",
+          "title": "YouTube Money Calculator: Look Up Any Channel's Earnings [2026]"
+        },
+        {
+          "domain": "tubepilot.ai",
+          "url": "https://tubepilot.ai/tools/youtube-revenue-calculator/",
+          "title": "YouTube Revenu e Calculator - TubePilot"
+        }
+      ]
+    },
+    {
+      "path": "/revenue-calculator/shorts-revenue-calculator",
+      "seed": "youtube shorts revenue calculator",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "ytmoneycalculator.com",
+          "url": "https://ytmoneycalculator.com/youtube-shorts-earnings-calculator/",
+          "title": "YouTube Shorts Earnings Calculator 2026: Pay per 1,000 Views"
+        },
+        {
+          "domain": "zebracat.ai",
+          "url": "https://www.zebracat.ai/calculator/youtube-shorts-revenue",
+          "title": "YouTube Shorts Revenue Calculator | Zebracat"
+        },
+        {
+          "domain": "collabpals.com",
+          "url": "https://www.collabpals.com/tools/youtube-shorts-money-calculator",
+          "title": "YouTube Shorts Money Calculator 2026 (Free) | CollabPals"
+        },
+        {
+          "domain": "view2.be",
+          "url": "https://www.view2.be/tools/youtube-video-shorts-money-calculator",
+          "title": "YouTube Shorts Revenue Calculator | View2.be"
+        },
+        {
+          "domain": "miniwebtool.com",
+          "url": "https://miniwebtool.com/youtube-shorts-monetization-calculator/",
+          "title": "Free YouTube Shorts Monetization Calculator - Revenue Projections"
+        }
+      ]
+    },
+    {
+      "path": "/revenue-calculator/channel-earnings-estimator",
+      "seed": "youtube channel earnings estimator",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "socialblade.com",
+          "url": "https://socialblade.com/youtube/calculator",
+          "title": "Estimated YouTube Money Calculator by Social Blade"
+        },
+        {
+          "domain": "vidiq.com",
+          "url": "https://vidiq.com/youtube-stats/",
+          "title": "YouTube Stats & Earnings Checker - Channel Analytics | vidIQ"
+        },
+        {
+          "domain": "creaticalc.com",
+          "url": "https://creaticalc.com/youtube-money-calculator",
+          "title": "YouTube Money Calculator: Look Up Any Channel's Earnings [2026]"
+        },
+        {
+          "domain": "ytestimator.com",
+          "url": "https://ytestimator.com/channel",
+          "title": "YouTube Channel Earnings Lookup \u2014 Check Any Creator's Revenue ..."
+        },
+        {
+          "domain": "mediacube.io",
+          "url": "https://mediacube.io/en/app/youtube-money-calculator",
+          "title": "YouTube Money Calculator: Estimate Your YouTube Earnings ..."
+        }
+      ]
+    },
+    {
+      "path": "/revenue-calculator/sponsorship-rate-calculator",
+      "seed": "youtube sponsorship rate calculator",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "sponsorradar.com",
+          "url": "https://sponsorradar.com/rate-calculator",
+          "title": "YouTube Sponsorship Rate Calculator: What Brands Should Pay ..."
+        },
+        {
+          "domain": "collabpals.com",
+          "url": "https://www.collabpals.com/tools/youtube-sponsorship-rate-calculator",
+          "title": "YouTube Sponsorship Rate Calculator 2026 (Free) | CollabPals"
+        },
+        {
+          "domain": "ytcalculators.com",
+          "url": "https://ytcalculators.com/",
+          "title": "Free YouTube Sponsorship Rate Calculator 2026 \u2014 By Niche ..."
+        },
+        {
+          "domain": "sponsorship.so",
+          "url": "https://sponsorship.so/youtube-sponsorship-calculator",
+          "title": "YouTube Sponsorship Calculator"
+        },
+        {
+          "domain": "streamercalculator.com",
+          "url": "https://www.streamercalculator.com/youtube-sponsorship-calculator/",
+          "title": "YouTube Sponsorship Rate Calculator - What to Charge Brands"
+        }
+      ]
+    },
+    {
+      "path": "/revenue-calculator/rpm-cpm-calculator",
+      "seed": "youtube rpm cpm calculator",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "nicherpm.com",
+          "url": "https://www.nicherpm.com/youtube-rpm-calculator",
+          "title": "YouTube RPM Calculator"
+        },
+        {
+          "domain": "collabpals.com",
+          "url": "https://www.collabpals.com/tools/youtube-cpm-calculator",
+          "title": "YouTube CPM Calculator"
+        },
+        {
+          "domain": "ytcalculators.com",
+          "url": "https://ytcalculators.com/youtube-rpm-calculator/",
+          "title": "YouTube RPM Calculator"
+        },
+        {
+          "domain": "ytmoneycalculator.com",
+          "url": "https://ytmoneycalculator.com/youtube-rpm-calculator/",
+          "title": "YouTube RPM Calculator"
+        },
+        {
+          "domain": "creaticalc.com",
+          "url": "https://creaticalc.com/youtube-cpm-calculator",
+          "title": "YouTube CPM Calculator"
+        }
+      ]
+    },
+    {
       "path": "/revenue-calculator/live-stream-earnings-calculator",
-      "name": "Live Stream Earnings Calculator",
-      "hub": "revenue-calculator",
       "seed": "youtube live stream earnings calculator",
+      "leader_count": 5,
+      "channelpeeker_in_sample": true,
       "leaders": [
-        "livereacting.com",
-        "youtubetoolkit.com",
-        "tribecast.fm",
-        "turbocalculators.com",
-        "channelpeeker.com"
-      ],
-      "cp_in_sample": true,
-      "status": "defend",
-      "content_gaps": "review page-1 leaders"
+        {
+          "domain": "livereacting.com",
+          "url": "https://www.livereacting.com/tools/youtube-live-stream-money-calculator",
+          "title": "YouTube Live Stream Earnings Calculator 2026 | LiveReacting"
+        },
+        {
+          "domain": "youtubetoolkit.com",
+          "url": "https://youtubetoolkit.com/tools/live-stream-money-calculator",
+          "title": "YouTube Live Stream Money Calculator \u2014 Super Chat & Ad ..."
+        },
+        {
+          "domain": "tribecast.fm",
+          "url": "https://tribecast.fm/calculator",
+          "title": "YouTube Live Stream Earnings Calculator - Tribecast"
+        },
+        {
+          "domain": "turbocalculators.com",
+          "url": "https://turbocalculators.com/youtube-live-stream-money-calculator/",
+          "title": "Youtube Live Stream Money Calculator - Turbo Calculators"
+        },
+        {
+          "domain": "channelpeeker.com",
+          "url": "https://channelpeeker.com/revenue-calculator/live-stream-earnings-calculator",
+          "title": "YouTube Live Stream Earnings Calculator | channelpeeker"
+        }
+      ]
     },
     {
-      "priority": 44,
+      "path": "/transcript-tools/transcript-extractor",
+      "seed": "youtube transcript extractor",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "tubetranscript.com",
+          "url": "https://tubetranscript.com/features/youtube-transcript-extractor/",
+          "title": "YouTube Transcript Extractor - Tubetranscript"
+        },
+        {
+          "domain": "youtubetotranscript.com",
+          "url": "https://youtubetotranscript.com/",
+          "title": "Youtube to Transcript - Read Videos and Take Notes [100% Free ]"
+        },
+        {
+          "domain": "transcriptmagic.com",
+          "url": "https://transcriptmagic.com/youtube/",
+          "title": "Free YouTube Transcript Generator \u2014 Any Video to Text in 12s ..."
+        },
+        {
+          "domain": "youtube-transcript.io",
+          "url": "https://www.youtube-transcript.io/",
+          "title": "YouTube Transcript Generator | Extract & Download Video ..."
+        },
+        {
+          "domain": "transcript.im",
+          "url": "https://transcript.im/youtube-transcript",
+          "title": "YouTube Transcript Generator | Transcript.im"
+        }
+      ]
+    },
+    {
+      "path": "/transcript-tools/transcript-summarizer",
+      "seed": "youtube transcript summarizer",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "notegpt.io",
+          "url": "https://notegpt.io/youtube-video-summarizer",
+          "title": "YouTube Video Summarizer with AI - Online Free - NoteGPT"
+        },
+        {
+          "domain": "recall.it",
+          "url": "https://www.recall.it/youtube-video-summarizer",
+          "title": "Free YouTube Video Summarizer | Recall"
+        },
+        {
+          "domain": "transkripe.com",
+          "url": "https://www.transkripe.com/",
+          "title": "YouTube transcripts, summaries and notes - Transkripe"
+        },
+        {
+          "domain": "youtubetranscript.ai",
+          "url": "https://youtubetranscript.ai/",
+          "title": "YouTube Video Transcript Summarizer"
+        },
+        {
+          "domain": "tubetranscript.com",
+          "url": "https://tubetranscript.com/features/youtube-video-summarizer/",
+          "title": "YouTube Video Summarizer \u2014 Summarize YouTube Videos with AI"
+        }
+      ]
+    },
+    {
+      "path": "/transcript-tools/timestamp-generator",
+      "seed": "youtube timestamp generator",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "collabpals.com",
+          "url": "https://www.collabpals.com/tools/youtube-timestamp-link-generator",
+          "title": "Free YouTube Timestamp Link Generator 2026 | CollabPals"
+        },
+        {
+          "domain": "snaplytics.io",
+          "url": "https://snaplytics.io/tools/youtube-timestamp-generator/",
+          "title": "YouTube Timestamp Generator"
+        },
+        {
+          "domain": "vidiq.com",
+          "url": "https://vidiq.com/youtube-chapter-generator/",
+          "title": "YouTube Chapter Generator & Timestamp Editor | vidIQ"
+        },
+        {
+          "domain": "ende.app",
+          "url": "https://ende.app/en/creator-tools/timestamp-generator",
+          "title": "Free YouTube Timestamp Generator for Video Chapters | ENDE.APP"
+        },
+        {
+          "domain": "exemplary.ai",
+          "url": "https://exemplary.ai/youtube-timestamp-generator",
+          "title": "YouTube Timestamp Generator: Auto Chapters | Exemplary AI"
+        }
+      ]
+    },
+    {
+      "path": "/keyword-tools/keyword-research",
+      "seed": "youtube keyword research",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
+      "leaders": [
+        {
+          "domain": "ryrob.com",
+          "url": "https://www.ryrob.com/youtube-keyword-tool/",
+          "title": "YouTube Keyword Research Tool: Free Search Volume (for SEO)"
+        },
+        {
+          "domain": "vidiq.com",
+          "url": "https://vidiq.com/ai-keyword-generator/",
+          "title": "Free AI YouTube Keyword Generator | vidIQ"
+        },
+        {
+          "domain": "keywordtooldominator.com",
+          "url": "https://www.keywordtooldominator.com/youtube-keyword-tool",
+          "title": "YouTube Keyword Tool: Free Keyword Research"
+        },
+        {
+          "domain": "collabpals.com",
+          "url": "https://www.collabpals.com/tools/youtube-keyword-research",
+          "title": "YouTube Keyword Research Tool (Free, 2026) | CollabPals"
+        },
+        {
+          "domain": "keywordtool.io",
+          "url": "https://keywordtool.io/youtube",
+          "title": "YouTube Tag Generator \u26a0\ufe0f Hashtag & Keyword Tool\u3010FREE\u3011YouTube Keyword Research Tool \u2014 Find Keywords Free | vidIQYoutube Keyword Research - TubePilot"
+        }
+      ]
+    },
+    {
       "path": "/keyword-tools/keyword-difficulty",
-      "name": "Keyword Difficulty",
-      "hub": "keyword-tools",
       "seed": "youtube keyword difficulty checker",
+      "leader_count": 5,
+      "channelpeeker_in_sample": true,
       "leaders": [
-        "yt-seo-architect.vercel.app",
-        "channelpeeker.com",
-        "ryrob.com",
-        "vidcola.com",
-        "tagyeti.com"
-      ],
-      "cp_in_sample": true,
-      "status": "defend",
-      "content_gaps": "review page-1 leaders"
+        {
+          "domain": "yt-seo-architect.vercel.app",
+          "url": "https://yt-seo-architect.vercel.app/tools/keyword-difficulty-scorer",
+          "title": "Keyword Difficulty Checker \u2014 Free YouTube SEO Tool"
+        },
+        {
+          "domain": "channelpeeker.com",
+          "url": "https://channelpeeker.com/keyword-tools/keyword-difficulty",
+          "title": "YouTube Keyword Difficulty Checker: See Who Ranks Now"
+        },
+        {
+          "domain": "ryrob.com",
+          "url": "https://www.ryrob.com/youtube-keyword-tool/",
+          "title": "YouTube Keyword Tool: Free Search Volume + YouTube SEO Tools"
+        },
+        {
+          "domain": "vidcola.com",
+          "url": "https://www.vidcola.com/tools/keyword-difficulty-checker",
+          "title": "YouTube Keyword Difficulty Checker: Can You Rank? | VidCola"
+        },
+        {
+          "domain": "tagyeti.com",
+          "url": "https://www.tagyeti.com/youtube-keyword-tool",
+          "title": "YouTube Keyword Tool \u2014 Free Keyword Research for Video | TagYeti"
+        }
+      ]
     },
     {
-      "priority": 45,
-      "path": "/keyword-tools/long-tail-finder",
-      "name": "Long-tail Finder",
-      "hub": "keyword-tools",
-      "seed": "youtube long tail keyword finder",
+      "path": "/keyword-tools/related-keywords",
+      "seed": "youtube related keywords",
+      "leader_count": 5,
+      "channelpeeker_in_sample": false,
       "leaders": [
-        "channelpeeker.com",
-        "keyword.io",
-        "youtubetoolset.com",
-        "ytimestamp.com",
-        "apify.com"
-      ],
-      "cp_in_sample": true,
-      "status": "defend",
-      "content_gaps": "review page-1 leaders"
+        {
+          "domain": "vidiq.com",
+          "url": "https://vidiq.com/features/keyword-tools/",
+          "title": "vidIQ Keyword Tools"
+        },
+        {
+          "domain": "tubebuddy.com",
+          "url": "https://www.tubebuddy.com/tools/keyword-explorer/",
+          "title": "TubeBuddy Keyword Explorer"
+        },
+        {
+          "domain": "keywordtool.io",
+          "url": "https://keywordtool.io/youtube",
+          "title": "Keyword Tool YouTube"
+        },
+        {
+          "domain": "yt.tools",
+          "url": "https://yt.tools/youtube-keyword-tool",
+          "title": "YT.Tools Keyword Tool"
+        },
+        {
+          "domain": "minatube.com",
+          "url": "https://minatube.com/youtube-keyword-research/",
+          "title": "MinaTube Keyword Tool"
+        }
+      ]
+    },
+    {
+      "path": "/keyword-tools/long-tail-finder",
+      "seed": "youtube long tail keyword finder",
+      "leader_count": 5,
+      "channelpeeker_in_sample": true,
+      "leaders": [
+        {
+          "domain": "channelpeeker.com",
+          "url": "https://channelpeeker.com/keyword-tools/long-tail-finder",
+          "title": "YouTube Long Tail Keyword Finder: Free, No Signup"
+        },
+        {
+          "domain": "keyword.io",
+          "url": "https://www.keyword.io/tool/youtube-longtail-finder",
+          "title": "Free YouTube Keyword Tool - Find Viral Video Keywords"
+        },
+        {
+          "domain": "youtubetoolset.com",
+          "url": "https://youtubetoolset.com/tools/youtube-keyword-finder",
+          "title": "YouTube Keyword & Long-Tail Finder \u2013 Discover High-Volume ..."
+        },
+        {
+          "domain": "ytimestamp.com",
+          "url": "https://ytimestamp.com/youtube-topic-finder/",
+          "title": "YouTube Topic Finder - Free Video Keyword Research Tool"
+        },
+        {
+          "domain": "apify.com",
+          "url": "https://apify.com/precious_bathmat/long-tail-keyword-finder",
+          "title": "Long-Tail Keyword Finder: Google, YouTube & Amazon \u00b7 Apify"
+        }
+      ]
     }
   ]
 }
