@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Content-depth scorer for channelpeeker tool pages.
- * Counts page.tsx + TOOL_DEPTH pack. Penalizes thin/template packs.
+ * Counts page.tsx + TOOL_DEPTH + TOOL_QUERY_FIT packs. Penalizes thin/template packs.
  * Exit 1 when any live tool scores < --min (use --min 90).
  */
 import fs from "node:fs";
@@ -31,6 +31,10 @@ let depthSrc = "";
 const depthPath = path.join(root, "src/lib/tool-depth.ts");
 if (fs.existsSync(depthPath)) depthSrc = fs.readFileSync(depthPath, "utf8");
 
+let queryFitSrc = "";
+const queryFitPath = path.join(root, "src/lib/tool-query-fit.ts");
+if (fs.existsSync(queryFitPath)) queryFitSrc = fs.readFileSync(queryFitPath, "utf8");
+
 const THIN_PATTERNS = [
   /beats a random screenshot/i,
   /worked example workflows beat screenshots/i,
@@ -40,22 +44,30 @@ const THIN_PATTERNS = [
   /Pair creation date with public video count — old channels with few videos may be/i,
 ];
 
-function packSlice(toolPath) {
-  if (!depthSrc) return "";
+function sliceRecord(src, toolPath) {
+  if (!src) return "";
   const key = `"${toolPath}":`;
-  const start = depthSrc.indexOf(key);
+  const start = src.indexOf(key);
   if (start < 0) return "";
-  const braceStart = depthSrc.indexOf("{", start + key.length);
+  const braceStart = src.indexOf("{", start + key.length);
   let depth = 0;
-  for (let i = braceStart; i < depthSrc.length; i++) {
-    const ch = depthSrc[i];
+  for (let i = braceStart; i < src.length; i++) {
+    const ch = src[i];
     if (ch === "{") depth++;
     else if (ch === "}") {
       depth--;
-      if (depth === 0) return depthSrc.slice(start, i + 1);
+      if (depth === 0) return src.slice(start, i + 1);
     }
   }
   return "";
+}
+
+function packSlice(toolPath) {
+  return sliceRecord(depthSrc, toolPath);
+}
+
+function queryFitSlice(toolPath) {
+  return sliceRecord(queryFitSrc, toolPath);
 }
 
 function extractParas(pack) {
@@ -112,17 +124,19 @@ function score(toolPath, toolName) {
   const pagePath = path.join(root, "src/app/(en)", toolPath.replace(/^\//, ""), "page.tsx");
   const page = fs.existsSync(pagePath) ? fs.readFileSync(pagePath, "utf8") : "";
   const pack = packSlice(toolPath);
-  const text = page + "\n" + pack;
+  const qfit = queryFitSlice(toolPath);
+  const combinedPack = pack + "\n" + qfit;
+  const text = page + "\n" + combinedPack;
   const lines = text.split("\n").length;
   const faqPage = (page.match(/^\s+q:/gm) || []).length;
-  const faqPack = (pack.match(/\bq:\s*"/g) || []).length;
+  const faqPack = (combinedPack.match(/\bq:\s*"/g) || []).length;
   const faqTotal = faqPage + faqPack;
   const ex = (text.match(/mkbhd|@veritasium|worked example|Press the|Here'?s what the result/gi) || []).length;
   const tables = (text.match(/<table>|head:\s*\[/g) || []).length;
   const docs = (text.match(/developers\.google\.com|support\.google\.com/g) || []).length;
 
-  const paras = extractParas(pack);
-  const answers = extractFaqAnswers(pack);
+  const paras = extractParas(combinedPack);
+  const answers = extractFaqAnswers(combinedPack);
   const avgAns =
     answers.length > 0 ? answers.reduce((s, a) => s + a.length, 0) / answers.length : 0;
   const uniqueParaRatio =
@@ -133,18 +147,22 @@ function score(toolPath, toolName) {
     .split(/\s+/)
     .filter((w) => w.length > 3);
   const nameMentions = nameTok.reduce(
-    (n, w) => n + ((pack.match(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi")) || []).length > 0 ? 1 : 0),
+    (n, w) =>
+      n +
+      ((combinedPack.match(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi")) || []).length > 0
+        ? 1
+        : 0),
     0,
   );
   const specific =
     nameMentions >= Math.min(2, nameTok.length) ||
     /snippet\.|statistics\.|regionRestriction|commentThreads|publishedAt|playlistItems|forHandle/i.test(
-      pack,
+      combinedPack,
     );
 
-  const thin = thinHits(pack);
+  const thin = thinHits(combinedPack);
   const thinOk = thin === 0;
-  const faqQuality = avgAns >= 90 && !/\btip \d+\b/i.test(pack);
+  const faqQuality = avgAns >= 90 && !/\btip \d+\b/i.test(combinedPack);
   const paraQuality = paras.length >= 3 && uniqueParaRatio >= 0.85;
 
   const packComplete =

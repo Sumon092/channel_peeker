@@ -56,3 +56,13 @@ Method: page-1 SERP via WebSearch/ddgs (no browser). Thin seeds refilled 2026-12
 
 - Exclude Google/YouTube official help from leader counts.
 - `channelpeeker_in_sample` reflects sample presence only (live Hostinger may differ until deploy).
+
+## Query-fit upgrades (2026-12-13)
+
+For the **41 tools not in the page-1 sample**, English pages now merge `src/lib/tool-query-fit.ts`:
+
+- Seed-aligned competitor-gap FAQs (unique answers per tool)
+- "Query fit" + "For AI citations" sections naming page-1 leaders and the channelpeeker wedge
+- Quick answers updated with free + wedge framing
+
+SERP-present tools left alone (Channel Age Checker protected). Deploy still required for live SERP movement.

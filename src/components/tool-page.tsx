@@ -6,10 +6,11 @@ import { hubName, toolName } from "@/lib/catalog";
 import { TOOL_QUICK_ANSWERS } from "@/lib/quick-answers";
 import { absoluteUrl, site } from "@/lib/site";
 import { getToolDepth } from "@/lib/tool-depth";
+import { getToolQueryFit } from "@/lib/tool-query-fit";
 import { getHub, getTool, type Tool } from "@/lib/tools";
 import { chromeFor, WIDGET_STRINGS } from "@/locales/widgets";
 import { Breadcrumbs, type Crumb } from "./breadcrumbs";
-import { DepthPackSections } from "./depth-sections";
+import { DepthPackSections, DepthSectionView } from "./depth-sections";
 import { I18nProvider } from "./i18n-provider";
 import { JsonLd } from "./json-ld";
 import { SectionHeading } from "./section-heading";
@@ -140,20 +141,20 @@ export function ToolPage({ tool, heading, highlight, intro, children, howTo, how
     quickAnswer ??
     (registryQa ? { question: registryQa.question, answer: <p>{registryQa.answer}</p> } : undefined);
 
-  // English-only depth packs (GEO). Localized pages keep explicit props only.
+  // English-only depth + query-fit packs (GEO). Localized pages keep explicit props only.
   const depthPack = !i18n ? getToolDepth(tool.path) : undefined;
+  const queryFit = !i18n ? getToolQueryFit(tool.path) : undefined;
   const faqSeen = new Set(faq.map((f) => f.q.trim().toLowerCase()));
-  const mergedFaq: Faq[] = [
-    ...faq,
-    ...((depthPack?.faqs ?? [])
+  const mergeDepthFaqs = (items: { q: string; a: string; link?: Faq["link"] }[] | undefined): Faq[] =>
+    (items ?? [])
       .filter((f) => {
         const key = f.q.trim().toLowerCase();
         if (faqSeen.has(key)) return false;
         faqSeen.add(key);
         return true;
       })
-      .map((f) => ({ q: f.q, a: f.a, link: f.link }))),
-  ];
+      .map((f) => ({ q: f.q, a: f.a, link: f.link }));
+  const mergedFaq: Faq[] = [...faq, ...mergeDepthFaqs(depthPack?.faqs), ...mergeDepthFaqs(queryFit?.faqs)];
 
   return (
     <div>
@@ -241,6 +242,9 @@ export function ToolPage({ tool, heading, highlight, intro, children, howTo, how
       ))}
 
       {depthPack ? <DepthPackSections pack={depthPack} /> : null}
+      {queryFit?.sections.map((s) => (
+        <DepthSectionView key={`qf-${s.title}`} section={s} />
+      ))}
 
       {depthPack && depthPack.docs.length > 0 ? (
         <section className="mx-auto max-w-3xl scroll-mt-20 px-4 pb-12 sm:px-6">
