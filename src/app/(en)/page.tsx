@@ -204,6 +204,12 @@ export default function Home() {
                 <img src="https://apphublist.com/assets/images/badge-dark.png" alt="Listed on App Hub List" height="54" />
               </a>
             </li>
+            <li>
+              <a href="https://fazier.com/launches/channelpeeker.com" target="_blank">
+                {/* eslint-disable-next-line @next/next/no-img-element -- third-party badge must stay a plain <img> */}
+                <img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&theme=dark" width="250" alt="Fazier badge" />
+              </a>
+            </li>
           </ul>
         </div>
       </section>
