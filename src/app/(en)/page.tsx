@@ -210,6 +210,12 @@ export default function Home() {
                 <img src="https://fazier.com/api/v1/public/badges/embed_image.svg?launch_id=21127&badge_type=featured&theme=dark" width="270" alt="Fazier badge" />
               </a>
             </li>
+            <li>
+              <a href="https://startupfa.me/s/channelpeeker?utm_source=channelpeeker.com" target="_blank">
+                {/* eslint-disable-next-line @next/next/no-img-element -- third-party badge must stay a plain <img> */}
+                <img src="https://startupfa.me/badges/featured-badge-small.webp" alt="channelpeeker - Featured on Startup Fame" width="224" height="36" />
+              </a>
+            </li>
           </ul>
         </div>
       </section>
