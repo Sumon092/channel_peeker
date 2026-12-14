@@ -205,9 +205,9 @@ export default function Home() {
               </a>
             </li>
             <li>
-              <a href="https://fazier.com/launches/channelpeeker.com" target="_blank">
+              <a href="https://fazier.com/launches/channelpeeker" target="_blank">
                 {/* eslint-disable-next-line @next/next/no-img-element -- third-party badge must stay a plain <img> */}
-                <img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&theme=dark" width="250" alt="Fazier badge" />
+                <img src="https://fazier.com/api/v1/public/badges/embed_image.svg?launch_id=21127&badge_type=featured&theme=dark" width="270" alt="Fazier badge" />
               </a>
             </li>
           </ul>
