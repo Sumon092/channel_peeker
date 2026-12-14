@@ -179,6 +179,35 @@ export default function Home() {
         </div>
       </section>
 
+      {/* "Featured on": launch-directory badges, home page only. Keep each embed exactly as the
+          directory gives it (they verify the link, image URL and attributes); size only via CSS here. */}
+      <section className="px-4 pb-16 sm:px-6">
+        <div className="mx-auto flex max-w-4xl flex-col items-center gap-5">
+          <h2 className="text-xs font-semibold uppercase tracking-wide text-muted">Featured on</h2>
+          {/* Badges come in different sizes: one shared height (40px), width follows each aspect ratio. */}
+          <ul className="flex flex-wrap items-center justify-center gap-4 [&_a]:flex [&_img]:h-10 [&_img]:w-auto">
+            <li>
+              <a href="https://smollaunch.com" target="_blank" rel="noopener">
+                {/* eslint-disable-next-line @next/next/no-img-element -- third-party badge must stay a plain <img> */}
+                <img src="https://smollaunch.com/badges/featured-dark.svg" alt="ChannelPeeker — Featured on Smol Launch" loading="lazy" width="250" height="60" />
+              </a>
+            </li>
+            <li>
+              <a href="https://twelve.tools" target="_blank" rel="noopener">
+                {/* eslint-disable-next-line @next/next/no-img-element -- third-party badge must stay a plain <img> */}
+                <img src="https://twelve.tools/badge2-dark.svg" alt="Featured on Twelve Tools" width="148" height="40" loading="lazy" />
+              </a>
+            </li>
+            <li>
+              <a href="https://apphublist.com/products/channelpeeker">
+                {/* eslint-disable-next-line @next/next/no-img-element -- third-party badge must stay a plain <img> */}
+                <img src="https://apphublist.com/assets/images/badge-dark.png" alt="Listed on App Hub List" height="54" />
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="px-4 pb-24 sm:px-6">
         <div className="reveal mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-ink px-8 py-16 text-center sm:px-12">

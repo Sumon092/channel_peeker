@@ -526,7 +526,6 @@ export const chrome: ChromeStrings = {
   footerTools: "도구",
   footerCompany: "운영 정보",
   footerLegal: "약관·정책",
-  footerFeatured: "소개된 곳",
   changelog: "업데이트 내역",
   privacy: "개인정보 처리방침",
   terms: "이용약관",
