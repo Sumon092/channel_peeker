@@ -213,7 +213,7 @@ export default function Home() {
             <li>
               <a href="https://startupfa.me/s/channelpeeker?utm_source=channelpeeker.com" target="_blank">
                 {/* eslint-disable-next-line @next/next/no-img-element -- third-party badge must stay a plain <img> */}
-                <img src="https://startupfa.me/badges/featured-badge-small.webp" alt="channelpeeker - Featured on Startup Fame" width="224" height="36" />
+                <img src="https://startupfa.me/badge?t=classic&theme=dark" alt="channelpeeker - Featured on Startup Fame" width="171" height="54" />
               </a>
             </li>
           </ul>
